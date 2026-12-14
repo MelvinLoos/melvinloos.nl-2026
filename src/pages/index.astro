@@ -117,7 +117,11 @@ const GAME_URL = 'https://melvinloos.github.io/Grand-Larceny-97/';
   /* game: de grootste module */
   .game { grid-column: span 8; grid-row: span 2; background: var(--tomato); color: var(--label); display: flex; flex-direction: column; gap: 1.25rem; }
   .shot { display: block; border: var(--line); border-radius: 8px; overflow: hidden; background: var(--ink); box-shadow: var(--press) var(--press) 0 var(--ink); }
-  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale .45s var(--ease-out); }
+  /* screenshot is ook een knop: inzoomen bij hover, inklappen bij drukken */
+  .shot { transition: transform .08s, box-shadow .08s; }
+  .shot:hover img { scale: 1.03; }
+  .shot:active { transform: translate(var(--press), var(--press)); box-shadow: 0 0 0 var(--ink); }
   .game h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
   .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
   .row > div:first-child { flex: 1 1 26rem; }

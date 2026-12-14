@@ -170,6 +170,62 @@ p, li { text-wrap: pretty; }
   .top nav { width: 100%; flex-wrap: nowrap; gap: .375rem; }
   .top nav .key { flex: 1 1 auto; justify-content: center; padding: .75rem .45rem; font-size: .875rem; }
 }
+/* ---------- beweging ---------- */
+/* Externe link: het pijltje wijst alvast de deur uit. */
+.ext { transition: translate .2s var(--ease-out); }
+a:hover > .ext { translate: 2px -2px; }
+/* Speelknop: de driehoek duwt naar voren. */
+.btn > svg:first-child { transition: translate .2s var(--ease-out); }
+.btn:hover > svg:first-child { translate: 3px 0; }
+/* Logo-blokje kantelt als een losse sticker. */
+.logo i { transition: rotate .25s var(--ease-out); }
+.logo:hover i { rotate: -8deg; }
+.skip { transition: top .2s var(--ease-out); }
+
+/* Paginawissel: de kop blijft liggen, de bank zakt in zijn slot. */
+@view-transition { navigation: auto; }
+.top { view-transition-name: kop; }
+.bench { view-transition-name: bank; }
+::view-transition-group(bank) { animation: none; }
+::view-transition-old(bank) { animation: bank-uit .12s ease-in both; }
+::view-transition-new(bank) { animation: bank-in .34s var(--ease-out) both; }
+@keyframes bank-uit { to { opacity: 0; } }
+@keyframes bank-in { from { opacity: 0; transform: translateY(-12px); } }
+
+/* ---------- geheimen (src/scripts/geheimen.ts) ---------- */
+.geheimen:empty { display: none; }
+.geheimen { color: var(--mustard); }
+.toast {
+  position: fixed; left: 50%; bottom: 1.25rem; z-index: 20; max-width: min(34rem, calc(100vw - 2rem));
+  translate: -50% 1rem; opacity: 0; pointer-events: none;
+  font: 700 .9375rem/1.35 var(--pix);
+  background: var(--ink); color: var(--label);
+  border: var(--line); border-radius: 6px; box-shadow: var(--press) var(--press) 0 var(--tomato);
+  padding: .8rem 1rem;
+  transition: opacity .15s, translate .3s var(--ease-out);
+}
+.toast.aan { opacity: 1; translate: -50% 0; }
+.toast:empty { display: none; }
+
+.empty, .avatar { cursor: pointer; user-select: none; }
+.blaas { animation: blaas .35s steps(6); }
+@keyframes blaas { 25% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -1px); } 75% { transform: translate(-2px, 0); } }
+.tik { animation: tik .2s var(--ease-out); }
+@keyframes tik { 40% { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); } }
+.flits::after { content: ''; position: fixed; inset: 0; z-index: 30; pointer-events: none; background: var(--label); animation: flits .45s steps(3) forwards; }
+@keyframes flits { from { opacity: .9; } to { opacity: 0; } }
+.sirene { animation: sirene .3s steps(1) 6; }
+@keyframes sirene { 0% { box-shadow: 0 0 0 6px #e8202a; } 50% { box-shadow: 0 0 0 6px #2050e8; } }
+.sleutels .key { animation: sleutel .3s var(--ease-out) both; background: var(--mustard); }
+.sleutels .key:nth-child(2) { animation-delay: .06s; }
+.sleutels .key:nth-child(3) { animation-delay: .12s; }
+.sleutels .key:nth-child(4) { animation-delay: .18s; }
+@keyframes sleutel { 40% { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); } }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .toast { translate: -50% 0; }
+  /* geen verplaatsing; kleur, schaduw en indrukken blijven als feedback */
+  *, *::before, *::after { animation: none !important; transition-property: background-color, color, box-shadow, opacity !important; }
+  ::view-transition-new(bank) { animation-name: bank-fade; }
+  @keyframes bank-fade { from { opacity: 0; } }
 }

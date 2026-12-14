@@ -26,7 +26,10 @@ const label = { bezig: 'bezig', geleerd: 'geleerd', vast: 'vast' }[status];
   }
   /* de hele cartridge is aanklikbaar via de titel */
   .cart h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-  .cart:hover { transform: translate(-1px, -2px); box-shadow: 4px 5px 0 var(--ink); }
+  /* hover: de cartridge zelf blijft liggen (geen flikkerende rand), schaduw en sticker reageren */
+  .cart:hover { box-shadow: 5px 5px 0 var(--ink); }
+  .st { transition: rotate .25s var(--ease-out); }
+  .cart:hover .st { rotate: 5deg; }
   .cart:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
   .cart:has(a:focus-visible) { outline: 3px solid var(--tomato); outline-offset: 3px; }
   .cart a:focus-visible { outline: none; }
