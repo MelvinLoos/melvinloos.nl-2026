@@ -1,4 +1,6 @@
-description: "Melvin Loos: creative software developer en docent. Games, experimenten en eerlijke notities over AI en lesgeven."
+description: >-
+  Melvin Loos: creative software developer en docent. Games, experimenten en
+  eerlijke meningen over AI en lesgeven.
 shareImage: ../../assets/uploads/profile-picture.jpeg
 sourceUrl: https://github.com/MelvinLoos/melvinloos.nl-2026
 socials:
@@ -14,7 +16,9 @@ socials:
 tracks:
   ai:
     title: AI in de praktijk & de klas
-    blurb: Eerlijke reflecties op bouwen met AI, en wat dat betekent voor leren programmeren.
+    blurb: >-
+      Eerlijke reflecties op bouwen met AI, en wat dat betekent voor leren
+      programmeren.
     tag: "Spoor: AI"
   klas:
     title: Van praktijk naar klaslokaal
