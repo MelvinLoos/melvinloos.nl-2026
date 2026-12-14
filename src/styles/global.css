@@ -165,10 +165,19 @@ p, li { text-wrap: pretty; }
   .bench > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .colo { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) {
-  /* vier toetsen op één rij, over de volle breedte */
-  .top nav { width: 100%; flex-wrap: nowrap; gap: .375rem; }
-  .top nav .key { flex: 1 1 auto; justify-content: center; padding: .75rem .45rem; font-size: .875rem; }
+@media (max-width: 560px) {
+  /* Mobiel: het menu wordt een toetsenbalk onderin, binnen bereik van de duim. */
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  /* view-transition-name maakt van de kop een stapelcontext: til hem boven de bank */
+  .top { position: relative; z-index: 50; }
+  .top nav {
+    position: fixed; inset: auto 0 0; z-index: 50;
+    display: flex; flex-wrap: nowrap; gap: .375rem;
+    padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom));
+    background: var(--putty); border-top: var(--line);
+    view-transition-name: menu; /* eigen laag: blijft staan bij paginawissels */
+  }
+  .top nav .key { flex: 1 1 auto; min-height: 44px; justify-content: center; padding: .5rem .3rem; font-size: .8125rem; white-space: nowrap; }
 }
 /* ---------- beweging ---------- */
 /* Externe link: het pijltje wijst alvast de deur uit. */
