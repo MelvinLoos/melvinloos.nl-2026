@@ -1,9 +1,11 @@
 ---
 title: Optimal Compliance
-summary: Mijn tweede game, heel vroeg in ontwikkeling. Al te spelen op itch.io.
+summary: Mijn eerste grote Godot experiment. Al wel te spelen op itch.io.
 status: bezig
-date: 2026-11-01
+date: 2026-08-27
 link: https://merubian.itch.io/optimal-compliance
+draft: true
 ---
+Begonnen in augustus 2026 als mijn eerste grote project met Godot. Nog in een zeer vroeg stadium want bijna alle models en graphics zijn placeholders. Maar de gameloop werkt! 
 
-Mijn tweede game. Nog heel vroeg: veel staat op losse schroeven. Speel de huidige versie op [itch.io](https://merubian.itch.io/optimal-compliance).
+Speel de huidige versie op [itch.io](https://merubian.itch.io/optimal-compliance) en laat me weten wat je ervan vindt!
