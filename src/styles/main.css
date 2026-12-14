@@ -1,0 +1,25 @@
+/* Tailwind v4 naast de eigen stijlen: geen preflight, global.css in een laag onder de utilities. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme' layer(theme);
+@import './global.css' layer(components);
+@import 'tailwindcss/utilities' layer(utilities);
+
+@theme {
+  --color-*: initial;
+  --color-putty: #d6d0c2;
+  --color-plastic: #bdb6a6;
+  --color-label: #fbf6ea;
+  --color-ink: #1e1b18;
+  --color-muted: #433d2f;
+  --color-tomato: #c63a1e;
+  --color-mustard: #f0b23a;
+  --color-sky: #8fc6d9;
+  --color-teal: #18766b;
+  --font-sans: 'Chivo', system-ui, sans-serif;
+  --font-pix: 'Pixelify Sans', ui-monospace, monospace;
+  --radius-sticker: 4px;
+  --radius-key: 6px;
+  --radius-cart: 8px;
+  --radius-button: 10px;
+  --radius-module: 14px;
+}

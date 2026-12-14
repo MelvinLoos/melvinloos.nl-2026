@@ -1,0 +1,27 @@
+import type { APIRoute, GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import { renderCard, type Card } from '../../lib/og';
+import { TRACKS } from '../../data/tracks';
+
+const STATUS_COLORS = { bezig: '#f0b23a', geleerd: '#18766b', vast: '#fbf6ea' } as const;
+
+export const getStaticPaths = (async () => {
+  const paths: { params: { path: string }; props: Card }[] = [
+    { params: { path: 'lab' }, props: { title: 'Het Lab', sticker: 'Werk in uitvoering' } },
+    { params: { path: 'notes' }, props: { title: 'Field Notes', sticker: 'Notities' } },
+  ];
+  for (const e of await getCollection('lab')) {
+    const status = e.data.status;
+    paths.push({ params: { path: `lab/${e.id}` }, props: { title: e.data.title, summary: e.data.summary, sticker: status, stickerBg: STATUS_COLORS[status], stickerFg: status === 'geleerd' ? '#fbf6ea' : '#1e1b18' } });
+  }
+  for (const e of await getCollection('notes')) {
+    paths.push({ params: { path: `notes/${e.id}` }, props: { title: e.data.title, summary: e.data.summary, sticker: TRACKS[e.data.track].tag } });
+  }
+  for (const e of await getCollection('devlog')) {
+    paths.push({ params: { path: `devlog/${e.id}` }, props: { title: e.data.title, summary: e.data.summary, sticker: 'Devlog' } });
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+export const GET: APIRoute = async ({ props }) =>
+  new Response(await renderCard(props as Card), { headers: { 'Content-Type': 'image/png' } });

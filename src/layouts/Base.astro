@@ -1,7 +1,9 @@
 ---
 // Basislayout: kop, werkbank en colofon. Elke pagina is een rij modules op dezelfde bank.
 import { getImage } from 'astro:assets';
-import '../styles/global.css';
+import '../styles/main.css';
+import { SEO } from 'astro-seo';
+import { Icon } from 'astro-icon/components';
 import ExtIcon from '../components/ExtIcon.astro';
 import gameplay from '../assets/gl97-play.png';
 
@@ -12,14 +14,22 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  image?: string;
+  type?: 'website' | 'article';
+  published?: Date;
 }
 const {
   title,
   description = 'Melvin Loos: creative software developer en docent. Games, experimenten en eerlijke notities over AI en lesgeven.',
   noindex = false,
+  image,
+  type = 'website',
+  published,
 } = Astro.props;
 const fullTitle = title ? `${title} · Melvin Loos` : 'Melvin Loos: games bouwen en leren bouwen';
 const path = Astro.url.pathname;
+const pageUrl = new URL(path, Astro.site);
+const ogSrc = new URL(image ?? ogImage.src, Astro.site).href;
 const SOURCE_URL = 'https://github.com/MelvinLoos/melvinloos.nl-2026';
 const nav = [
   { href: '/#game', label: 'Game' },
@@ -33,19 +43,27 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={new URL(path, Astro.site)} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="nl_NL" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL(path, Astro.site)} />
-    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#d6d0c2" />
+    <SEO
+      title={fullTitle}
+      description={description}
+      noindex={noindex}
+      canonical={pageUrl.href}
+      openGraph={{
+        basic: { title: fullTitle, type, image: ogSrc, url: pageUrl.href },
+        optional: { description, locale: 'nl_NL', siteName: 'Melvin Loos' },
+        image: { alt: fullTitle },
+        ...(type === 'article' && published ? { article: { publishedTime: published.toISOString() } } : {}),
+      }}
+      twitter={{ card: 'summary_large_image' }}
+      extend={{
+        link: [
+          { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+          { rel: 'sitemap', href: '/sitemap-index.xml' },
+          { rel: 'alternate', type: 'application/rss+xml', title: 'Melvin Loos', href: '/rss.xml' },
+        ],
+        meta: [{ name: 'theme-color', content: '#d6d0c2' }],
+      }}
+    />
   </head>
   <body>
     <a class="key skip" href="#inhoud">Naar de inhoud</a>
@@ -72,14 +90,15 @@ const nav = [
         <div>
           <h3>Contact &amp; elders</h3>
           <ul>
-            <li><a href="https://github.com/MelvinLoos">GitHub<ExtIcon /></a></li>
-            <li><a href="https://www.linkedin.com/in/melvinloos/">LinkedIn: stuur me een bericht<ExtIcon /></a></li>
-            <li><a href="https://merubian.itch.io/">itch.io<ExtIcon /></a></li>
+            <li><a href="https://github.com/MelvinLoos"><Icon name="simple-icons:github" class="si" aria-hidden="true" />GitHub<ExtIcon /></a></li>
+            <li><a href="https://www.linkedin.com/in/melvinloos/"><Icon name="simple-icons:linkedin" class="si" aria-hidden="true" />LinkedIn: stuur me een bericht<ExtIcon /></a></li>
+            <li><a href="https://merubian.itch.io/"><Icon name="simple-icons:itchdotio" class="si" aria-hidden="true" />itch.io<ExtIcon /></a></li>
           </ul>
         </div>
         <div class="fine">
           <span>© {new Date().getFullYear()} Melvin Loos · Geen trackers, wel cartridges.</span>
           <span class="geheimen" data-geheimen></span>
+          <a href="/rss.xml">rss</a>
           <a href="/wishlists/">verlanglijstjes</a>
         </div>
       </footer>

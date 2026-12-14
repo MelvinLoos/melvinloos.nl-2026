@@ -154,8 +154,6 @@ p, li { text-wrap: pretty; }
 .prose h2 { font-size: 1.6rem; margin-top: 2em; }
 .prose a { color: var(--teal); }
 .prose code { font-family: ui-monospace, monospace; background: var(--putty); padding: .1em .3em; border-radius: 4px; font-size: .9em; }
-.prose pre { background: var(--ink); color: var(--label); padding: 1rem; border-radius: 8px; overflow-x: auto; }
-.prose pre code { background: none; padding: 0; }
 .sheet > .key { display: flex; width: fit-content; margin-bottom: 1.5rem; }
 .sheet .next { margin-top: 2rem; max-width: 66ch; }
 .page-title { font: 900 clamp(2.2rem, 4.5vw, 3.6rem)/1 var(--sans); letter-spacing: -.03em; margin-bottom: 1rem; }
@@ -239,3 +237,7 @@ a:hover > .ext { translate: 2px -2px; }
   ::view-transition-new(bank) { animation-name: bank-fade; }
   @keyframes bank-fade { from { opacity: 0; } }
 }
+
+/* ---------- iconen (astro-icon) ---------- */
+.btn > svg { width: 20px; height: 20px; }
+.colo li a .si { display: inline-block; width: 1em; height: 1em; margin-right: .5em; vertical-align: -.1em; }

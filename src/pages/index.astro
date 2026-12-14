@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LabCart from '../components/LabCart.astro';
@@ -45,7 +46,7 @@ const GAME_URL = 'https://melvinloos.github.io/Grand-Larceny-97/';
       </div>
       <div class="actions">
         <a class="btn" href={GAME_URL}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z" fill="currentColor" /></svg>
+          <Icon name="pixelarticons:play" aria-hidden="true" />
           Speel in browser<ExtIcon />
         </a>
         <p class="req">Opent op GitHub Pages. Speel met toetsenbord of gamepad; aanraken werkt nog niet.</p>

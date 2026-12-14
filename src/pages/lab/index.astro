@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { ogUrl } from '../../lib/og';
 import LabCart from '../../components/LabCart.astro';
 const items = (await getCollection('lab')).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Het Lab" description="Prototypes, Godot-mijlpalen en onaf werk van Melvin Loos.">
+<Base title="Het Lab" description="Prototypes, Godot-mijlpalen en onaf werk van Melvin Loos." image={ogUrl("lab")}>
   <section class="mod head">
     <span class="sticker">Werk in uitvoering</span>
     <h1 class="page-title">Het Lab</h1>

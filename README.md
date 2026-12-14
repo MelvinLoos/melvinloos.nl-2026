@@ -15,7 +15,10 @@ This repository is meant to be read. There is no build magic you couldn't reprod
 ## Stack
 
 - [Astro](https://astro.build) 7, static output, no adapters
-- Markdown content collections, validated with Zod
+- Markdown and MDX content collections, validated with Zod
+- [Tailwind CSS](https://tailwindcss.com) 4 next to the hand-written design system in `global.css` (utilities for new layout, tokens mapped in `src/styles/main.css`)
+- [Expressive Code](https://expressive-code.com) for code blocks, [astro-icon](https://github.com/natemoo-re/astro-icon) for icons, [astro-embed](https://astro-embed.netlify.app) for video/social embeds
+- SEO via `astro-seo`, a sitemap, an RSS feed (`/rss.xml`) and per-page Open Graph images drawn with satori (`src/lib/og.ts`)
 - TypeScript (strict)
 - Fonts via Fontsource (Chivo, Pixelify Sans)
 - Hosting on Netlify
@@ -54,7 +57,9 @@ DESIGN.md         the design system (colours, type, components)
 
 ## Adding content
 
-Everything is a Markdown file in `src/content/`. The file name becomes the URL slug. Frontmatter is validated at build time against `src/content.config.ts`, so a typo fails the build instead of shipping.
+Everything is a Markdown (`.md`) or MDX (`.mdx`) file in `src/content/`. Notes and devlog posts take an optional `summary`, used for meta descriptions, RSS and the share image. Code blocks accept a title (` ```js title="x.js" `), and a YouTube, Vimeo, Bluesky or Mastodon URL written as `[url](url)` in an `.mdx` file becomes an embed. Icons come from `pixelarticons:*` / `simple-icons:*` or `src/icons/`.
+
+ The file name becomes the URL slug. Frontmatter is validated at build time against `src/content.config.ts`, so a typo fails the build instead of shipping.
 
 **Lab** (`src/content/lab/`)
 

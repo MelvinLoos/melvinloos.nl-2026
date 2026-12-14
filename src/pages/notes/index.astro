@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { ogUrl } from '../../lib/og';
 import NoteList from '../../components/NoteList.astro';
 import { TRACKS } from '../../data/tracks';
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Field Notes" description="Eerlijke notities over AI in de praktijk en de klas, en over de overstap van de tech-industrie naar het onderwijs.">
+<Base title="Field Notes" description="Eerlijke notities over AI in de praktijk en de klas, en over de overstap van de tech-industrie naar het onderwijs." image={ogUrl("notes")}>
   <section class="mod head">
     <h1 class="page-title">Field Notes</h1>
     <p>Twee reeksen notities: wat ik leer van bouwen met AI, en wat ik leer van voor de klas staan.</p>
