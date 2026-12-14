@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T02:08:25.953660+00:00",
+  "title": "Design System: melvinloos.nl",
+  "extensions": {
+    "colorMeta": {
+      "putty": {
+        "role": "neutral",
+        "displayName": "Putty",
+        "canonical": "#d6d0c2",
+        "tonalRamp": [
+          "#363430",
+          "#605e57",
+          "#8b877e",
+          "#b6b1a5",
+          "#dcd7cb",
+          "#e6e3da",
+          "#f1efea",
+          "#f9f8f6"
+        ]
+      },
+      "tray-plastic": {
+        "role": "neutral",
+        "displayName": "Tray Plastic",
+        "canonical": "#bdb6a6",
+        "tonalRamp": [
+          "#2f2e2a",
+          "#55524b",
+          "#7b766c",
+          "#a19b8d",
+          "#c7c1b3",
+          "#d7d3ca",
+          "#e8e5e0",
+          "#f5f4f2"
+        ]
+      },
+      "label-paper": {
+        "role": "neutral",
+        "displayName": "Label Paper",
+        "canonical": "#fbf6ea",
+        "tonalRamp": [
+          "#3f3e3a",
+          "#716f69",
+          "#a3a098",
+          "#d5d1c7",
+          "#fcf7ed",
+          "#fdfaf2",
+          "#fefcf8",
+          "#fefefc"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1e1b18",
+        "tonalRamp": [
+          "#080706",
+          "#0e0c0b",
+          "#141210",
+          "#1a1714",
+          "#403d3b",
+          "#787674",
+          "#b0afae",
+          "#dddddc"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#433d2f",
+        "tonalRamp": [
+          "#110f0c",
+          "#1e1b15",
+          "#2c281f",
+          "#393428",
+          "#5f5a4e",
+          "#8e8b82",
+          "#bdbbb6",
+          "#e3e2e0"
+        ]
+      },
+      "tomato": {
+        "role": "primary",
+        "displayName": "Tomato",
+        "canonical": "#c63a1e",
+        "tonalRamp": [
+          "#320e08",
+          "#591a0e",
+          "#812614",
+          "#a8311a",
+          "#cf5840",
+          "#dd8978",
+          "#ebbab0",
+          "#f6e1dd"
+        ]
+      },
+      "mustard": {
+        "role": "primary",
+        "displayName": "Mustard",
+        "canonical": "#f0b23a",
+        "tonalRamp": [
+          "#3c2c0e",
+          "#6c501a",
+          "#9c7426",
+          "#cc9731",
+          "#f2be58",
+          "#f6d189",
+          "#fae4ba",
+          "#fdf3e1"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky",
+        "canonical": "#8fc6d9",
+        "tonalRamp": [
+          "#243236",
+          "#405962",
+          "#5d818d",
+          "#7aa8b8",
+          "#a0cfdf",
+          "#bcdde8",
+          "#d8ebf2",
+          "#eef6f9"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "canonical": "#18766b",
+        "tonalRamp": [
+          "#061e1b",
+          "#0b3530",
+          "#104d46",
+          "#14645b",
+          "#3b8b81",
+          "#74ada6",
+          "#aecfcb",
+          "#dceae9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Module headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Cartridge and note titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stickers, keys, chips, meta; never running text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "module",
+        "value": "4px 4px 0 #1e1b18",
+        "purpose": "Modules, primary button, screenshot frame."
+      },
+      {
+        "name": "cart",
+        "value": "3px 3px 0 #1e1b18",
+        "purpose": "Lab cartridges."
+      },
+      {
+        "name": "key",
+        "value": "2px 2px 0 #1e1b18",
+        "purpose": "Keys and logo block."
+      },
+      {
+        "name": "colofon",
+        "value": "4px 4px 0 #c63a1e",
+        "purpose": "Dark colofon module only."
+      },
+      {
+        "name": "tray-recess",
+        "value": "inset 3px 3px 0 rgba(30,27,24,.28), inset -2px -2px 0 rgba(251,246,234,.5)",
+        "purpose": "Recessed trays."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Lifts and the Now cartridge seat."
+      },
+      {
+        "name": "press",
+        "value": "transform .08s, box-shadow .08s",
+        "purpose": "Keys and buttons sinking into their shadow."
+      },
+      {
+        "name": "seat",
+        "value": "0.7s ease-out, 0.15s delay, once on load",
+        "purpose": "Now cartridge drops into its slot."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1000px"
+      },
+      {
+        "name": "narrow",
+        "value": "560px"
+      }
+    ],
+    "provenance": [
+      {
+        "file": "src/assets/gl97-play.png",
+        "origin": "Browser screenshot of the live game https://melvinloos.github.io/Grand-Larceny-97/ captured 2026-12-14"
+      },
+      {
+        "file": "src/assets/gl97-title.png",
+        "origin": "Browser screenshot of the live game title screen, captured 2026-12-14 (currently unused)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action per module, e.g. Speel in browser.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\"><path d=\"M5 3v14l12-7z\" fill=\"currentColor\"/></svg>Speel in browser</a>",
+      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-btn{display:inline-flex;align-items:center;gap:.65rem;font:900 1.25rem/1 Chivo,sans-serif;text-decoration:none;color:var(--ink);background:var(--mustard);border:2px solid var(--ink);border-radius:10px;padding:1rem 1.4rem;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s,background-color .15s}.ds-btn:hover{background:var(--label)}.ds-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}.ds-btn:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}"
+    },
+    {
+      "name": "Key",
+      "kind": "nav",
+      "refersTo": "key",
+      "description": "Navigation and secondary actions.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-key\" href=\"#\">Game</a><a class=\"ds-key\" aria-current=\"page\" href=\"#\">Lab</a><a class=\"ds-key\" href=\"#\">Field Notes</a></nav>",
+      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-nav{display:flex;gap:.5rem}.ds-key{font:700 .9375rem/1 'Pixelify Sans',monospace;text-decoration:none;color:var(--ink);background:var(--label);border:2px solid var(--ink);border-radius:6px;box-shadow:2px 2px 0 var(--ink);padding:.75rem .9rem;transition:transform .08s,box-shadow .08s}.ds-key:hover{background:var(--mustard)}.ds-key:active{transform:translate(2px,2px);box-shadow:none}.ds-key[aria-current=page]{background:var(--ink);color:var(--label)}.ds-key:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}"
+    },
+    {
+      "name": "Status Stickers",
+      "kind": "chip",
+      "refersTo": "sticker",
+      "description": "Shape-first status for Lab items.",
+      "html": "<span class=\"ds-st ds-bezig\">bezig</span> <span class=\"ds-st ds-geleerd\">geleerd</span> <span class=\"ds-st ds-vast\">vast</span>",
+      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-st{font:700 .75rem/1 'Pixelify Sans',monospace;padding:.3rem .45rem;border:2px solid var(--ink);border-radius:4px}.ds-bezig{background:var(--mustard);border-style:dashed}.ds-geleerd{background:var(--teal);color:var(--label)}.ds-vast{background:var(--label);text-decoration:line-through}"
+    },
+    {
+      "name": "Lab Cartridge",
+      "kind": "card",
+      "refersTo": "module",
+      "description": "Signature: one experiment as a pressable cartridge in a recessed tray.",
+      "html": "<div class=\"ds-tray\"><article class=\"ds-cart\"><h3><a href=\"#\">Optimal Compliance</a></h3><span class=\"ds-st\">bezig</span><p>Mijn tweede game, heel vroeg in ontwikkeling.</p></article></div>",
+      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-tray{background:var(--plastic);border-radius:14px;padding:1.25rem;box-shadow:inset 3px 3px 0 rgba(30,27,24,.28),inset -2px -2px 0 rgba(251,246,234,.5)}.ds-cart{position:relative;background:var(--label);border:2px solid var(--ink);border-radius:8px 8px 3px 3px;padding:.9rem 1rem;box-shadow:3px 3px 0 var(--ink);display:grid;grid-template-columns:1fr auto;gap:.25rem .75rem;transition:transform .12s,box-shadow .12s}.ds-cart:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}.ds-cart:active{transform:translate(3px,3px);box-shadow:none}.ds-cart h3{margin:0;font:800 1.0625rem/1.2 Chivo,sans-serif}.ds-cart a{color:inherit;text-decoration:none}.ds-cart a::after{content:'';position:absolute;inset:0}.ds-cart p{grid-column:1/-1;margin:0;font-size:.9375rem;color:#433d2f}.ds-st{font:700 .75rem/1 'Pixelify Sans',monospace;padding:.3rem .45rem;border:2px dashed var(--ink);border-radius:4px;background:var(--mustard);align-self:start}"
+    },
+    {
+      "name": "Module with Sticker",
+      "kind": "card",
+      "refersTo": "module",
+      "description": "A bench module, optionally drenched in one label colour.",
+      "html": "<section class=\"ds-mod\"><span class=\"ds-sticker\">Field Notes · A</span><h2>AI in de praktijk &amp; de klas</h2><p>Eerlijke reflecties op bouwen met AI.</p></section>",
+      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-mod{background:#8fc6d9;color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:1.5rem}.ds-sticker{display:inline-block;margin-bottom:1rem;font:700 .8125rem/1 'Pixelify Sans',monospace;background:var(--ink);color:var(--label);padding:.35rem .55rem;border-radius:4px}.ds-mod h2{margin:0;font:900 1.75rem/1.05 Chivo,sans-serif;letter-spacing:-.02em}.ds-mod p{margin:.5rem 0 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "De cartridge-werkbank",
+    "overview": "The site is a workbench covered in cartridges. Every piece of work is a physical module you can pick up, press or slot in: a paper label on injection-moulded plastic, outlined in ink. The retro-game feeling comes from objects (cartridges, stickers, contact pins, keys that sink when pressed), not from pixel-art wallpaper or CRT effects. Reading stays effortless. Body text is always a clean grotesque, and the pixel face only labels things.\n\nThe site refuses two defaults: the generic developer portfolio (a hero over a row of identical cards on a neutral background) and the dark-terminal retro costume (neon on black, scanlines, monospace everywhere). It also has a teaching job. Unfinished work gets a legitimate place, with a status sticker instead of an apology.",
+    "keyCharacteristics": [
+      "Putty-coloured bench with cream paper modules, each outlined at 2px in ink.",
+      "Hard ink shadows that collapse completely when something is pressed.",
+      "Whole modules filled with one label colour (tomato, mustard, sky), never sprinkled accents.",
+      "Pixelify Sans only on stickers, keys and small labels; Chivo for everything people read.",
+      "Status shown by shape and by word, never by colour alone."
+    ],
+    "rules": [
+      {
+        "name": "The Whole-Label Rule",
+        "body": "A label colour fills a whole module or a whole sticker. If a colour shows up only as a thin accent on paper, it is in the wrong place.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shape-First Status Rule",
+        "body": "Status uses a shape and a word: \"bezig\" is dashed, \"geleerd\" is filled, \"vast\" is struck through. Colour only reinforces it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Press Rule",
+        "body": "Anything pressable sinks fully into its own shadow on `:active`: it translates by exactly the shadow offset, and the shadow goes to 0. Hover can lift or change colour, but pressing always sinks.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** fill whole modules with tomato (#c63a1e), mustard (#f0b23a) or sky (#8fc6d9). One colour per module.",
+      "**Do** make every pressable thing sink by exactly its shadow offset on `:active`.",
+      "**Do** mark placeholder content as \"voorbeeldtitel\" in Pixelify, in ink-muted (#433d2f).",
+      "**Do** give every status a shape and a word as well as a colour.",
+      "**Do** keep Chivo for all text people read, and use Pixelify only for labels."
+    ],
+    "donts": [
+      "**Don't** set paragraphs, list text or long titles in Pixelify Sans.",
+      "**Don't** add soft blurred shadows, glass, gradients or glows. Depth here is a hard ink offset or a recess.",
+      "**Don't** nest an outlined module inside another outlined module. Cartridges lie in a recessed tray.",
+      "**Don't** put white text on mustard or sky. Use ink there. Paper text belongs on tomato, teal and ink.",
+      "**Don't** add CRT scanlines, pixel noise or dark-terminal styling. The retro feel comes from objects, not effects."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { notes: CollectionEntry<'notes'>[] }
+const { notes } = Astro.props;
+const fmt = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<ul class="notes">
+  {notes.map((n) => (
+    <li>
+      <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+      <small class="ph">{n.data.voorbeeld ? 'voorbeeldtitel · nog te schrijven' : fmt.format(n.data.date)}</small>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .notes { list-style: none; padding: 0; }
+  li { position: relative; border-top: var(--line); padding: .8rem 0; }
+  /* de hele regel is aanklikbaar */
+  a::after { content: ''; position: absolute; inset: 0; }
+  a:focus-visible { outline: none; }
+  li:has(a:focus-visible) { outline: 3px solid var(--tomato); outline-offset: 2px; border-radius: 4px; }
+  a { font: 700 1.1875rem/1.3 var(--sans); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  small { display: block; margin-top: .2rem; }
+</style>

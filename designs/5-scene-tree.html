@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin Loos — Optie 5: Scene tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Micro+5&display=swap" rel="stylesheet">
+<style>
+/* Wereld: een game-engine-editor. Links de scene tree (navigatie), midden het canvas (de inhoud), rechts de inspector (eigenschappen van wat je bekijkt). */
+:root{
+  --bg:#1d2129; --dock:#252a34; --dock-2:#2c323e; --line:#363d4b; --canvas:#181b22;
+  --text:#e4e7ee; --muted:#9aa3b5; --blue:#5aa9e6; --green:#8fd694; --amber:#f2b84b; --red:#f07a6a;
+  --sans:"IBM Plex Sans",sans-serif; --mono:"JetBrains Mono",monospace; --pix:"Micro 5",monospace;
+}
+*{box-sizing:border-box;margin:0}
+::selection{background:var(--blue);color:#0d1117}
+html{scrollbar-color:var(--line) var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--sans)}
+a{color:var(--blue);text-underline-offset:.2em}
+a:hover{color:#8cc6f2}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+img{display:block;max-width:100%}
+
+.editor{display:grid;grid-template-columns:15.5rem minmax(0,1fr) 18rem;grid-template-rows:auto 1fr;min-height:100vh}
+
+/* menubalk */
+.menubar{grid-column:1/-1;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--dock);border-bottom:1px solid var(--line);padding:.5rem 1rem;font-size:.875rem}
+.menubar .file{display:flex;gap:1.25rem;align-items:center;color:var(--muted)}
+.menubar .file b{color:var(--text);font:400 2rem/1 var(--pix);letter-spacing:.03em}
+.menubar .tab{font:400 .8125rem/1 var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--line);border-bottom-color:var(--bg);padding:.45rem .75rem;border-radius:4px 4px 0 0;margin-bottom:-.55rem}
+.run{display:flex;gap:.4rem;align-items:center}
+.play{display:inline-flex;align-items:center;gap:.5rem;font:600 .875rem/1 var(--sans);color:#0d1117;background:var(--green);border-radius:4px;padding:.5rem .8rem;text-decoration:none;transition:filter .15s}
+.play:hover{color:#0d1117;filter:brightness(1.1)}
+.play svg{width:12px;height:12px}
+.run small{color:var(--muted);font:400 .75rem/1 var(--mono)}
+
+/* docks */
+.dock{background:var(--dock);position:sticky;top:2.9rem;height:calc(100vh - 2.9rem);overflow:auto;font-size:.875rem}
+.dock h2{font:600 .75rem/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:.8rem 1rem;border-bottom:1px solid var(--line);background:var(--dock-2)}
+.left{border-right:1px solid var(--line)}
+.right{border-left:1px solid var(--line)}
+
+.tree{list-style:none;padding:.5rem 0;font:400 .875rem/1 var(--sans)}
+.tree ul{list-style:none;padding:0}
+.tree a{display:flex;align-items:center;gap:.5rem;padding:.45rem 1rem;color:var(--text);text-decoration:none;border-radius:0}
+.tree ul a{padding-left:2.25rem;position:relative}
+.tree ul a::before{content:"";position:absolute;left:1.35rem;top:0;bottom:50%;width:.55rem;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tree a:hover{background:var(--dock-2)}
+.tree a[aria-current="true"]{background:rgba(90,169,230,.22);color:#fff}
+.tree svg{width:14px;height:14px;flex:none}
+.tree .t{color:var(--muted);font:400 .75rem/1 var(--mono);margin-left:auto}
+.tree .wip{color:var(--amber)}
+.dock .foot{padding:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8125rem;line-height:1.5}
+
+/* inspector */
+.insp-head{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);font:600 .9375rem/1 var(--sans)}
+.insp-head svg{width:16px;height:16px}
+.props{display:grid;grid-template-columns:auto 1fr;font-size:.8125rem}
+.props dt,.props dd{padding:.5rem 1rem;border-bottom:1px solid var(--line)}
+.props dt{color:var(--muted)}
+.props dd{font:400 .8125rem/1.4 var(--mono);color:var(--text);text-align:right}
+.props dd.s{color:var(--green)} .props dd.w{color:var(--amber)}
+.insp-group{font:600 .75rem/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--blue);padding:.75rem 1rem .4rem;grid-column:1/-1}
+
+/* canvas */
+.canvas{background-color:var(--canvas);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;padding:clamp(1.5rem,3vw,3rem) clamp(1.25rem,4vw,4rem) 5rem;min-width:0}
+.ruler{display:flex;justify-content:space-between;font:400 .6875rem/1 var(--mono);color:#838da2;margin-bottom:1.5rem;border-bottom:1px solid var(--line);padding-bottom:.35rem}
+.node{max-width:52rem;margin:0 auto 4.5rem;scroll-margin-top:4rem;position:relative}
+.node>.label{position:absolute;top:-1.6rem;left:0;font:400 .75rem/1 var(--mono);color:var(--muted)}
+.node.sel{outline:1px dashed rgba(90,169,230,.6);outline-offset:14px}
+
+h1{font:700 clamp(2.5rem,5vw,4rem)/1.02 var(--sans);letter-spacing:-.03em}
+h1 span{color:var(--blue)}
+.node h2{font:700 clamp(1.75rem,3vw,2.5rem)/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:1rem}
+.lede{font-size:1.3125rem;line-height:1.55;color:#cfd4de;margin-top:1.25rem;max-width:40ch}
+.node p{max-width:64ch}
+
+.nowbox{margin-top:2rem;border:1px solid var(--line);border-radius:8px;background:var(--dock);overflow:hidden}
+.nowbox h2{font:600 .8125rem/1 var(--sans)!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--muted);padding:.75rem 1rem;margin:0!important;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.nowbox ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.nowbox li{padding:1rem;font-size:.9375rem;line-height:1.45}
+.nowbox li+li{border-left:1px solid var(--line)}
+.nowbox b{display:block;font-weight:600;margin-bottom:.2rem}
+
+.viewport{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;position:relative}
+.viewport img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.viewport .hud{position:absolute;left:.75rem;top:.75rem;font:400 .75rem/1 var(--mono);background:rgba(13,17,23,.8);color:var(--muted);padding:.35rem .5rem;border-radius:4px}
+.gamerow{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:600 1.0625rem/1 var(--sans);color:#0d1117;background:var(--green);text-decoration:none;padding:.9rem 1.25rem;border-radius:6px;transition:transform .2s cubic-bezier(.16,1,.3,1),filter .2s}
+.btn:hover{color:#0d1117;filter:brightness(1.08);transform:translateY(-1px)}
+.btn svg{width:14px;height:14px}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.res{border:1px solid var(--line);background:var(--dock);border-radius:8px;padding:1rem 1.1rem}
+.res .path{font:400 .75rem/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between;margin-bottom:.6rem}
+.res h3{font:600 1.125rem/1.3 var(--sans)}
+.res h3 a{color:var(--text);text-decoration:none}
+.res h3 a:hover{color:var(--blue)}
+.res p{font-size:.9375rem;color:#c3c9d5;margin-top:.3rem}
+.st{font:600 .6875rem/1 var(--mono);padding:.25rem .4rem;border-radius:3px;text-transform:uppercase}
+.st.wip{color:var(--amber);border:1px solid var(--amber)} .st.ok{color:#0d1117;background:var(--green)} .st.vast{color:var(--red);border:1px dashed var(--red)}
+.res.empty{border-style:dashed;background:transparent;color:var(--muted);display:grid;place-content:center;text-align:center;font:400 .8125rem/1.5 var(--mono);min-height:8rem}
+
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
+.tracks h3{font:600 1.25rem/1.25 var(--sans);margin-bottom:.4rem;display:flex;gap:.5rem;align-items:center}
+.tracks h3 i{width:10px;height:10px;border-radius:2px;background:var(--blue)}
+.tracks .b h3 i{background:var(--amber)}
+.tracks>div>p{color:var(--muted);font-size:.9375rem}
+.posts{list-style:none;padding:0;margin-top:1rem}
+.posts li{border-top:1px solid var(--line);padding:.8rem 0}
+.posts a{color:var(--text);font-weight:600;text-decoration:none}
+.posts a:hover{color:var(--blue)}
+.posts small{display:block;font:400 .75rem/1.4 var(--mono);color:var(--muted)}
+
+.colo{border-top:1px solid var(--line);padding-top:2rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;font-size:.9375rem;color:#c3c9d5}
+.colo ul{list-style:none;padding:0;line-height:2}
+.colo .fine{grid-column:1/-1;display:flex;justify-content:space-between;font:400 .75rem/1 var(--mono);color:var(--muted)}
+.colo .fine a{color:var(--muted);text-decoration:none}
+.colo .fine a:hover{color:var(--text)}
+
+@media (max-width:1100px){.editor{grid-template-columns:14rem minmax(0,1fr)}.right{display:none}}
+@media (max-width:760px){
+  .editor{grid-template-columns:1fr}
+  .left{position:static;height:auto}
+  .left .tree{display:flex;overflow-x:auto;padding:0}
+  .left .tree>li>a{display:none}
+  .left .tree ul{display:flex}
+  .left .tree ul a{padding:.7rem .9rem;white-space:nowrap}
+  .left .tree ul a::before,.left .foot,.left h2{display:none}
+  .nowbox ul,.cards,.tracks,.colo{grid-template-columns:1fr}
+  .nowbox li+li{border-left:0;border-top:1px solid var(--line)}
+  .menubar .tab,.run small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 12 12"><path d="M2 1v10l9-5z" fill="currentColor"/></symbol>
+  <symbol id="n-root" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#5aa9e6" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="#5aa9e6"/></symbol>
+  <symbol id="n-text" viewBox="0 0 16 16"><path d="M3 3.5h10M3 7h10M3 10.5h6" stroke="#8fd694" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="n-game" viewBox="0 0 16 16"><rect x="1.5" y="4" width="13" height="8" rx="2" fill="none" stroke="#f07a6a" stroke-width="1.6"/><path d="M4.5 8h3M6 6.5v3" stroke="#f07a6a" stroke-width="1.4"/><circle cx="11" cy="8" r="1" fill="#f07a6a"/></symbol>
+  <symbol id="n-lab" viewBox="0 0 16 16"><path d="M6 2h4M7 2v4.5L3 13.5h10L9 6.5V2" fill="none" stroke="#f2b84b" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="n-notes" viewBox="0 0 16 16"><path d="M3.5 2h6l3 3v9h-9z" fill="none" stroke="#5aa9e6" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 8h5M5.5 10.5h5" stroke="#5aa9e6" stroke-width="1.4"/></symbol>
+  <symbol id="n-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.4" fill="none" stroke="#9aa3b5" stroke-width="1.6"/><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2M3.4 3.4 5 5M11 11l1.6 1.6M3.4 12.6 5 11M11 5l1.6-1.6" stroke="#9aa3b5" stroke-width="1.6"/></symbol>
+</svg>
+
+<div class="editor">
+  <header class="menubar">
+    <div class="file"><b>melvinloos.nl</b><span class="tab">home.tscn</span></div>
+    <div class="run"><small>Hoofdscène →</small><a class="play" href="https://melvinloos.github.io/Grand-Larceny-97/"><svg aria-hidden="true"><use href="#play"/></svg>Speel Grand Larceny '97</a></div>
+  </header>
+
+  <nav class="dock left" aria-label="Scene tree">
+    <h2>Scène</h2>
+    <ul class="tree">
+      <li><a href="#intro"><svg aria-hidden="true"><use href="#n-root"/></svg>MelvinLoos</a>
+        <ul>
+          <li><a href="#intro" data-node="intro"><svg aria-hidden="true"><use href="#n-text"/></svg>Intro<span class="t">Nu</span></a></li>
+          <li><a href="#game" data-node="game"><svg aria-hidden="true"><use href="#n-game"/></svg>GrandLarceny97</a></li>
+          <li><a href="#lab" data-node="lab"><svg aria-hidden="true"><use href="#n-lab"/></svg>Lab<span class="t wip">WIP</span></a></li>
+          <li><a href="#notes" data-node="notes"><svg aria-hidden="true"><use href="#n-notes"/></svg>FieldNotes</a></li>
+          <li><a href="#colofon" data-node="colofon"><svg aria-hidden="true"><use href="#n-gear"/></svg>Colofon</a></li>
+        </ul>
+      </li>
+    </ul>
+    <p class="foot">Elke node is een sectie van deze pagina. Klik om erheen te gaan; de inspector rechts toont de eigenschappen.</p>
+  </nav>
+
+  <main class="canvas">
+    <div class="ruler" aria-hidden="true"><span>0</span><span>256</span><span>512</span><span>768</span><span>1024</span><span>1280</span></div>
+
+    <section class="node" id="intro" aria-labelledby="h-intro">
+      <span class="label">Intro</span>
+      <h1 id="h-intro">Ik bouw games, <span>en leer anderen hoe dat moet.</span></h1>
+      <p class="lede">Ik ben Melvin Loos: creative software developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas.</p>
+      <p style="margin-top:1rem">Deze site is open als een projectbestand: wat ik maak, wat nog niet af is en wat ik onderweg leer. Studenten mogen alles openklappen.</p>
+      <div class="nowbox">
+        <h2>Nu mee bezig <span style="text-transform:none;letter-spacing:0;font-family:var(--mono);font-weight:400">dec 2026</span></h2>
+        <ul><li><b>Lesgeven</b>Creative Software Development, jaar twee.</li><li><b>Godot 4</b>Diep erin: scene tree, signalen, shaders.</li><li><b>AI-workflows</b>In mijn eigen werk, en in de klas.</li></ul>
+      </div>
+    </section>
+
+    <section class="node" id="game" aria-labelledby="h-game">
+      <span class="label">GrandLarceny97</span>
+      <h2 id="h-game">Grand Larceny '97</h2>
+      <div class="viewport"><span class="hud">Viewport · 1280×720</span><img src="assets/gl97-play.png" alt="Gameplay van Grand Larceny '97: top-down straat met taxi's, telefooncel en een park."></div>
+      <div class="gamerow">
+        <p style="max-width:44ch">Mijn speelbare top-down misdaadgame in de geest van de late jaren negentig. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven.</p>
+        <div><a class="btn" href="https://melvinloos.github.io/Grand-Larceny-97/"><svg aria-hidden="true"><use href="#play"/></svg>Speel in browser</a><br><a href="#" style="display:inline-block;margin-top:.75rem">Lees devlog / onder de motorkap</a></div>
+      </div>
+    </section>
+
+    <section class="node" id="lab" aria-labelledby="h-lab">
+      <span class="label">Lab</span>
+      <h2 id="h-lab">Het Lab</h2>
+      <p>Prototypes, Godot-mijlpalen, creative coding en onaf werk. Ik laat het proces zien, want daar leer je van: ook van wat vastliep.</p>
+      <div class="cards">
+        <article class="res"><div class="path"><span>res://lab/optimal_compliance</span><span class="st wip">wip</span></div><h3><a href="https://merubian.itch.io/optimal-compliance">Optimal Compliance</a></h3><p>Mijn tweede game, heel vroeg in ontwikkeling. Al op itch.io.</p></article>
+        <article class="res"><div class="path"><span>res://lab/crt_shader</span><span class="st ok">geleerd</span></div><h3>CRT-shader in Godot 4</h3><p>Scanlines als post-process. <em>Voorbeeldtitel.</em></p></article>
+        <article class="res"><div class="path"><span>res://lab/proc_city</span><span class="st vast">vast</span></div><h3>Procedurele stadsplattegrond</h3><p>Wegen klopten, wijken niet. <em>Voorbeeldtitel.</em></p></article>
+        <div class="res empty">res://lab/volgende<br>Nog niet aangemaakt</div>
+      </div>
+    </section>
+
+    <section class="node" id="notes" aria-labelledby="h-notes">
+      <span class="label">FieldNotes</span>
+      <h2 id="h-notes">Field Notes</h2>
+      <div class="tracks">
+        <div><h3><i></i>AI in de praktijk &amp; de klas</h3><p>Eerlijke reflecties op bouwen met AI, en wat dat betekent voor leren programmeren.</p>
+          <ul class="posts"><li><a href="#">Laat de AI de eerste versie schrijven, niet de laatste</a><small>voorbeeldtitel · nog te schrijven</small></li><li><a href="#">Wat ik mijn studenten vertel over Copilot</a><small>voorbeeldtitel · nog te schrijven</small></li></ul></div>
+        <div class="b"><h3><i></i>Van praktijk naar klaslokaal</h3><p>Lessen uit mijn eerste jaren als docent, na de tech-industrie.</p>
+          <ul class="posts"><li><a href="#">Mijn eerste code review als docent</a><small>voorbeeldtitel · nog te schrijven</small></li><li><a href="#">Wat sprintplanning me niet leerde over lesplanning</a><small>voorbeeldtitel · nog te schrijven</small></li></ul></div>
+      </div>
+    </section>
+
+    <footer class="node colo" id="colofon">
+      <span class="label">Colofon</span>
+      <div><p><b style="color:var(--text)">Onder de motorkap.</b> Gebouwd met Astro en Markdown, gehost op Netlify. Geen framework-runtime in je browser: <a href="#">bekijk de broncode</a> en lees mee.</p></div>
+      <ul><li><a href="https://github.com/MelvinLoos">GitHub</a></li><li><a href="https://www.linkedin.com/in/melvinloos/">LinkedIn</a></li><li><a href="https://merubian.itch.io/optimal-compliance">itch.io</a></li></ul>
+      <div class="fine"><span>© 2026 Melvin Loos</span><a href="/wishlists">verlanglijstjes</a></div>
+    </footer>
+  </main>
+
+  <aside class="dock right" aria-label="Inspector">
+    <h2>Inspector</h2>
+    <div class="insp-head"><svg aria-hidden="true"><use id="insp-icon" href="#n-text"/></svg><span id="insp-name">Intro</span></div>
+    <dl class="props" id="props"></dl>
+  </aside>
+</div>
+
+<script>
+// Inspector volgt de node die in beeld is. Gegevens per sectie: alleen feiten uit de brief.
+const P={
+  intro:{icon:'n-text',g:'Persoon',p:[['naam','Melvin Loos'],['rol','Developer & docent'],['vak','Creative Software Dev'],['taal','nl']]},
+  game:{icon:'n-game',g:'Project',p:[['engine','Godot'],['export','Web'],['status','speelbaar','s'],['invoer','toetsenbord, gamepad']]},
+  lab:{icon:'n-lab',g:'Map',p:[['items','3 + 1 leeg'],['onaf_toegestaan','true','s'],['status','wip','w']]},
+  notes:{icon:'n-notes',g:'Reeksen',p:[['reeks_a','AI & de klas'],['reeks_b','Praktijk → klas'],['posts','nog te schrijven','w']]},
+  colofon:{icon:'n-gear',g:'Build',p:[['framework','Astro'],['content','Markdown'],['host','Netlify'],['view_source','true','s']]}
+};
+const links=[...document.querySelectorAll('[data-node]')],props=document.getElementById('props');
+function show(id){
+  const d=P[id];if(!d)return;
+  links.forEach(a=>a.setAttribute('aria-current',a.dataset.node===id));
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('sel',n.id===id));
+  document.getElementById('insp-name').textContent=document.querySelector(`[data-node=${id}]`).textContent.replace(/(Nu|WIP)$/,'');
+  document.getElementById('insp-icon').setAttribute('href','#'+d.icon);
+  props.innerHTML=`<span class="insp-group">${d.g}</span>`+d.p.map(([k,v,c])=>`<dt>${k}</dt><dd class="${c||''}">${v}</dd>`).join('');
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&show(e.target.id)),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.node').forEach(n=>io.observe(n));
+show('intro');
+</script>
+</body>
+</html>

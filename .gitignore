@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.astro/
+.playwright-mcp/
+
+# omgeving en geheimen
+.env
+.env.*
+!.env.example
+
+# editor en systeem
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# lokale tooling-caches
+.tokenade/
+
+# gegenereerde screenshots en werkbestanden van de ontwerptools
+.impeccable/shots/
+.impeccable/review/
+.impeccable/fix/
+.impeccable/polish*/
+.impeccable/mocks/
+.impeccable/live/
+.impeccable/questions/

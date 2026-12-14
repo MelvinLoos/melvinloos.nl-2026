@@ -1,0 +1,87 @@
+---
+// Basislayout: kop, werkbank en colofon. Elke pagina is een rij modules op dezelfde bank.
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import ExtIcon from '../components/ExtIcon.astro';
+import gameplay from '../assets/gl97-play.png';
+
+// Deelafbeelding voor links in chat en social media.
+const ogImage = await getImage({ src: gameplay, width: 1200, format: 'jpg' });
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = 'Melvin Loos: creative software developer en docent. Games, experimenten en eerlijke notities over AI en lesgeven.',
+  noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · Melvin Loos` : 'Melvin Loos: games bouwen en leren bouwen';
+const path = Astro.url.pathname;
+const SOURCE_URL = 'https://github.com/MelvinLoos/melvinloos.nl-2026';
+const nav = [
+  { href: '/#game', label: 'Game' },
+  { href: '/lab/', label: 'Lab' },
+  { href: '/notes/', label: 'Field Notes' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#d6d0c2" />
+  </head>
+  <body>
+    <a class="key skip" href="#inhoud">Naar de inhoud</a>
+    <div class="wrap">
+      <header class="top">
+        <a class="logo" href="/"><i aria-hidden="true">ML</i>Melvin Loos</a>
+        <nav aria-label="Hoofdmenu">
+          {nav.map((n) => (
+            <a class="key" href={n.href} aria-current={path.startsWith(n.href) && n.href.length > 2 ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </header>
+
+      <main id="inhoud" class="bench">
+        <slot />
+      </main>
+
+      <footer class="mod colo" id="contact">
+        <div>
+          <h2>Onder de motorkap</h2>
+          <p>Gebouwd met Astro, geschreven in Markdown, gehost op Netlify. Studenten: open de broncode en kijk hoe elk blokje in elkaar zit. Er zit niets in dat je zelf niet zou kunnen maken.</p>
+          <p><a href={SOURCE_URL}>Bekijk de broncode van deze site<ExtIcon /></a></p>
+        </div>
+        <div>
+          <h3>Contact &amp; elders</h3>
+          <ul>
+            <li><a href="https://github.com/MelvinLoos">GitHub<ExtIcon /></a></li>
+            <li><a href="https://www.linkedin.com/in/melvinloos/">LinkedIn: stuur me een bericht<ExtIcon /></a></li>
+            <li><a href="https://merubian.itch.io/">itch.io<ExtIcon /></a></li>
+          </ul>
+        </div>
+        <div class="fine">
+          <span>© {new Date().getFullYear()} Melvin Loos · Geen trackers, wel cartridges.</span>
+          <a href="/wishlists/">verlanglijstjes</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

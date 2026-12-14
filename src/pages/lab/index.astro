@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LabCart from '../../components/LabCart.astro';
+const items = (await getCollection('lab')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Het Lab" description="Prototypes, Godot-mijlpalen en onaf werk van Melvin Loos.">
+  <section class="mod head">
+    <span class="sticker">Werk in uitvoering</span>
+    <h1 class="page-title">Het Lab</h1>
+    <p>Prototypes, Godot-mijlpalen, creative coding en dingen die halverwege strandden. Ze staan hier met opzet: het leerproces laten zien is net zo belangrijk als het eindproduct.</p>
+    <p class="legend"><span class="st st-bezig">bezig</span><span class="st st-geleerd">geleerd</span><span class="st st-vast">vast</span><span>Vast: ik zit klem. Elke status heeft een eigen vorm.</span></p>
+  </section>
+  <section class="tray" aria-labelledby="tray-h">
+    <h2 class="sticker" id="tray-h">Alle experimenten</h2>
+    {items.map((item) => <LabCart item={item} />)}
+    <div class="empty">Leeg slot: volgend experiment</div>
+  </section>
+</Base>
+<style>
+  .head { grid-column: 1 / -1; }
+  .head p { max-width: 62ch; font-size: 1.125rem; }
+  .tray .sticker { grid-column: 1 / -1; justify-self: start; margin: 0; }
+  .tray {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem;
+    background: var(--plastic); border-radius: var(--radius); padding: clamp(1rem, 2.4vw, 1.75rem);
+    box-shadow: inset 3px 3px 0 rgba(30,27,24,.28), inset -2px -2px 0 rgba(251,246,234,.5);
+  }
+</style>

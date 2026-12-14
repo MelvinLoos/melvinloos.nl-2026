@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin Loos — Optie 3: Cartridge-werkbank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,600;0,800;0,900;1,400&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Wereld: een werkbank vol cartridges. Spuitgietplastic, papieren labels, 2px inktranden en harde schaduwen die je kunt indrukken. */
+:root{
+  --putty:#d6d0c2; --plastic:#bdb6a6; --label:#fbf6ea; --ink:#1e1b18; --muted:#433d2f;
+  --tomato:#c63a1e; --mustard:#f0b23a; --teal:#18766b; --sky:#8fc6d9;
+  --sans:"Chivo",sans-serif; --pix:"Pixelify Sans",monospace;
+  --b:2px solid var(--ink); --sh:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0}
+::selection{background:var(--mustard);color:var(--ink)}
+body{background:var(--putty);color:var(--ink);font:400 1.0625rem/1.55 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:1.25rem clamp(1rem,3vw,2rem) 3rem}
+
+/* bovenrand: de bank zelf */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.logo{display:flex;align-items:center;gap:.75rem;font:900 1.25rem/1 var(--sans);text-decoration:none;letter-spacing:-.01em}
+.logo i{width:34px;height:34px;background:var(--tomato);border:var(--b);box-shadow:2px 2px 0 var(--ink);display:grid;place-content:center;font:700 .875rem/1 var(--pix);font-style:normal;color:var(--label)}
+.top nav{display:flex;gap:.5rem;flex-wrap:wrap}
+.key{font:700 .9375rem/1 var(--pix);text-decoration:none;background:var(--label);border:var(--b);box-shadow:2px 2px 0 var(--ink);padding:.55rem .8rem;transition:transform .08s,box-shadow .08s}
+.key:hover{background:var(--mustard)}
+.key:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+
+/* bento */
+.bench{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem}
+.mod{background:var(--label);border:var(--b);box-shadow:var(--sh);border-radius:14px;padding:clamp(1.25rem,2.4vw,2rem);position:relative;min-width:0}
+.mod h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.05 var(--sans);letter-spacing:-.02em}
+.tag{display:inline-block;font:700 .8125rem/1 var(--pix);background:var(--ink);color:var(--label);padding:.35rem .55rem;border-radius:4px;margin-bottom:1rem}
+
+/* intro-module */
+.intro{grid-column:span 8;background:var(--label);display:grid;grid-template-columns:auto 1fr;gap:1.75rem;align-items:start}
+.avatar{width:120px;height:120px;border:var(--b);border-radius:10px;background:var(--sky);image-rendering:pixelated;overflow:hidden}
+.avatar svg{width:100%;height:100%}
+.intro h1{font:900 clamp(2.4rem,4.6vw,4rem)/.95 var(--sans);letter-spacing:-.035em}
+.intro h1 span{color:var(--tomato)}
+.intro p{font-size:1.25rem;line-height:1.5;margin-top:1rem;max-width:46ch}
+.avatar-note{font:500 .75rem/1.3 var(--pix);color:var(--muted);margin-top:.5rem;max-width:120px}
+
+/* /nu als cartridge die in een slot steekt */
+.now{grid-column:span 4;background:var(--mustard);border-radius:14px 14px 6px 6px;padding-top:2.5rem}
+.now::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:60%;height:12px;border:var(--b);border-radius:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 10px)}
+.now ul{list-style:none;padding:0;margin-top:.25rem}
+.now li{display:flex;gap:.75rem;align-items:baseline;padding:.65rem 0;border-top:2px solid var(--ink)}
+.now li b{font:700 1rem/1 var(--pix);min-width:6.5rem}
+.now small{display:block;margin-top:.75rem;font:500 .8125rem/1 var(--pix)}
+
+/* game: grootste module */
+.game{grid-column:span 8;grid-row:span 2;background:var(--tomato);color:var(--label);display:flex;flex-direction:column;gap:1.25rem}
+.game .shot{border:var(--b);border-radius:8px;overflow:hidden;background:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.game .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.game h2{font-size:clamp(2.25rem,4vw,3.5rem);color:var(--label)}
+.game .row{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.game p{max-width:46ch;color:#fffaf2}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem}
+.chips span{font:700 .8125rem/1 var(--pix);border:2px solid var(--label);padding:.35rem .5rem;border-radius:4px}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:900 1.25rem/1 var(--sans);text-decoration:none;color:var(--ink);background:var(--mustard);border:var(--b);border-radius:10px;padding:1rem 1.4rem;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{background:var(--label)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn svg{width:20px;height:20px}
+.ghost{font:600 1rem/1 var(--sans);color:var(--label);text-underline-offset:.2em;margin-top:.9rem;display:inline-block}
+
+/* lab: losse cartridges */
+.lab{grid-column:span 4;grid-row:span 2;background:var(--plastic)}
+.lab>p{font-size:1rem;margin-bottom:1rem}
+.carts{display:grid;gap:.75rem}
+.cart{background:var(--label);border:var(--b);border-radius:8px 8px 3px 3px;padding:.9rem 1rem;box-shadow:3px 3px 0 var(--ink);display:grid;grid-template-columns:1fr auto;gap:.25rem .75rem}
+.cart h3{font:800 1.0625rem/1.2 var(--sans)}
+.cart p{grid-column:1/-1;font-size:.9375rem;color:var(--muted)}
+.cart .ph{grid-column:1/-1;font:500 .75rem/1 var(--pix);color:var(--muted)}
+.st{font:700 .75rem/1 var(--pix);padding:.3rem .45rem;border:var(--b);border-radius:4px;align-self:start;white-space:nowrap}
+.st.wip{background:var(--mustard)} .st.ok{background:var(--teal);color:var(--label)} .st.vast{background:var(--label);text-decoration:line-through}
+.cart.empty{background:transparent;border-style:dashed;box-shadow:none;display:block;text-align:center;font:500 .9375rem/1.3 var(--pix);color:var(--muted);padding:1.25rem}
+
+/* field notes: twee memory cards */
+.track{grid-column:span 6}
+.track.a{background:var(--sky)} .track.b{background:var(--label)}
+.track>p{margin:.5rem 0 1rem;max-width:52ch}
+.track ul{list-style:none;padding:0}
+.track li{border-top:2px solid var(--ink);padding:.8rem 0}
+.track li a{font:800 1.1875rem/1.3 var(--sans);text-decoration:none}
+.track li a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.track li small{display:block;font:500 .75rem/1.4 var(--pix);color:var(--muted);margin-top:.2rem}
+
+/* colofon */
+.colo{grid-column:span 12;background:var(--ink);color:var(--label);box-shadow:4px 4px 0 var(--tomato);display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+.colo h2{color:var(--mustard)}
+.colo p{max-width:48ch;margin-top:.75rem;color:#e9e3d4}
+.colo ul{list-style:none;padding:0;line-height:2.1}
+.colo a{color:var(--label);text-underline-offset:.2em}
+.colo a:hover{color:var(--mustard)}
+.colo h3{font:700 .875rem/1 var(--pix);color:#bdb6a6;margin-bottom:.5rem}
+.fine{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid #4a443c;padding-top:1rem;font:500 .8125rem/1 var(--pix);color:#a49d8e}
+.fine a{color:#a49d8e;text-decoration:none}
+
+@media (max-width:1000px){
+  .intro,.now,.game,.lab,.track{grid-column:span 12;grid-row:auto}
+  .colo{grid-template-columns:1fr}
+}
+@media (max-width:560px){.intro{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 20 20"><path d="M5 3v14l12-7z" fill="currentColor"/></symbol>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><i>ML</i>Melvin Loos</a>
+    <nav aria-label="Hoofdmenu"><a class="key" href="#game">Game</a><a class="key" href="#lab">Lab</a><a class="key" href="#notes">Field Notes</a><a class="key" href="#colofon">Colofon</a></nav>
+  </header>
+
+  <main class="bench">
+    <section class="mod intro" aria-labelledby="h1">
+      <div>
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#8fc6d9"/><rect x="4" y="3" width="8" height="3" fill="#1e1b18"/><rect x="4" y="6" width="8" height="5" fill="#e8b48a"/><rect x="5" y="7" width="2" height="1" fill="#1e1b18"/><rect x="9" y="7" width="2" height="1" fill="#1e1b18"/><rect x="6" y="9" width="4" height="1" fill="#a65a3a"/><rect x="3" y="12" width="10" height="4" fill="#e0492b"/><rect x="7" y="12" width="2" height="2" fill="#fbf6ea"/></svg>
+        </div>
+        <p class="avatar-note">pixel-avatar<br>(placeholder)</p>
+      </div>
+      <div>
+        <h1 id="h1">Ik bouw games <span>en leer anderen bouwen.</span></h1>
+        <p>Creative software developer en docent Creative Software Development. Na jaren in de praktijk sta ik voor de klas. Dit is mijn werkbank: af, half af en mislukt, allemaal zichtbaar.</p>
+      </div>
+    </section>
+
+    <aside class="mod now" aria-labelledby="now-h">
+      <span class="tag" id="now-h">Nu mee bezig</span>
+      <ul>
+        <li><b>Lesgeven</b>Creative Software Dev</li>
+        <li><b>Godot 4</b>Diep erin, tot in de shaders</li>
+        <li><b>AI-workflows</b>In mijn werk én in de klas</li>
+      </ul>
+      <small>Bijgewerkt december 2026</small>
+    </aside>
+
+    <section class="mod game" id="game" aria-labelledby="game-h">
+      <div class="shot"><img src="assets/gl97-play.png" alt="Gameplay van Grand Larceny '97: top-down straat met taxi's, telefooncel en een park."></div>
+      <div class="row">
+        <div>
+          <h2 id="game-h">Grand Larceny '97</h2>
+          <p>Mijn speelbare top-down misdaadgame, in de geest van de late jaren negentig. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven.</p>
+          <div class="chips"><span>Godot</span><span>Web-export</span><span>Gamepad</span></div>
+        </div>
+        <div>
+          <a class="btn" href="https://melvinloos.github.io/Grand-Larceny-97/"><svg aria-hidden="true"><use href="#play"/></svg>Speel in browser</a><br>
+          <a class="ghost" href="#">Lees devlog / onder de motorkap</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod lab" id="lab" aria-labelledby="lab-h">
+      <span class="tag">Werk in uitvoering</span>
+      <h2 id="lab-h">Het Lab</h2>
+      <p>Prototypes, Godot-mijlpalen en schetsen. Niet af is hier gewoon een status.</p>
+      <div class="carts">
+        <article class="cart"><h3><a href="https://merubian.itch.io/optimal-compliance">Optimal Compliance</a></h3><span class="st wip">bezig</span><p>Tweede game, heel vroeg. Al op itch.io.</p></article>
+        <article class="cart"><h3>CRT-shader, Godot 4</h3><span class="st ok">geleerd</span><p>Scanlines als post-process.</p><span class="ph">voorbeeldtitel</span></article>
+        <article class="cart"><h3>Procedurele stad</h3><span class="st vast">vast</span><p>Wegen klopten, wijken niet.</p><span class="ph">voorbeeldtitel</span></article>
+        <div class="cart empty">Leeg slot: volgend experiment</div>
+      </div>
+    </section>
+
+    <section class="mod track a" id="notes" aria-labelledby="ta">
+      <span class="tag">Field Notes · A</span>
+      <h2 id="ta">AI in de praktijk &amp; de klas</h2>
+      <p>Eerlijke reflecties op bouwen met AI, en wat dat betekent voor leren programmeren.</p>
+      <ul><li><a href="#">Laat de AI de eerste versie schrijven, niet de laatste</a><small>voorbeeldtitel · nog te schrijven</small></li><li><a href="#">Wat ik mijn studenten vertel over Copilot</a><small>voorbeeldtitel · nog te schrijven</small></li></ul>
+    </section>
+    <section class="mod track b" aria-labelledby="tb">
+      <span class="tag">Field Notes · B</span>
+      <h2 id="tb">Van praktijk naar klaslokaal</h2>
+      <p>Lessen uit mijn eerste jaren als docent, na de tech-industrie.</p>
+      <ul><li><a href="#">Mijn eerste code review als docent</a><small>voorbeeldtitel · nog te schrijven</small></li><li><a href="#">Wat sprintplanning me niet leerde over lesplanning</a><small>voorbeeldtitel · nog te schrijven</small></li></ul>
+    </section>
+
+    <footer class="mod colo" id="colofon">
+      <div><h2>Onder de motorkap</h2><p>Gebouwd met Astro, geschreven in Markdown, gehost op Netlify. Studenten: open de broncode en kijk hoe elk blokje in elkaar zit.</p><p><a href="#">Bekijk de broncode</a></p></div>
+      <div><h3>Elders</h3><ul><li><a href="https://github.com/MelvinLoos">GitHub</a></li><li><a href="https://www.linkedin.com/in/melvinloos/">LinkedIn</a></li><li><a href="https://merubian.itch.io/optimal-compliance">itch.io</a></li></ul></div>
+      <div><h3>Colofon</h3><ul><li>© 2026 Melvin Loos</li></ul></div>
+      <div class="fine"><span>Geen trackers, wel cartridges.</span><a href="/wishlists">verlanglijstjes</a></div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

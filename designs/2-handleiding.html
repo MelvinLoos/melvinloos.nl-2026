@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin Loos — Optie 2: Handleiding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:ital,wght@0,400;0,600;1,400&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* Wereld: de gedrukte handleiding uit de gamedoos, jaren 90. Elk onderdeel is een opengeslagen spread op één rug. */
+:root{
+  --desk:#2a2724; --paper:#f6efdc; --paper-edge:#e6dcc2;
+  --ink:#1c1a17; --muted:#5b554a; --red:#c4122f; --yellow:#f3c623;
+  --cond:"Barlow Condensed",sans-serif; --body:"Barlow",sans-serif; --pix:"Silkscreen",monospace;
+}
+*{box-sizing:border-box;margin:0}
+::selection{background:var(--yellow);color:var(--ink)}
+body{background:var(--desk);color:var(--ink);font:400 1.125rem/1.6 var(--body);padding:clamp(1rem,3vw,3rem) clamp(.75rem,2vw,2rem) 4rem}
+a{color:var(--red);text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+img{display:block;max-width:100%}
+
+/* het boekje */
+.book{max-width:1240px;margin:0 auto;position:relative}
+.spread{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);position:relative;margin-bottom:clamp(1.5rem,3vw,2.5rem);box-shadow:0 30px 50px -30px rgba(0,0,0,.8),0 2px 0 var(--paper-edge)}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:70px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(60,45,20,.16) 45%,rgba(60,45,20,.28) 50%,rgba(60,45,20,.16) 55%,transparent);pointer-events:none}
+.page{display:flex;flex-direction:column;padding:clamp(2rem,4vw,3.5rem) clamp(1.75rem,4vw,3.75rem) 4.5rem;position:relative;min-height:36rem}
+.folio{position:absolute;bottom:1.5rem;font:400 .75rem/1 var(--pix);color:var(--muted)}
+.page.l .folio{left:clamp(1.75rem,4vw,3.75rem)} .page.r .folio{right:clamp(1.75rem,4vw,3.75rem)}
+.runner{font:600 .875rem/1 var(--cond);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;order:99;margin-top:auto;padding-top:2.5rem;border-bottom:0;background:linear-gradient(var(--ink),var(--ink)) 0 2rem/100% 2px no-repeat}
+
+/* duimindex-tabs aan de rechterrand */
+.tabs{position:sticky;top:2rem;float:right;margin-right:-2.6rem;display:flex;flex-direction:column;gap:4px;z-index:3;list-style:none;padding:0}
+.tabs a{display:block;writing-mode:vertical-rl;font:800 .875rem/1 var(--cond);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;color:var(--paper);background:var(--ink);padding:1rem .6rem;border-radius:0 6px 6px 0}
+.tabs a:hover,.tabs a[aria-current]{background:var(--red)}
+
+h1,h2,h3{font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+h1{font-size:clamp(3rem,6.5vw,5.5rem);font-style:italic}
+h2{font-size:clamp(2.25rem,4vw,3.25rem);font-style:italic;margin-bottom:1.25rem}
+h3{font-size:1.5rem;margin:1.75rem 0 .5rem}
+.red{color:var(--red)}
+p+p{margin-top:1rem}
+.lede{font-size:1.3125rem;line-height:1.5;margin-top:1.5rem;max-width:36ch}
+
+/* cover-kant */
+.cover{background:var(--red);color:var(--paper)}
+.cover .runner{color:var(--paper);background-image:linear-gradient(var(--paper),var(--paper))}
+.cover h1{color:var(--paper)}
+.cover h1 span{color:var(--yellow)}
+.cover .lede{color:#fff4e0}
+.cover .folio{color:#ffd9d9}
+.badge{margin:2rem 0 0 auto;width:7.5rem;height:7.5rem;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-content:center;text-align:center;font:800 1rem/1 var(--cond);text-transform:uppercase;transform:rotate(-10deg)}
+.badge b{font-size:2.25rem;display:block}
+
+/* "voordat je begint" checklist = /nu */
+.check{list-style:none;padding:0;margin-top:1rem}
+.check li{display:grid;grid-template-columns:2.25rem 1fr;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--paper-edge)}
+.check .n{width:2.25rem;height:2.25rem;background:var(--ink);color:var(--paper);display:grid;place-content:center;font:400 .875rem/1 var(--pix)}
+.check b{font:800 1.25rem/1.1 var(--cond);text-transform:uppercase;display:block}
+.note{margin-top:2rem;border:2px solid var(--ink);padding:1rem 1.25rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;font-size:1rem}
+.note .ic{font:800 1rem/1 var(--cond);text-transform:uppercase;background:var(--yellow);padding:.4rem .5rem;border:2px solid var(--ink)}
+
+/* game-spread */
+.screen{border:3px solid var(--ink);background:var(--ink)}
+.screen img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cap{font:400 .8125rem/1.5 var(--pix);color:var(--muted);margin-top:.6rem}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.25rem}
+.thumbs img{border:2px solid var(--ink);aspect-ratio:16/9;object-fit:cover}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem;margin:1.25rem 0 1.75rem;font-size:1rem}
+.spec dt{font:800 1rem/1.5 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;gap:.75rem;font:800 1.375rem/1 var(--cond);text-transform:uppercase;font-style:italic;letter-spacing:.02em;text-decoration:none;color:var(--paper);background:var(--red);padding:1rem 1.5rem 1rem 1.25rem;border:3px solid var(--ink);transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
+.btn:hover{background:var(--ink);transform:translateY(-2px)}
+.btn svg{width:22px;height:22px}
+.sec{display:block;margin-top:1rem;font-weight:600}
+
+/* lab als "extra levels" */
+.levels{list-style:none;padding:0;counter-reset:lv}
+.levels li{display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;padding:1.25rem 0;border-top:2px solid var(--ink)}
+.levels li:last-child{border-bottom:2px solid var(--ink)}
+.lv{font:400 .75rem/1.2 var(--pix);text-align:center;border:2px solid var(--ink);padding:.5rem .25rem;align-self:start}
+.lv b{display:block;font-size:1.25rem;margin-top:.25rem}
+.levels h3{margin:0 0 .3rem;font-size:1.4rem}
+.levels p{font-size:1rem}
+.st{display:inline-block;font:800 .8125rem/1 var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:.25rem .45rem;margin-left:.5rem;vertical-align:middle;border:2px solid var(--ink)}
+.st.wip{background:var(--yellow)} .st.vast{background:transparent;text-decoration:line-through} .st.ok{background:var(--ink);color:var(--paper)}
+.ph{font:400 .75rem/1.2 var(--pix);color:var(--muted);display:block;margin-top:.4rem}
+.blank{color:var(--muted);font-style:italic}
+
+/* tips van de ontwikkelaar */
+.tip{border:3px solid var(--ink);padding:1.5rem;margin-top:1.25rem;position:relative}
+.tip h3{margin-top:0}
+.tip ul{list-style:none;padding:0}
+.tip li{padding:.75rem 0;border-top:1px dashed var(--muted)}
+.tip li a{font-weight:600;color:var(--ink);text-decoration:none;font-size:1.125rem}
+.tip li a:hover{color:var(--red);text-decoration:underline}
+.tip .lbl{position:absolute;top:-1rem;left:1rem;background:var(--paper);padding:0 .5rem;font:400 .75rem/2 var(--pix)}
+
+/* achterkant */
+.back{background:var(--ink);color:var(--paper)}
+.back .runner{color:#c9c1ae;background-image:linear-gradient(#c9c1ae,#c9c1ae)}
+.back a{color:var(--yellow)}
+.back ul{list-style:none;padding:0;font-size:1.125rem;line-height:2}
+.back .fine{position:absolute;bottom:1.5rem;left:clamp(1.75rem,4vw,3.75rem);right:clamp(1.75rem,4vw,3.75rem);display:flex;justify-content:space-between;font:400 .6875rem/1.4 var(--pix);color:#9d968a}
+.back .fine a{color:#9d968a;text-decoration:none}
+.back .fine a:hover{color:var(--paper)}
+.warranty{border:2px solid var(--paper);padding:1.25rem;font-size:1rem;margin-top:1.5rem}
+
+@media (max-width:860px){
+  .spread{grid-template-columns:1fr}
+  .spread::after{display:none}
+  .page{min-height:0}
+  .page.r{border-top:2px dashed var(--paper-edge)}
+  .tabs{display:none}
+  .badge{position:static;margin-top:2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 20 20"><path d="M5 3.5v13L16 10z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="book">
+  <nav aria-label="Hoofdstukken"><ul class="tabs">
+    <li><a href="#start" aria-current="true">Start</a></li><li><a href="#game">Game</a></li><li><a href="#lab">Lab</a></li><li><a href="#notes">Tips</a></li><li><a href="#colofon">Colofon</a></li>
+  </ul></nav>
+
+  <main>
+  <!-- Spread 1 -->
+  <div class="spread" id="start">
+    <div class="page l cover">
+      <div class="runner"><span>melvinloos.nl</span><span>Handleiding</span></div>
+      <h1>Melvin Loos <span>bouwt games</span> en leert jou hoe.</h1>
+      <p class="lede">Creative software developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas, en deze site is mijn werkplaats: wat ik maak, wat nog niet af is, en wat ik onderweg leer.</p>
+      <div class="badge" aria-hidden="true"><b>1P</b>Speler-<br>docent</div>
+      <span class="folio">p. 1</span>
+    </div>
+    <div class="page r">
+      <div class="runner"><span>Voordat je begint</span><span>Nu mee bezig</span></div>
+      <h2>Nu mee <span class="red">bezig</span></h2>
+      <ol class="check">
+        <li><span class="n">1</span><div><b>Lesgeven</b>Creative Software Development. Jaar twee voor de klas, na jaren in de industrie.</div></li>
+        <li><span class="n">2</span><div><b>Godot 4</b>Diep erin: scene tree, signalen, shaders, en de web-export.</div></li>
+        <li><span class="n">3</span><div><b>AI-workflows</b>Hoe bouw ik met AI zonder het denken uit te besteden, en hoe leer ik dat aan studenten?</div></li>
+      </ol>
+      <div class="note"><span class="ic">Let op</span><p>Deze lijst verandert. Laatst bijgewerkt: december 2026.</p></div>
+      <span class="folio">p. 2</span>
+    </div>
+  </div>
+
+  <!-- Spread 2 -->
+  <div class="spread" id="game">
+    <div class="page l">
+      <div class="runner"><span>Hoofdstuk 1</span><span>Het spel</span></div>
+      <figure class="screen"><img src="assets/gl97-play.png" alt="Gameplay van Grand Larceny '97: top-down straat met taxi's en een park."></figure>
+      <p class="cap">Fig. 1 — Division St, overdag. Echte screenshot uit de browserversie.</p>
+      <div class="thumbs"><img src="assets/gl97-title.png" alt="Titelscherm van Grand Larceny '97."><div class="blank" style="border:2px dashed var(--muted);display:grid;place-content:center;font-size:.9rem;padding:1rem;text-align:center">Ruimte voor een GIF<br>of tweede still</div></div>
+      <span class="folio">p. 3</span>
+    </div>
+    <div class="page r">
+      <div class="runner"><span>Hoofdstuk 1</span><span>Grand Larceny '97</span></div>
+      <h2>Grand Larceny <span class="red">'97</span></h2>
+      <p>Een speelbare top-down misdaadgame als liefdesbrief aan de pc-games van de late jaren negentig. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven.</p>
+      <dl class="spec"><dt>Engine</dt><dd>Godot</dd><dt>Platform</dt><dd>Browser (web-export)</dd><dt>Besturing</dt><dd>Toetsenbord of gamepad</dd><dt>Status</dt><dd>Speelbaar</dd></dl>
+      <a class="btn" href="https://melvinloos.github.io/Grand-Larceny-97/"><svg aria-hidden="true"><use href="#play"/></svg>Speel in browser</a>
+      <a class="sec" href="#">Lees devlog / onder de motorkap</a>
+      <span class="folio">p. 4</span>
+    </div>
+  </div>
+
+  <!-- Spread 3 -->
+  <div class="spread" id="lab">
+    <div class="page l">
+      <div class="runner"><span>Hoofdstuk 2</span><span>Extra levels</span></div>
+      <h2>Het <span class="red">Lab</span></h2>
+      <p class="lede" style="margin-top:0">Prototypes, Godot-mijlpalen en creative coding. Veel is niet af, en dat is precies de bedoeling.</p>
+      <div class="note"><span class="ic">Tip</span><p>Studenten: kijk vooral naar wat er vastliep. Daar zit de les.</p></div>
+      <span class="folio">p. 5</span>
+    </div>
+    <div class="page r">
+      <div class="runner"><span>Hoofdstuk 2</span><span>Levelselectie</span></div>
+      <ol class="levels">
+        <li><span class="lv">LVL<b>01</b></span><div><h3><a href="https://merubian.itch.io/optimal-compliance">Optimal Compliance</a><span class="st wip">Mee bezig</span></h3><p>Mijn tweede game, heel vroeg in ontwikkeling, al op itch.io.</p></div></li>
+        <li><span class="lv">LVL<b>02</b></span><div><h3>CRT-shader in Godot 4<span class="st ok">Gehaald</span></h3><p>Scanlines als post-process; wat werkte en wat te veel was.</p><span class="ph">voorbeeldtitel</span></div></li>
+        <li><span class="lv">LVL<b>03</b></span><div><h3>Procedurele stad<span class="st vast">Vast</span></h3><p>Wegen klopten, wijken niet. Notities erbij.</p><span class="ph">voorbeeldtitel</span></div></li>
+        <li><span class="lv">LVL<b>??</b></span><div><p class="blank">Volgend level nog niet ontgrendeld.</p></div></li>
+      </ol>
+      <span class="folio">p. 6</span>
+    </div>
+  </div>
+
+  <!-- Spread 4 -->
+  <div class="spread" id="notes">
+    <div class="page l">
+      <div class="runner"><span>Hoofdstuk 3</span><span>Tips van de ontwikkelaar</span></div>
+      <h2>Field <span class="red">Notes</span></h2>
+      <div class="tip"><span class="lbl">Reeks A</span><h3>AI in de praktijk &amp; de klas</h3><p>Eerlijk over bouwen met AI, en wat het betekent voor leren programmeren.</p>
+        <ul><li><a href="#">Laat de AI de eerste versie schrijven, niet de laatste</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li><li><a href="#">Wat ik mijn studenten vertel over Copilot</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li></ul></div>
+      <span class="folio">p. 7</span>
+    </div>
+    <div class="page r">
+      <div class="runner"><span>Hoofdstuk 3</span><span>Tips van de ontwikkelaar</span></div>
+      <div class="tip" style="margin-top:5.2rem"><span class="lbl">Reeks B</span><h3>Van praktijk naar klaslokaal</h3><p>Lessen uit mijn eerste jaren als docent, na de tech-industrie.</p>
+        <ul><li><a href="#">Mijn eerste code review als docent</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li><li><a href="#">Wat sprintplanning me niet leerde over lesplanning</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li></ul></div>
+      <span class="folio">p. 8</span>
+    </div>
+  </div>
+  </main>
+
+  <!-- Achterkant -->
+  <footer class="spread" id="colofon">
+    <div class="page l back">
+      <div class="runner"><span>Achterkant</span><span>Colofon</span></div>
+      <h2>Contact &amp; <span style="color:var(--yellow)">ondersteuning</span></h2>
+      <ul><li><a href="https://github.com/MelvinLoos">GitHub</a></li><li><a href="https://www.linkedin.com/in/melvinloos/">LinkedIn</a></li><li><a href="https://merubian.itch.io/optimal-compliance">itch.io</a></li></ul>
+      <span class="folio" style="color:#9d968a">p. 9</span>
+    </div>
+    <div class="page r back">
+      <div class="runner"><span>Onder de motorkap</span><span>Voor studenten</span></div>
+      <p>Deze site is gebouwd met Astro en geschreven in Markdown. Rechtsklik, kies <em>Paginabron weergeven</em>, en lees mee: er zit niets in dat je niet zelf zou kunnen maken.</p>
+      <div class="warranty"><a href="#">Bekijk de broncode op GitHub</a></div>
+      <div class="fine"><span>© 2026 Melvin Loos</span><a href="/wishlists">verlanglijstjes</a></div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

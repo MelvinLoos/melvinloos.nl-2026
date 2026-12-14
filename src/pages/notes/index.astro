@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+import { TRACKS } from '../../data/tracks';
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Field Notes" description="Eerlijke notities over AI in de praktijk en de klas, en over de overstap van de tech-industrie naar het onderwijs.">
+  <section class="mod head">
+    <h1 class="page-title">Field Notes</h1>
+    <p>Twee reeksen notities: wat ik leer van bouwen met AI, en wat ik leer van voor de klas staan.</p>
+  </section>
+  <section class="mod track ai" aria-labelledby="ta">
+    <span class="sticker">{TRACKS.ai.tag}</span>
+    <h2 class="t" id="ta">{TRACKS.ai.title}</h2>
+    <p>{TRACKS.ai.blurb}</p>
+    <NoteList notes={notes.filter((n) => n.data.track === 'ai')} />
+  </section>
+  <section class="mod track" aria-labelledby="tb">
+    <span class="sticker">{TRACKS.klas.tag}</span>
+    <h2 class="t" id="tb">{TRACKS.klas.title}</h2>
+    <p>{TRACKS.klas.blurb}</p>
+    <NoteList notes={notes.filter((n) => n.data.track === 'klas')} />
+  </section>
+</Base>
+<style>
+  .head { grid-column: 1 / -1; }
+  .head p { max-width: 62ch; font-size: 1.125rem; }
+  .track { grid-column: span 6; }
+  .ai { background: var(--sky); }
+  .ai :global(.ph) { color: #2c2a22; }
+  .t { font: 900 clamp(1.6rem, 2.6vw, 2.2rem)/1.05 var(--sans); letter-spacing: -.02em; }
+  .track > p { margin: .5rem 0 1rem; max-width: 52ch; }
+</style>

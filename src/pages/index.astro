@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LabCart from '../components/LabCart.astro';
+import NoteList from '../components/NoteList.astro';
+import ExtIcon from '../components/ExtIcon.astro';
+import { TRACKS } from '../data/tracks';
+import gameplay from '../assets/gl97-play.png';
+
+const lab = (await getCollection('lab')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+const ai = notes.filter((n) => n.data.track === 'ai').slice(0, 2);
+const klas = notes.filter((n) => n.data.track === 'klas').slice(0, 2);
+const devlog = await getEntry('devlog', 'grand-larceny-97');
+const GAME_URL = 'https://melvinloos.github.io/Grand-Larceny-97/';
+---
+<Base>
+  <section class="mod intro" aria-labelledby="intro-h">
+    <svg class="avatar" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <rect width="16" height="16" fill="#8fc6d9" />
+      <rect x="4" y="3" width="8" height="3" fill="#1e1b18" />
+      <rect x="4" y="6" width="8" height="5" fill="#e8b48a" />
+      <rect x="5" y="7" width="2" height="1" fill="#1e1b18" />
+      <rect x="9" y="7" width="2" height="1" fill="#1e1b18" />
+      <rect x="6" y="9" width="4" height="1" fill="#a65a3a" />
+      <rect x="3" y="12" width="10" height="4" fill="#c63a1e" />
+      <rect x="7" y="12" width="2" height="2" fill="#fbf6ea" />
+    </svg>
+    <div>
+      <h1 id="intro-h">Ik bouw games <span>en leer anderen bouwen.</span></h1>
+      <p>Developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas. Dit is mijn werkbank: af, half af en mislukt, allemaal zichtbaar.</p>
+      <a class="key reach" href="https://www.linkedin.com/in/melvinloos/">Zeg hoi op LinkedIn<ExtIcon /></a>
+    </div>
+  </section>
+
+  <aside class="mod now" aria-labelledby="now-h">
+    <h2 class="sticker" id="now-h">Nu mee bezig</h2>
+    <ul>
+      <li><b>Lesgeven</b><span>Creative Software Development</span></li>
+      <li><b>Godot 4</b><span>Diep erin, tot in de shaders</span></li>
+      <li><b>AI-workflows</b><span>In mijn werk én in de klas</span></li>
+    </ul>
+    <small>Bijgewerkt december 2026</small>
+  </aside>
+
+  <section class="mod game" id="game" aria-labelledby="game-h">
+    <div class="row">
+      <div>
+        <h2 id="game-h">Grand Larceny '97</h2>
+        <p>Mijn speelbare top-down misdaadgame, geïnspireerd op de allereerste GTA. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven.</p>
+        <ul class="chips" aria-label="Techniek"><li>Godot</li><li>Web-export</li></ul>
+      </div>
+      <div class="actions">
+        <a class="btn" href={GAME_URL}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z" fill="currentColor" /></svg>
+          Speel in browser<ExtIcon />
+        </a>
+        <p class="req">Opent op GitHub Pages. Speel met toetsenbord of gamepad; aanraken werkt nog niet.</p>
+        <a class="ghost" href="/devlog/grand-larceny-97/">Lees de devlog</a>
+        {devlog?.data.voorbeeld && <span class="ph">nog te schrijven</span>}
+      </div>
+    </div>
+    <a class="shot" href={GAME_URL} tabindex="-1" aria-hidden="true">
+      <Image src={gameplay} alt="" widths={[640, 960, 1280]} sizes="(max-width: 1000px) 100vw, 860px" loading="eager" />
+    </a>
+
+  </section>
+
+  <section class="lab" id="lab" aria-labelledby="lab-h">
+    <span class="sticker">Werk in uitvoering</span>
+    <h2 id="lab-h">Het Lab</h2>
+    <p>Prototypes, Godot-mijlpalen en schetsen. Niet af is hier gewoon een status.</p>
+    <p class="legend"><span class="st st-bezig">bezig</span><span class="st st-geleerd">geleerd</span><span class="st st-vast">vast</span><span>Vast: ik zit klem.</span></p>
+    <div class="carts">
+      {lab.map((item) => <LabCart item={item} />)}
+      <div class="empty">Leeg slot: volgend experiment</div>
+    </div>
+    <a class="key all" href="/lab/">Alles in het Lab</a>
+  </section>
+
+  <section class="mod track ai" id="notes" aria-labelledby="ta">
+    <span class="sticker">{TRACKS.ai.tag}</span>
+    <h2 id="ta">{TRACKS.ai.title}</h2>
+    <p>{TRACKS.ai.blurb}</p>
+    <NoteList notes={ai} />
+  </section>
+  <section class="mod track klas" aria-labelledby="tb">
+    <span class="sticker">{TRACKS.klas.tag}</span>
+    <h2 id="tb">{TRACKS.klas.title}</h2>
+    <p>{TRACKS.klas.blurb}</p>
+    <NoteList notes={klas} />
+  </section>
+  <p class="notes-all"><a class="key" href="/notes/">Alle Field Notes</a></p>
+</Base>
+
+<style>
+  /* intro: het grote label */
+  .intro { grid-column: span 8; display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: start; }
+  .avatar { width: 120px; height: 120px; border: var(--line); border-radius: 10px; }
+  h1 { font: 900 clamp(2.4rem, 4.6vw, 4rem)/.95 var(--sans); letter-spacing: -.035em; }
+  h1 span { color: var(--tomato); }
+  .intro p { font-size: 1.25rem; line-height: 1.5; margin-top: 1rem; max-width: 46ch; }
+  .reach { margin-top: 1.25rem; }
+
+  /* nu: een cartridge die bij het laden in zijn slot zakt */
+  .now { grid-column: span 4; background: var(--mustard); border-radius: var(--radius) var(--radius) 6px 6px; padding-top: 2.75rem; animation: seat .7s var(--ease-out) .15s both; }
+  .now::before {
+    content: ''; position: absolute; top: 12px; left: 50%; translate: -50% 0;
+    width: 60%; height: 12px; border: var(--line); border-radius: 3px;
+    /* contactpinnen van de cartridge */
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 10px);
+  }
+  @keyframes seat {
+    from { transform: translateY(-14px); box-shadow: var(--press) calc(var(--press) + 14px) 0 var(--ink); }
+    70% { transform: translateY(2px); box-shadow: var(--press) 2px 0 var(--ink); }
+    to { transform: none; box-shadow: var(--press) var(--press) 0 var(--ink); }
+  }
+  .now .sticker { font: 700 .8125rem/1 var(--pix); letter-spacing: 0; }
+  .now ul { list-style: none; padding: 0; }
+  .now li { display: flex; gap: .75rem; align-items: baseline; padding: .65rem 0; border-top: var(--line); }
+  .now b { font: 700 1rem/1 var(--pix); min-width: 6.5rem; }
+  .now small { display: block; margin-top: .75rem; font: 500 .875rem/1 var(--pix); }
+
+  /* game: de grootste module */
+  .game { grid-column: span 8; grid-row: span 2; background: var(--tomato); color: var(--label); display: flex; flex-direction: column; gap: 1.25rem; }
+  .shot { display: block; border: var(--line); border-radius: 8px; overflow: hidden; background: var(--ink); box-shadow: var(--press) var(--press) 0 var(--ink); }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .game h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+  .row > div:first-child { flex: 1 1 26rem; }
+  .row > .actions { flex: 0 0 auto; max-width: 20rem; }
+  .game p { max-width: 46ch; color: #fffaf2; margin-top: .4rem; }
+  .chips { list-style: none; padding: 0; display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .9rem; }
+  .chips li { font: 700 .8125rem/1 var(--pix); border: 2px solid var(--label); padding: .35rem .5rem; border-radius: 4px; }
+  .actions { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+  .ghost { font-weight: 700; color: var(--label); padding: .5rem 0; margin: -.5rem 0; }
+  .ghost:hover { text-decoration-thickness: 4px; }
+  .req { font-size: .9375rem; color: #fffaf2; max-width: 30ch; }
+  .actions .ph { color: #fffaf2; margin-top: -.5rem; }
+  .notes-all { grid-column: 1 / -1; }
+
+  /* lab: een verzonken bak, geen kaart. De cartridges liggen erin. */
+  .lab {
+    grid-column: span 4; grid-row: span 2;
+    background: var(--plastic);
+    border-radius: var(--radius);
+    box-shadow: inset 3px 3px 0 rgba(30, 27, 24, .28), inset -2px -2px 0 rgba(251, 246, 234, .5);
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+    display: flex; flex-direction: column;
+  }
+  .lab h2 { font: 900 clamp(1.5rem, 2.4vw, 2rem)/1.05 var(--sans); letter-spacing: -.02em; }
+  .lab > p { font-size: 1rem; margin: .4rem 0 1rem; }
+  .carts { display: grid; gap: .75rem; }
+  .all { align-self: flex-start; margin-top: 1rem; }
+  .lab .sticker { align-self: flex-start; }
+
+  /* field notes */
+  .track { grid-column: span 6; }
+  .track.ai { background: var(--sky); }
+  .track > p { margin: .5rem 0 1rem; max-width: 52ch; }
+  .track.ai :global(.ph) { color: #2c2a22; }
+
+  @media (max-width: 560px) {
+    .intro { grid-template-columns: 1fr; }
+    .avatar { width: 88px; height: 88px; }
+    /* compacte Nu-cartridge: label boven waarde */
+    .now { padding-top: 2.25rem; }
+    .now li { flex-direction: column; gap: .15rem; padding: .5rem 0; }
+    .now b { min-width: 0; }
+  }
+</style>

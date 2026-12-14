@@ -1,0 +1,175 @@
+/*
+  melvinloos.nl: de cartridge-werkbank.
+  Spuitgietplastic als ondergrond, papieren labels, 2px inktranden
+  en harde schaduwen die inklappen als je op iets drukt.
+*/
+@import '@fontsource/chivo/400.css';
+@import '@fontsource/chivo/400-italic.css';
+@import '@fontsource/chivo/700.css';
+@import '@fontsource/chivo/900.css';
+@import '@fontsource/pixelify-sans/500.css';
+@import '@fontsource/pixelify-sans/700.css';
+
+:root {
+  /* materiaal */
+  --putty: #d6d0c2;      /* de werkbank */
+  --plastic: #bdb6a6;    /* een verzonken bak */
+  --label: #fbf6ea;      /* papieren label */
+  --ink: #1e1b18;
+  --muted: #433d2f;
+  /* labelkleuren: elk vult een hele module */
+  --tomato: #c63a1e;
+  --mustard: #f0b23a;
+  --sky: #8fc6d9;
+  --teal: #18766b;
+
+  --sans: 'Chivo', system-ui, sans-serif;
+  --pix: 'Pixelify Sans', ui-monospace, monospace;
+
+  --line: 2px solid var(--ink);
+  --press: 4px;  /* hoe diep een knop wegzakt */
+  --radius: 14px;
+  --gap: 1rem;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scrollbar-color: var(--ink) var(--putty); -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--putty);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--tomato);
+}
+::selection { background: var(--mustard); color: var(--ink); }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; }
+.skip:focus { top: 1rem; }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 1.25rem clamp(1rem, 3vw, 2rem) 3rem; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+/* korte pagina's: de colofon zakt naar de onderkant van de bank */
+.wrap > main { flex: 1 0 auto; align-content: start; }
+
+/* ---------- toetsen: alles wat je indrukt ---------- */
+.key {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font: 700 .9375rem/1 var(--pix);
+  text-decoration: none; color: var(--ink);
+  background: var(--label);
+  border: var(--line); border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: .75rem .9rem; /* ≥40px hoog: prettig tikken op mobiel */
+  transition: transform .08s, box-shadow .08s, background-color .15s;
+}
+.key:hover { background: var(--mustard); }
+.key:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.key[aria-current='page'] { background: var(--ink); color: var(--label); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .65rem;
+  font: 900 1.25rem/1 var(--sans); letter-spacing: -.01em;
+  text-decoration: none; color: var(--ink);
+  background: var(--mustard);
+  border: var(--line); border-radius: 10px;
+  padding: 1rem 1.4rem;
+  box-shadow: var(--press) var(--press) 0 var(--ink);
+  transition: transform .08s, box-shadow .08s, background-color .15s;
+}
+.btn:hover { background: var(--label); }
+.btn:active { transform: translate(var(--press), var(--press)); box-shadow: 0 0 0 var(--ink); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- kop van de bank ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.logo { display: flex; align-items: center; gap: .75rem; min-height: 44px; font: 900 1.25rem/1 var(--sans); letter-spacing: -.01em; text-decoration: none; }
+.logo i {
+  width: 34px; height: 34px; display: grid; place-content: center;
+  background: var(--tomato); color: var(--label);
+  border: var(--line); border-radius: 6px; box-shadow: 2px 2px 0 var(--ink);
+  font: 700 .875rem/1 var(--pix); font-style: normal;
+}
+.top nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ---------- de bank: 12 kolommen ---------- */
+.bench { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.mod {
+  position: relative; min-width: 0;
+  background: var(--label);
+  border: var(--line); border-radius: var(--radius);
+  box-shadow: var(--press) var(--press) 0 var(--ink);
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+}
+.mod h2 { font: 900 clamp(1.5rem, 2.4vw, 2rem)/1.05 var(--sans); letter-spacing: -.02em; }
+.sticker {
+  display: inline-block; margin-bottom: 1rem;
+  font: 700 .8125rem/1 var(--pix);
+  background: var(--ink); color: var(--label);
+  padding: .35rem .55rem; border-radius: 4px;
+}
+
+/* statusstickers: vorm én tekst, nooit alleen kleur */
+.st { font: 700 .75rem/1 var(--pix); padding: .3rem .45rem; border: var(--line); border-radius: 4px; white-space: nowrap; align-self: start; }
+.st-bezig { background: var(--mustard); border-style: dashed; }
+.st-geleerd { background: var(--teal); color: var(--label); }
+.st-vast { background: var(--label); text-decoration: line-through; }
+
+.ph { font: 500 .875rem/1.3 var(--pix); color: var(--muted); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ext { display: inline-block; width: .75em; height: .75em; margin-left: .3em; vertical-align: baseline; }
+
+/* legenda en lege cartridge-slot: gedeeld door homepage en Lab */
+.legend { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; font-size: .9375rem; color: var(--muted); }
+.empty { border: 2px dashed var(--ink); border-radius: 8px 8px 3px 3px; padding: 1.1rem; text-align: center; font: 500 .9375rem/1.3 var(--pix); color: var(--muted); }
+
+/* ---------- colofon ---------- */
+.colo {
+  grid-column: 1 / -1;
+  background: var(--ink); color: var(--label);
+  box-shadow: var(--press) var(--press) 0 var(--tomato);
+  display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;
+  margin-top: var(--gap);
+}
+.colo h2 { color: var(--mustard); }
+.colo p { max-width: 48ch; margin-top: .75rem; color: #ebe5d6; }
+.colo ul { list-style: none; padding: 0; }
+.colo li a { display: inline-block; padding: .55rem 0; } /* ruimer tikvlak */
+.colo a:hover { color: var(--mustard); }
+.colo h3 { font: 700 .875rem/1 var(--pix); color: #c9c2b2; margin-bottom: .5rem; }
+.colo .fine { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid #4a443c; padding-top: 1rem; font: 500 .875rem/1.3 var(--pix); color: #b3ac9c; }
+.colo .fine a { text-decoration: none; padding: .5rem 0; margin: -.5rem 0; }
+.colo .fine a:hover { text-decoration: underline; color: var(--label); }
+
+/* ---------- leespagina's (Lab-item, notitie, devlog) ---------- */
+.sheet { grid-column: 2 / span 10; }
+.prose { max-width: 66ch; font-size: 1.125rem; line-height: 1.65; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: 1.6rem; margin-top: 2em; }
+.prose a { color: var(--teal); }
+.prose code { font-family: ui-monospace, monospace; background: var(--putty); padding: .1em .3em; border-radius: 4px; font-size: .9em; }
+.prose pre { background: var(--ink); color: var(--label); padding: 1rem; border-radius: 8px; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; }
+.sheet > .key { display: flex; width: fit-content; margin-bottom: 1.5rem; }
+.sheet .next { margin-top: 2rem; max-width: 66ch; }
+.page-title { font: 900 clamp(2.2rem, 4.5vw, 3.6rem)/1 var(--sans); letter-spacing: -.03em; margin-bottom: 1rem; }
+.meta { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: 2rem; }
+
+@media (max-width: 1000px) {
+  .bench > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .colo { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  /* vier toetsen op één rij, over de volle breedte */
+  .top nav { width: 100%; flex-wrap: nowrap; gap: .375rem; }
+  .top nav .key { flex: 1 1 auto; justify-content: center; padding: .75rem .45rem; font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

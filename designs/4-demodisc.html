@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin Loos — Optie 4: Demodisc bij nacht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Wereld: het menu van een demo-cd uit een gamesblad, laat op de avond. De pagina ís het menu: kies links, lees rechts. */
+:root{
+  --night:#0c0f15; --night-2:#131926; --panel:#161d2b; --line:#2a3447;
+  --text:#ece6d8; --muted:#a8b0bf; --sun:#ffc93c; --cyan:#58d3c4; --rose:#ff6b57;
+  --pix:"Jersey 10",monospace; --body:"Atkinson Hyperlegible",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+::selection{background:var(--sun);color:var(--night)}
+html{scrollbar-color:var(--line) var(--night)}
+body{background:var(--night);color:var(--text);font:400 1.125rem/1.65 var(--body);min-height:100vh}
+a{color:var(--cyan);text-underline-offset:.2em}
+a:hover{color:var(--sun)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+img{display:block;max-width:100%}
+
+.disc{min-height:100vh;display:grid;grid-template-columns:minmax(17rem,24rem) minmax(0,1fr);grid-template-rows:auto 1fr auto}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.25rem,3vw,2.5rem);border-bottom:1px solid var(--line);font:400 1.375rem/1 var(--pix);letter-spacing:.04em;color:var(--muted)}
+.bar strong{color:var(--text);font-weight:400}
+.bar .disc-no{color:var(--sun)}
+
+/* menu */
+.menu{padding:clamp(1.5rem,3vw,2.5rem);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2rem;background:linear-gradient(var(--night),var(--night-2))}
+.menu h1{font:400 clamp(3rem,4.6vw,4.25rem)/.85 var(--pix);color:var(--text);letter-spacing:.01em}
+.menu h1 span{color:var(--sun);display:block}
+.menu .role{color:var(--muted);font-size:1rem;margin-top:.75rem}
+.menu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:.15rem}
+.menu button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.5rem 1fr auto;align-items:center;gap:.5rem;width:100%;padding:.45rem .6rem;font:400 2rem/1 var(--pix);color:var(--muted);border-radius:4px;transition:color .15s,background-color .15s}
+.menu button .cur{width:14px;height:14px;opacity:0;color:var(--sun)}
+.menu button .k{font-size:1.125rem;color:#8d96ab}
+.menu button:hover{color:var(--text)}
+.menu button[aria-selected="true"]{color:var(--night);background:var(--sun)}
+.menu button[aria-selected="true"] .cur{opacity:1;color:var(--night);animation:blink 1s steps(2) infinite}
+.menu button[aria-selected="true"] .k{color:var(--night)}
+.menu button:focus-visible{outline:2px solid var(--cyan)}
+@keyframes blink{50%{opacity:0}}
+
+/* nu-blok onderin het menu */
+.now{margin-top:auto;border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;background:rgba(19,25,38,.7)}
+.now h2{font:400 1.375rem/1 var(--pix);color:var(--cyan);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.now h2 i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(88,211,196,.2)}
+.now ul{list-style:none;padding:0;font-size:.9375rem;line-height:1.45}
+.now li{padding:.35rem 0;border-top:1px solid var(--line)}
+.now li b{color:var(--text)}
+
+/* scherm rechts */
+.stage{position:relative;overflow:hidden;min-height:0}
+.sky{position:absolute;inset:auto 0 0 0;height:42%;pointer-events:none;opacity:.9}
+.sky svg{width:100%;height:100%}
+.panel{position:relative;z-index:1;padding:clamp(1.75rem,4vw,3.5rem);max-width:60rem;animation:in .5s cubic-bezier(.16,1,.3,1)}
+.panel[hidden]{display:none}
+@keyframes in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.panel h2{font:400 clamp(2.75rem,5vw,4.5rem)/.9 var(--pix);color:var(--text);margin-bottom:1rem}
+.panel h2 em{font-style:normal;color:var(--sun)}
+.panel .lede{font-size:1.375rem;line-height:1.5;max-width:38ch}
+.panel p{max-width:62ch}
+.panel p+p{margin-top:1rem}
+
+.feature{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2rem;align-items:start}
+.crt{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 24px 60px -30px rgba(255,201,60,.35)}
+.crt img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0}
+.meta span{font:400 1.125rem/1 var(--pix);color:var(--cyan);border:1px solid rgba(88,211,196,.45);padding:.3rem .55rem;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:.7rem;font:400 1.75rem/1 var(--pix);color:var(--night);background:var(--sun);text-decoration:none;padding:.75rem 1.25rem .8rem;border-radius:4px;transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s}
+.btn:hover{color:var(--night);background:#ffe08a;transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.sec{display:inline-block;margin-top:1rem}
+
+.list{list-style:none;padding:0;margin-top:1.5rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.list li{background:var(--panel);padding:1rem 1.25rem;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:baseline}
+.list h3{font:700 1.125rem/1.3 var(--body)}
+.list h3 a{color:var(--text);text-decoration:none}
+.list h3 a:hover{color:var(--sun)}
+.list p{grid-column:1/-1;font-size:1rem;color:var(--muted)}
+.list .ph{grid-column:1/-1;font:400 1rem/1 var(--pix);color:#6f7891}
+.st{font:400 1.125rem/1 var(--pix);padding:.15rem .45rem;border-radius:3px}
+.st.wip{color:var(--sun);border:1px dashed var(--sun)} .st.ok{color:var(--night);background:var(--cyan)} .st.vast{color:var(--rose);border:1px solid var(--rose);text-decoration:line-through}
+.list li.empty{display:block;color:#6f7891;font:400 1.25rem/1 var(--pix);text-align:center;background:transparent}
+
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.tracks h3{font:400 1.75rem/1 var(--pix);color:var(--cyan)}
+.tracks .b h3{color:var(--rose)}
+.tracks>div>p{color:var(--muted);font-size:1rem;margin:.4rem 0 .5rem}
+
+.hints{grid-column:1/-1;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem clamp(1.25rem,3vw,2.5rem);border-top:1px solid var(--line);font-size:.9375rem;color:var(--muted)}
+.hints kbd{font:400 1.0625rem/1 var(--pix);color:var(--text);border:1px solid var(--line);border-bottom-width:3px;border-radius:4px;padding:.1rem .4rem;margin-right:.3rem}
+.hints .r a{color:var(--muted)}
+.hints .r a:hover{color:var(--text)}
+
+@media (max-width:900px){
+  .disc{grid-template-columns:1fr}
+  .menu{border-right:0;border-bottom:1px solid var(--line)}
+  .menu>ul{display:none}
+  .panel[hidden]{display:block}
+  .panel{border-top:1px solid var(--line)}
+  .feature,.tracks{grid-template-columns:1fr}
+  .sky{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cur" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h1v1h1v1H4v1H3v1H2v1H0z" fill="currentColor"/></symbol>
+  <symbol id="play" viewBox="0 0 20 20"><path d="M5 3v14l12-7z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="disc">
+  <header class="bar"><strong>melvinloos.nl</strong><span>DEMODISC <span class="disc-no">#26</span> · winter</span></header>
+
+  <nav class="menu" aria-label="Hoofdmenu">
+    <div>
+      <h1>Melvin <span>Loos</span></h1>
+      <p class="role">Creative software developer &amp; docent</p>
+    </div>
+    <ul role="tablist" aria-orientation="vertical">
+      <li><button role="tab" id="t-intro" aria-controls="p-intro" aria-selected="true"><svg class="cur" aria-hidden="true"><use href="#cur"/></svg>Wie ik ben<span class="k">1</span></button></li>
+      <li><button role="tab" id="t-game" aria-controls="p-game" aria-selected="false" tabindex="-1"><svg class="cur" aria-hidden="true"><use href="#cur"/></svg>Grand Larceny '97<span class="k">2</span></button></li>
+      <li><button role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1"><svg class="cur" aria-hidden="true"><use href="#cur"/></svg>Het Lab<span class="k">3</span></button></li>
+      <li><button role="tab" id="t-notes" aria-controls="p-notes" aria-selected="false" tabindex="-1"><svg class="cur" aria-hidden="true"><use href="#cur"/></svg>Field Notes<span class="k">4</span></button></li>
+      <li><button role="tab" id="t-colo" aria-controls="p-colo" aria-selected="false" tabindex="-1"><svg class="cur" aria-hidden="true"><use href="#cur"/></svg>Colofon<span class="k">5</span></button></li>
+    </ul>
+    <aside class="now" aria-labelledby="now-h">
+      <h2 id="now-h"><i></i>Nu mee bezig</h2>
+      <ul><li><b>Lesgeven:</b> Creative Software Development</li><li><b>Godot 4:</b> diep erin, tot in de shaders</li><li><b>AI-workflows:</b> in mijn werk en in de klas</li></ul>
+    </aside>
+  </nav>
+
+  <main class="stage">
+    <div class="sky" aria-hidden="true">
+      <svg viewBox="0 0 160 40" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
+        <g fill="#131a28"><rect x="0" y="22" width="14" height="18"/><rect x="14" y="14" width="10" height="26"/><rect x="24" y="26" width="16" height="14"/><rect x="40" y="10" width="8" height="30"/><rect x="48" y="20" width="18" height="20"/><rect x="66" y="16" width="12" height="24"/><rect x="78" y="28" width="20" height="12"/><rect x="98" y="12" width="10" height="28"/><rect x="108" y="22" width="14" height="18"/><rect x="122" y="8" width="9" height="32"/><rect x="131" y="24" width="16" height="16"/><rect x="147" y="18" width="13" height="22"/></g>
+        <g fill="#ffc93c" opacity=".55"><rect x="16" y="17" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="42" y="13" width="1" height="1"/><rect x="45" y="19" width="1" height="1"/><rect x="69" y="20" width="1" height="1"/><rect x="73" y="26" width="1" height="1"/><rect x="101" y="15" width="1" height="1"/><rect x="104" y="23" width="1" height="1"/><rect x="125" y="12" width="1" height="1"/><rect x="127" y="20" width="1" height="1"/><rect x="150" y="22" width="1" height="1"/></g>
+        <g fill="#58d3c4" opacity=".45"><rect x="52" y="24" width="1" height="1"/><rect x="58" y="29" width="1" height="1"/><rect x="112" y="27" width="1" height="1"/><rect x="135" y="28" width="1" height="1"/></g>
+      </svg>
+    </div>
+
+    <section class="panel" role="tabpanel" id="p-intro" aria-labelledby="t-intro">
+      <h2>Ik maak games <em>en leer anderen hoe.</em></h2>
+      <p class="lede">Creative software developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas.</p>
+      <p style="margin-top:1.25rem">Op deze schijf staat wat ik maak, wat nog niet af is en wat ik onderweg leer: van mijn browsergame tot eerlijke notities over AI en lesgeven. Kies links een onderdeel, of gebruik de pijltjestoetsen.</p>
+      <p><a href="#p-game" data-go="t-game">Start met de game</a></p>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-game" aria-labelledby="t-game" hidden>
+      <h2>Grand Larceny <em>'97</em></h2>
+      <div class="feature">
+        <figure class="crt"><img src="assets/gl97-play.png" alt="Gameplay van Grand Larceny '97: top-down straat met taxi's, telefooncel en een park."></figure>
+        <div>
+          <p>Mijn speelbare top-down misdaadgame in de geest van de late jaren negentig. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven.</p>
+          <div class="meta"><span>Godot</span><span>Web-export</span><span>Gamepad</span></div>
+          <a class="btn" href="https://melvinloos.github.io/Grand-Larceny-97/"><svg aria-hidden="true"><use href="#play"/></svg>Speel in browser</a><br>
+          <a class="sec" href="#">Lees devlog / onder de motorkap</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-lab" aria-labelledby="t-lab" hidden>
+      <h2>Het <em>Lab</em></h2>
+      <p>Prototypes, Godot-mijlpalen, creative coding en dingen die halverwege strandden. Ze staan hier met opzet: het leerproces delen is net zo waardevol als het eindproduct.</p>
+      <ul class="list">
+        <li><h3><a href="https://merubian.itch.io/optimal-compliance">Optimal Compliance</a></h3><span class="st wip">MEE BEZIG</span><p>Mijn tweede game, heel vroeg in ontwikkeling. Al op itch.io.</p></li>
+        <li><h3>CRT-shader in Godot 4</h3><span class="st ok">GELEERD</span><p>Scanlines als post-process; en waarom minder meer is.</p><span class="ph">voorbeeldtitel</span></li>
+        <li><h3>Procedurele stadsplattegrond</h3><span class="st vast">VASTGELOPEN</span><p>Wegen klopten, wijken niet. Notities staan erbij.</p><span class="ph">voorbeeldtitel</span></li>
+        <li class="empty">-- leeg slot: volgend experiment --</li>
+      </ul>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-notes" aria-labelledby="t-notes" hidden>
+      <h2>Field <em>Notes</em></h2>
+      <div class="tracks">
+        <div><h3>AI in de praktijk &amp; de klas</h3><p>Eerlijk over bouwen met AI en wat het betekent voor leren programmeren.</p>
+          <ul class="list" style="margin-top:.75rem"><li><h3><a href="#">Laat de AI de eerste versie schrijven, niet de laatste</a></h3><span class="ph">voorbeeldtitel · nog te schrijven</span></li><li><h3><a href="#">Wat ik mijn studenten vertel over Copilot</a></h3><span class="ph">voorbeeldtitel · nog te schrijven</span></li></ul></div>
+        <div class="b"><h3>Van praktijk naar klaslokaal</h3><p>Lessen uit mijn eerste jaren als docent.</p>
+          <ul class="list" style="margin-top:.75rem"><li><h3><a href="#">Mijn eerste code review als docent</a></h3><span class="ph">voorbeeldtitel · nog te schrijven</span></li><li><h3><a href="#">Wat sprintplanning me niet leerde over lesplanning</a></h3><span class="ph">voorbeeldtitel · nog te schrijven</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-colo" aria-labelledby="t-colo" hidden>
+      <h2>Colo<em>fon</em></h2>
+      <p>Deze demodisc is gewoon een website: Astro, Markdown en een handjevol JavaScript voor het menu. Zonder JavaScript staan alle onderdelen onder elkaar.</p>
+      <p><a href="#">Bekijk de broncode</a> · <a href="https://github.com/MelvinLoos">GitHub</a> · <a href="https://www.linkedin.com/in/melvinloos/">LinkedIn</a> · <a href="https://merubian.itch.io/optimal-compliance">itch.io</a></p>
+    </section>
+  </main>
+
+  <footer class="hints">
+    <span><kbd>↑</kbd><kbd>↓</kbd>kiezen <kbd>1</kbd>–<kbd>5</kbd>direct</span>
+    <span class="r">© 2026 Melvin Loos · <a href="#">onder de motorkap</a> · <a href="/wishlists">verlanglijstjes</a></span>
+  </footer>
+</div>
+
+<script>
+// Menu als tablist: muis, pijltjes en cijfertoetsen. Zonder JS (of op mobiel) blijven alle panelen leesbaar onder elkaar.
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function select(t,focus){
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  if(focus)t.focus();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>select(t));
+  t.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
+    if(d){e.preventDefault();select(tabs[(i+d+tabs.length)%tabs.length],true)}
+  });
+});
+document.addEventListener('keydown',e=>{const n=+e.key;if(n>=1&&n<=tabs.length&&!e.target.closest('input,textarea'))select(tabs[n-1],true)});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();select(document.getElementById(a.dataset.go),true)}));
+</script>
+</body>
+</html>
