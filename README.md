@@ -1,5 +1,7 @@
 # melvinloos.nl
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/784f8389-1b88-4f4d-9feb-0eb274cf9516/deploy-status)](https://app.netlify.com/projects/melvinloos/deploys)
+
 Source of [melvinloos.nl](https://melvinloos.nl): the portfolio, workshop and living teaching example of Melvin Loos, creative software developer and teacher. It shows a shipped game (*Grand Larceny '97*), work in progress (the Lab) and candid writing about teaching and coding with AI (Field Notes).
 
 The site is written in Dutch. This README is in English.
@@ -34,6 +36,9 @@ npm run check     # astro check (types and content schemas)
 npm run build     # static site in dist/
 npm run preview   # serve the production build locally
 ```
+
+## Contributing and CI
+`main` is protected: changes land through a pull request. CI (`Check & build`: `astro check`, a production build and an offline internal-link check) and the Netlify deploy preview must pass before merging. Pages CMS edits are the one exception and commit straight to `main`; the `Content check` workflow validates them afterwards and opens an issue when one is invalid.
 
 ## Project structure
 

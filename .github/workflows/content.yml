@@ -1,0 +1,54 @@
+name: Content check
+
+# Pages CMS commits straight to main (it bypasses the PR rule), so validate
+# every content edit after the fact and open an issue when it is invalid.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/content/**
+      - src/assets/uploads/**
+      - .pages.yml
+  workflow_dispatch:
+
+concurrency:
+  group: content-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: ./.github/workflows/ci.yml
+
+  report:
+    name: Report result
+    needs: validate
+    if: always() && needs.validate.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.validate.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SHA: ${{ github.sha }}
+    steps:
+      - name: Open, update or close the content-check issue
+        run: |
+          set -euo pipefail
+          gh label create content-check --color d73a4a --description "Content check failed on main" 2>/dev/null || true
+          existing=$(gh issue list --label content-check --state open --json number --jq '.[0].number // empty')
+          if [ "$RESULT" = "success" ]; then
+            [ -z "$existing" ] || gh issue close "$existing" --comment "Content check is green again on ${SHA:0:7}: $RUN_URL"
+          elif [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Still failing on ${SHA:0:7}: $RUN_URL"
+          else
+            gh issue create --label content-check --assignee MelvinLoos \
+              --title "Content check failed on ${SHA:0:7}" \
+              --body "A content edit on main failed validation (types, content schemas, build or links). Netlify's own check would also have failed this deploy, so the live site keeps its last good version.
+
+          Run: $RUN_URL"
+          fi
