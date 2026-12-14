@@ -167,6 +167,7 @@ p, li { text-wrap: pretty; }
 }
 @media (max-width: 560px) {
   /* Mobiel: het menu wordt een toetsenbalk onderin, binnen bereik van de duim. */
+  :root { --menu-h: calc(3.9rem + env(safe-area-inset-bottom)); } /* hoogte toetsenbalk */
   body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   /* view-transition-name maakt van de kop een stapelcontext: til hem boven de bank */
   .top { position: relative; z-index: 50; }
@@ -205,15 +206,15 @@ a:hover > .ext { translate: 2px -2px; }
 .geheimen:empty { display: none; }
 .geheimen { color: var(--mustard); }
 .toast {
-  position: fixed; left: 50%; bottom: 1.25rem; z-index: 20; max-width: min(34rem, calc(100vw - 2rem));
-  translate: -50% 1rem; opacity: 0; pointer-events: none;
+  position: fixed; inset-inline: 0; margin-inline: auto; width: fit-content; bottom: calc(var(--menu-h, 0px) + 1.25rem); z-index: 60; /* boven de toetsenbalk */ max-width: min(34rem, calc(100vw - 2rem));
+  translate: 0 1rem; opacity: 0; pointer-events: none;
   font: 700 .9375rem/1.35 var(--pix);
   background: var(--ink); color: var(--label);
   border: var(--line); border-radius: 6px; box-shadow: var(--press) var(--press) 0 var(--tomato);
   padding: .8rem 1rem;
   transition: opacity .15s, translate .3s var(--ease-out);
 }
-.toast.aan { opacity: 1; translate: -50% 0; }
+.toast.aan { opacity: 1; translate: 0 0; }
 .toast:empty { display: none; }
 
 .empty, .avatar { cursor: pointer; user-select: none; }
@@ -232,7 +233,7 @@ a:hover > .ext { translate: 2px -2px; }
 @keyframes sleutel { 40% { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .toast { translate: -50% 0; }
+  .toast { translate: 0 0; }
   /* geen verplaatsing; kleur, schaduw en indrukken blijven als feedback */
   *, *::before, *::after { animation: none !important; transition-property: background-color, color, box-shadow, opacity !important; }
   ::view-transition-new(bank) { animation-name: bank-fade; }
