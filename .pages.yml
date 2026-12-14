@@ -140,6 +140,7 @@ content:
         path: src/content/site/settings.yml
         fields:
           - { name: description, label: Standaard metabeschrijving, type: string, required: true, options: { maxlength: 160 } }
+          - { name: shareImage, label: 'Deelafbeelding (link in chat/social, standaard het portret)', type: image, options: { media: images } }
           - { name: sourceUrl, label: URL van de broncode, type: string, required: true, pattern: { regex: '^https?://\S+$', message: 'Volledige URL die met https:// begint' } }
           - name: socials
             label: Contact & elders

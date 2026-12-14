@@ -9,7 +9,7 @@ import { getSingleton } from '../lib/content';
 
 const [home, settings] = await Promise.all([getSingleton('home'), getSingleton('settings')]);
 // Deelafbeelding voor links in chat en social media.
-const ogImage = await getImage({ src: home.flagship.screenshot, width: 1200, format: 'jpg' });
+const ogImage = await getImage({ src: settings.shareImage ?? home.hero.portrait, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 interface Props {
   title?: string;

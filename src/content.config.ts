@@ -47,8 +47,9 @@ const refId = (v: unknown) => (typeof v === 'string' ? v.split('/').pop()!.repla
 
 const settings = defineCollection({
   loader: one('settings.yml'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     description: z.string().min(1).max(160),
+    shareImage: image().optional(),
     sourceUrl: z.url(),
     socials: z
       .array(
