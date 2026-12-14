@@ -3,7 +3,7 @@ import type { APIContext } from 'astro';
 import { getSingleton, published } from '../lib/content';
 
 export async function GET(context: APIContext) {
-  const TRACKS = (await getSingleton('settings')).tracks;
+  const { tracks: TRACKS, siteName } = await getSingleton('settings');
   const [lab, notes, devlog] = await Promise.all([published('lab'), published('notes'), published('devlog')]);
   const items = [
     ...lab.map((e) => ({ e, dir: 'lab', cat: 'Lab', desc: e.data.summary })),
@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
     .map(({ e, dir, cat, desc }) => ({ title: e.data.title, pubDate: e.data.date, description: desc, link: `/${dir}/${e.id}/`, categories: [cat] }));
 
   return rss({
-    title: 'Melvin Loos',
+    title: siteName,
     description: 'Games, experimenten en eerlijke notities over AI en lesgeven.',
     site: context.site!,
     items,

@@ -1,7 +1,10 @@
 name: Content check
 
-# Pages CMS commits straight to main (it bypasses the PR rule), so validate
-# every content edit after the fact and open an issue when it is invalid.
+# Pages CMS commits straight to main with the signed-in user's token, not as
+# the app, so it passes the "Protect main" ruleset only through its
+# Repository admin bypass (the app's own bypass entry does not apply). Without
+# that bypass GitHub answers 409 and Pages CMS loops on its merge dialog.
+# Validate every content edit after the fact and open an issue when it is invalid.
 on:
   push:
     branches: [main]
