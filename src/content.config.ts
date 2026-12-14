@@ -9,10 +9,12 @@ const optUrl = z.preprocess(empty, z.url().optional());
 const optSummary = z.preprocess(empty, z.string().max(160).optional());
 
 // Gedeelde velden van elke post. `draft: true` = niet gepubliceerd in productie.
+// `draft` is verplicht (geen default): Pages CMS vult een ontbrekend veld met zijn eigen default (true),
+// dus een andere default hier zou stilzwijgend verschillen van wat de CMS laat zien.
 const base = {
   title: z.string().min(1).max(90),
   date: z.coerce.date(),
-  draft: z.boolean().default(false),
+  draft: z.boolean(),
 };
 
 // Het Lab: experimenten, prototypes en onaf werk. Status is een eerlijk label, geen excuus.

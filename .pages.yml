@@ -1,5 +1,6 @@
 # Pages CMS (https://pagescms.org). Elk veld spiegelt het Zod-schema in src/content.config.ts:
 # wie daar iets wijzigt, past het hier ook aan.
+# `draft` heeft hier default: true en is in het schema verplicht (geen default), zodat ze nooit uiteenlopen.
 media:
   - name: images
     input: src/assets/uploads
