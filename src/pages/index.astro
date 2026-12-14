@@ -7,6 +7,7 @@ import NoteList from '../components/NoteList.astro';
 import ExtIcon from '../components/ExtIcon.astro';
 import { TRACKS } from '../data/tracks';
 import gameplay from '../assets/gl97-play.png';
+import portrait from '../assets/profile-picture.jpeg';
 
 const lab = (await getCollection('lab')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
@@ -17,16 +18,7 @@ const GAME_URL = 'https://melvinloos.github.io/Grand-Larceny-97/';
 ---
 <Base>
   <section class="mod intro" aria-labelledby="intro-h">
-    <svg class="avatar" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-      <rect width="16" height="16" fill="#8fc6d9" />
-      <rect x="4" y="3" width="8" height="3" fill="#1e1b18" />
-      <rect x="4" y="6" width="8" height="5" fill="#e8b48a" />
-      <rect x="5" y="7" width="2" height="1" fill="#1e1b18" />
-      <rect x="9" y="7" width="2" height="1" fill="#1e1b18" />
-      <rect x="6" y="9" width="4" height="1" fill="#a65a3a" />
-      <rect x="3" y="12" width="10" height="4" fill="#c63a1e" />
-      <rect x="7" y="12" width="2" height="2" fill="#fbf6ea" />
-    </svg>
+    <Image class="avatar" src={portrait} alt="Melvin Loos als pixelart-personage op een 'Player 1'-kaart" widths={[160, 320, 480]} sizes="(max-width: 560px) 112px, 160px" loading="eager" />
     <div>
       <h1 id="intro-h">Ik bouw games <span>en leer anderen bouwen.</span></h1>
       <p>Developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas. Dit is mijn werkbank: af, half af en mislukt, allemaal zichtbaar.</p>
@@ -97,7 +89,7 @@ const GAME_URL = 'https://melvinloos.github.io/Grand-Larceny-97/';
 <style>
   /* intro: het grote label */
   .intro { grid-column: span 8; display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: start; }
-  .avatar { width: 120px; height: 120px; border: var(--line); border-radius: 10px; }
+  .avatar { width: 160px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: var(--line); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); }
   h1 { font: 900 clamp(2.4rem, 4.6vw, 4rem)/.95 var(--sans); letter-spacing: -.035em; }
   h1 span { color: var(--tomato); }
   .intro p { font-size: 1.25rem; line-height: 1.5; margin-top: 1rem; max-width: 46ch; }
@@ -163,7 +155,7 @@ const GAME_URL = 'https://melvinloos.github.io/Grand-Larceny-97/';
 
   @media (max-width: 560px) {
     .intro { grid-template-columns: 1fr; }
-    .avatar { width: 88px; height: 88px; }
+    .avatar { width: 112px; }
     /* compacte Nu-cartridge: label boven waarde */
     .now { padding-top: 2.25rem; }
     .now li { flex-direction: column; gap: .15rem; padding: .5rem 0; }

@@ -127,7 +127,7 @@ Four label colours on neutral plastic and paper: a full palette where each colou
 - **Mustard** (#f0b23a): the primary press key ("Speel in browser"), the Now cartridge and the "bezig" status sticker.
 
 ### Secondary
-- **Sky** (#8fc6d9): Field Notes track A (AI in de praktijk & de klas) and the avatar background.
+- **Sky** (#8fc6d9): Field Notes track A (AI in de praktijk & de klas).
 - **Teal** (#18766b): the "geleerd" status sticker and links inside long-form text.
 
 ### Neutral
