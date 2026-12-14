@@ -1,7 +1,10 @@
 hero:
   title: Ik bouw games
   accent: en leer anderen bouwen.
-  intro: "Developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas. Dit is mijn werkbank: af, half af en mislukt, allemaal zichtbaar."
+  intro: >-
+    Developer en docent Creative Software Development. Na jaren in de praktijk
+    sta ik nu voor de klas. Dit is mijn werkbank: volledige games, app
+    prototypes en gefaalde uitprobeersels... alles in de naam van ontdekking.
   portrait: ../../assets/uploads/profile-picture.jpeg
   portraitAlt: Melvin Loos als pixelart-personage op een 'Player 1'-kaart
   cta:
@@ -13,16 +16,27 @@ now:
     - label: Lesgeven
       value: Creative Software Development
     - label: Godot 4
-      value: Diep erin, tot in de shaders
+      value: Mijn nieuwe favoriete engine!
     - label: AI-workflows
       value: In mijn werk én in de klas
 flagship:
   title: Grand Larceny '97
-  blurb: "Mijn speelbare top-down misdaadgame, geïnspireerd op de allereerste GTA. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven."
+  blurb: >-
+    Mijn speelbare top-down misdaadgame, geïnspireerd door de allereerste GTA.
+    Auto's stelen, chaos veroorzaken en gestoorde missies. Wat begon als een
+    simpele parody en homage werd al snel een opzichzelf staande game. Ik ben
+    het nog volop aan het doorontwikkelen maar het bevat nu al een levende stad
+    die reageert op jouw acties, een dag-nacht cyclus en veranderend weer. Ik
+    heb pas geleden de fundering gebouwd voor een missie systeem waarbij jouw
+    acties effect kunnen hebben op een dynamisch verhaal. Maak allianties en
+    bepaal hoever jij wilt gaan om je doelen te bereiken! (nieuwe missies nog
+    niet beschikbaar maar coming soon)
   tags:
-    - Godot
-    - Web-export
+    - WebGL
+    - Pixi.js
   playUrl: https://melvinloos.github.io/Grand-Larceny-97/
-  playNote: Opent op GitHub Pages. Speel met toetsenbord of gamepad; aanraken werkt nog niet.
+  playNote: >-
+    Opent op GitHub Pages. Speel met toetsenbord, gamepad of cast het naar je TV
+    en gebruik je telefoon als controller!
   screenshot: ../../assets/uploads/gl97-play.png
   devlog: src/content/devlog/grand-larceny-97.md
