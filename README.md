@@ -30,6 +30,7 @@ Requires Node.js 22.23.4 or newer.
 ```sh
 npm install
 npm run dev       # dev server at http://localhost:4321
+npm run check     # astro check (types and content schemas)
 npm run build     # static site in dist/
 npm run preview   # serve the production build locally
 ```
@@ -41,12 +42,13 @@ src/
   pages/          routes: home, lab, notes, devlog, wishlists, 404
   layouts/        Base.astro, the page shell, header and colophon
   components/     small shared Astro components
-  content/        Markdown content: lab/, notes/, devlog/
-  data/tracks.ts  the two Field Notes tracks, shared across pages
+  content/        lab/, notes/, devlog/ posts and site/ (home, settings, wishlists)
+  lib/content.ts  published() and getSingleton() helpers
   scripts/        optional client-side behaviour
   styles/         global.css
   assets/         images processed by astro:assets
 public/           static files served as-is
+.pages.yml        Pages CMS configuration
 designs/          five explored design directions; direction 3 was built
 BRIEF.md          the original assignment
 PRODUCT.md        audience, purpose and product principles
@@ -57,46 +59,23 @@ DESIGN.md         the design system (colours, type, components)
 
 ## Adding content
 
-Everything is a Markdown (`.md`) or MDX (`.mdx`) file in `src/content/`. Notes and devlog posts take an optional `summary`, used for meta descriptions, RSS and the share image. Code blocks accept a title (` ```js title="x.js" `), and a YouTube, Vimeo, Bluesky or Mastodon URL written as `[url](url)` in an `.mdx` file becomes an embed. Icons come from `pixelarticons:*` / `simple-icons:*` or `src/icons/`.
+Content lives in Git and is validated at build time against `src/content.config.ts`, so a typo fails the build instead of shipping. You can edit it two ways:
 
- The file name becomes the URL slug. Frontmatter is validated at build time against `src/content.config.ts`, so a typo fails the build instead of shipping.
+- **Pages CMS** ([pagescms.org](https://pagescms.org)): connect this repository; `.pages.yml` describes every field. Each field mirrors the Zod schema, so an editor can't commit something the build rejects. Uploaded images go to `src/assets/uploads/` and are optimised by Astro.
+- **By hand**: edit the files below.
 
-**Lab** (`src/content/lab/`)
+The file name becomes the URL slug. `draft: true` hides an entry in production (no page, RSS item, share image or sitemap entry) but shows it in `npm run dev`. Files without `draft` are published.
 
-```yaml
----
-title: CRT shader in Godot 4
-summary: One sentence for the card.
-status: bezig        # bezig (in progress) | geleerd (learned) | vast (stuck)
-date: 2026-10-01
-link: https://example.com   # optional
-voorbeeld: false     # optional, default false
----
-```
+| Where | What |
+|---|---|
+| `src/content/lab/*.md` | Lab experiments: `title`, `summary`, `status` (`bezig`, `geleerd`, `vast`), `date`, optional `link`, `draft` |
+| `src/content/notes/*.md` | Field Notes: `title`, `track` (`ai`, `klas`), `date`, optional `summary`, `draft` |
+| `src/content/devlog/*.md` | Devlog: `title`, `project`, `date`, optional `summary`, `draft` |
+| `src/content/site/home.yml` | Hero, "Nu mee bezig" block, flagship game |
+| `src/content/site/settings.yml` | Default meta description, social links, the two Field Notes tracks |
+| `src/content/site/wishlists.yml` | Links on `/wishlists` |
 
-**Field Notes** (`src/content/notes/`)
-
-```yaml
----
-title: A title
-track: ai            # ai (AI in practice) | klas (practice to classroom)
-date: 2026-12-01
-voorbeeld: false
----
-```
-
-**Devlog** (`src/content/devlog/`)
-
-```yaml
----
-title: A title
-project: Grand Larceny '97
-date: 2026-12-11
-voorbeeld: false
----
-```
-
-`voorbeeld: true` marks an entry as a placeholder and shows a "still to be written" label. Set it to `false` (or remove it) once the real text is in.
+Code blocks accept a title (` ```js title="x.js" `), and a YouTube, Vimeo, Bluesky or Mastodon URL written as `[url](url)` in an `.mdx` file becomes an embed. The Pages CMS rich-text editor may not preserve those: use its source mode, or edit the file in Git. `.mdx` files are edited in Git, not in the CMS. Icons come from `pixelarticons:*` / `simple-icons:*` or `src/icons/`.
 
 ## Deployment
 

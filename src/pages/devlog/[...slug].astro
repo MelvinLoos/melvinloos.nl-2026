@@ -1,9 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { published } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import { ogUrl } from '../../lib/og';
 export async function getStaticPaths() {
-  return (await getCollection('devlog')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return (await published('devlog')).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);

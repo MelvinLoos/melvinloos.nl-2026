@@ -1,0 +1,28 @@
+hero:
+  title: Ik bouw games
+  accent: en leer anderen bouwen.
+  intro: "Developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas. Dit is mijn werkbank: af, half af en mislukt, allemaal zichtbaar."
+  portrait: ../../assets/uploads/profile-picture.jpeg
+  portraitAlt: Melvin Loos als pixelart-personage op een 'Player 1'-kaart
+  cta:
+    label: Zeg hoi op LinkedIn
+    url: https://www.linkedin.com/in/melvinloos/
+now:
+  updated: 2026-12-01
+  items:
+    - label: Lesgeven
+      value: Creative Software Development
+    - label: Godot 4
+      value: Diep erin, tot in de shaders
+    - label: AI-workflows
+      value: In mijn werk én in de klas
+flagship:
+  title: Grand Larceny '97
+  blurb: "Mijn speelbare top-down misdaadgame, geïnspireerd op de allereerste GTA. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven."
+  tags:
+    - Godot
+    - Web-export
+  playUrl: https://melvinloos.github.io/Grand-Larceny-97/
+  playNote: Opent op GitHub Pages. Speel met toetsenbord of gamepad; aanraken werkt nog niet.
+  screenshot: ../../assets/uploads/gl97-play.png
+  devlog: src/content/devlog/grand-larceny-97.md

@@ -3,14 +3,14 @@
 import type { CollectionEntry } from 'astro:content';
 interface Props { item: CollectionEntry<'lab'> }
 const { item } = Astro.props;
-const { title, summary, status, voorbeeld } = item.data;
+const { title, summary, status, draft } = item.data;
 const label = { bezig: 'bezig', geleerd: 'geleerd', vast: 'vast' }[status];
 ---
 <article class="cart">
   <h3><a href={`/lab/${item.id}/`}>{title}</a></h3>
   <span class={`st st-${status}`}>{label}</span>
   <p>{summary}</p>
-  {voorbeeld && <span class="ph">voorbeeldtitel</span>}
+  {import.meta.env.DEV && draft && <span class="ph">concept</span>}
 </article>
 
 <style>

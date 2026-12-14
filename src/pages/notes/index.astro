@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { ogUrl } from '../../lib/og';
 import NoteList from '../../components/NoteList.astro';
-import { TRACKS } from '../../data/tracks';
-const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+import { getSingleton, published } from '../../lib/content';
+const TRACKS = (await getSingleton('settings')).tracks;
+const notes = await published('notes');
 ---
 <Base title="Field Notes" description="Eerlijke notities over AI in de praktijk en de klas, en over de overstap van de tech-industrie naar het onderwijs." image={ogUrl("notes")}>
   <section class="mod head">

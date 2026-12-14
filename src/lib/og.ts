@@ -13,13 +13,13 @@ const fonts = [
 const INK = '#1e1b18';
 const h = (type: string, style: Record<string, unknown>, children?: unknown) => ({ type, props: { style, children } });
 
-export interface Card {
+export type Card = {
   title: string;
   sticker: string;
   stickerBg?: string;
   stickerFg?: string;
   summary?: string;
-}
+};
 
 export async function renderCard({ title, sticker, stickerBg = INK, stickerFg = '#fbf6ea', summary }: Card) {
   const card = h('div', { display: 'flex', boxSizing: 'border-box', width: 1200, height: 630, background: '#d6d0c2', padding: '56px 68px 68px 56px', fontFamily: 'Chivo' },

@@ -1,9 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { published } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import { ogUrl } from '../../lib/og';
 export async function getStaticPaths() {
-  return (await getCollection('lab')).map((item) => ({ params: { slug: item.id }, props: { item } }));
+  return (await published('lab')).map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
 const { item } = Astro.props;
 const { Content } = await render(item);
@@ -16,10 +17,9 @@ const fmt = new Intl.DateTimeFormat('nl-NL', { month: 'long', year: 'numeric' })
     <div class="meta">
       <span class={`st st-${item.data.status}`}>{item.data.status}</span>
       <span class="ph">{fmt.format(item.data.date)}</span>
-      {item.data.voorbeeld && <span class="ph">voorbeeldtitel · nog te schrijven</span>}
+      {import.meta.env.DEV && item.data.draft && <span class="ph">concept</span>}
     </div>
     <div class="prose"><Content /></div>
-    {item.data.voorbeeld && <p class="next">Ondertussen: <a href="/#game">speel Grand Larceny '97</a> of <a href="/lab/">bekijk de rest van het Lab</a>.</p>}
     {item.data.link && <p style="margin-top:2rem"><a class="btn" href={item.data.link}>Bekijk het project</a></p>}
   </article>
 </Base>

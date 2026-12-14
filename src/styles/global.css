@@ -47,6 +47,8 @@ body {
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; border-radius: 4px; }
+/* op de tomaatrode game-module is een tomaten ring onzichtbaar */
+.game :focus-visible { outline-color: var(--ink); }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 

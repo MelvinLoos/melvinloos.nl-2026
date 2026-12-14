@@ -1,0 +1,6 @@
+lists:
+  - label: Amazon.nl
+    url: "https://www.amazon.nl/hz/wishlist/ls/ST08IYFYN56V?ref_=wl_share"
+  - label: bol.com
+    url: "https://www.bol.com/nl/nl/verlanglijstje/8e40bbee-2731-48df-b9f1-bdb2e2d67e38/?referrer=ENTEMA000000SNWL99"
+  # TODO: volledige Humble Bundle-link invullen; de bekende link is gemaskeerd en werkt niet.

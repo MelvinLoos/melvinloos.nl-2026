@@ -1,19 +1,16 @@
 ---
 // Overgenomen van het oude domein. Bewust niet in het menu en niet geïndexeerd.
 import Base from '../layouts/Base.astro';
-const lists = [
-  { name: 'Amazon.nl', href: 'https://www.amazon.nl/hz/wishlist/ls/ST08IYFYN56V?ref_=wl_share' },
-  { name: 'bol.com', href: 'https://www.bol.com/nl/nl/verlanglijstje/8e40bbee-2731-48df-b9f1-bdb2e2d67e38/?referrer=ENTEMA000000SNWL99' },
-  // TODO: volledige Humble Bundle-link invullen; de bekende link is gemaskeerd (****-****-****-6560) en werkt niet.
-  // { name: 'Humble Bundle', href: 'https://www.humblebundle.com/store/wishlist/…' },
-];
+import ExtIcon from '../components/ExtIcon.astro';
+import { getSingleton } from '../lib/content';
+const { lists } = await getSingleton('wishlists');
 ---
 <Base title="Verlanglijstjes" noindex>
   <section class="mod sheet">
     <h1 class="page-title">Verlanglijstjes</h1>
     <p>Voor wie het vraagt: mijn verlanglijstjes.</p>
     <ul>
-      {lists.map((l) => <li><a class="key" href={l.href} rel="noopener">{l.name}</a></li>)}
+      {lists.map((l) => <li><a class="key" href={l.url} rel="noopener">{l.label}<ExtIcon /></a></li>)}
     </ul>
   </section>
 </Base>

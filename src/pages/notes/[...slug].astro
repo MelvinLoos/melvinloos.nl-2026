@@ -1,14 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getSingleton, published } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import { ogUrl } from '../../lib/og';
-import { TRACKS } from '../../data/tracks';
 export async function getStaticPaths() {
-  return (await getCollection('notes')).map((note) => ({ params: { slug: note.id }, props: { note } }));
+  return (await published('notes')).map((note) => ({ params: { slug: note.id }, props: { note } }));
 }
 const { note } = Astro.props;
 const { Content } = await render(note);
-const track = TRACKS[note.data.track].tag;
+const track = (await getSingleton('settings')).tracks[note.data.track].tag;
 const fmt = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base title={note.data.title} description={note.data.summary} type="article" published={note.data.date} image={ogUrl(`notes/${note.id}`)}>
@@ -16,8 +16,7 @@ const fmt = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', ye
     <a class="key" href="/notes/">Alle Field Notes</a>
     <p class="sticker">{track}</p>
     <h1 class="page-title">{note.data.title}</h1>
-    <div class="meta"><span class="ph">{note.data.voorbeeld ? 'voorbeeldtitel · nog te schrijven' : fmt.format(note.data.date)}</span></div>
+    <div class="meta"><span class="ph">{fmt.format(note.data.date)}</span>{import.meta.env.DEV && note.data.draft && <span class="ph">concept</span>}</div>
     <div class="prose"><Content /></div>
-    {note.data.voorbeeld && <p class="next">Ondertussen: <a href="/#game">speel Grand Larceny '97</a> of <a href="/notes/">bekijk de andere reeks</a>.</p>}
   </article>
 </Base>

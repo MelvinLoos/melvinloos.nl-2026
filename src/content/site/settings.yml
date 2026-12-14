@@ -1,0 +1,21 @@
+description: "Melvin Loos: creative software developer en docent. Games, experimenten en eerlijke notities over AI en lesgeven."
+sourceUrl: https://github.com/MelvinLoos/melvinloos.nl-2026
+socials:
+  - label: GitHub
+    url: https://github.com/MelvinLoos
+    icon: simple-icons:github
+  - label: "LinkedIn: stuur me een bericht"
+    url: https://www.linkedin.com/in/melvinloos/
+    icon: simple-icons:linkedin
+  - label: itch.io
+    url: https://merubian.itch.io/
+    icon: simple-icons:itchdotio
+tracks:
+  ai:
+    title: AI in de praktijk & de klas
+    blurb: Eerlijke reflecties op bouwen met AI, en wat dat betekent voor leren programmeren.
+    tag: "Spoor: AI"
+  klas:
+    title: Van praktijk naar klaslokaal
+    blurb: Verhalen en lessen uit mijn eerste jaren als docent, na de tech-industrie.
+    tag: "Spoor: klas"

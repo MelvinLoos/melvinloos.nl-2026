@@ -4,11 +4,12 @@ interface Props { notes: CollectionEntry<'notes'>[] }
 const { notes } = Astro.props;
 const fmt = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
+{notes.length === 0 && <p class="ph">Binnenkort de eerste notitie.</p>}
 <ul class="notes">
   {notes.map((n) => (
     <li>
       <a href={`/notes/${n.id}/`}>{n.data.title}</a>
-      <small class="ph">{n.data.voorbeeld ? 'voorbeeldtitel · nog te schrijven' : fmt.format(n.data.date)}</small>
+      <small class="ph">{fmt.format(n.data.date)}{import.meta.env.DEV && n.data.draft ? ' · concept' : ''}</small>
     </li>
   ))}
 </ul>

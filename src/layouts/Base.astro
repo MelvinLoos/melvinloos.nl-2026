@@ -5,10 +5,11 @@ import '../styles/main.css';
 import { SEO } from 'astro-seo';
 import { Icon } from 'astro-icon/components';
 import ExtIcon from '../components/ExtIcon.astro';
-import gameplay from '../assets/gl97-play.png';
+import { getSingleton } from '../lib/content';
 
+const [home, settings] = await Promise.all([getSingleton('home'), getSingleton('settings')]);
 // Deelafbeelding voor links in chat en social media.
-const ogImage = await getImage({ src: gameplay, width: 1200, format: 'jpg' });
+const ogImage = await getImage({ src: home.flagship.screenshot, width: 1200, format: 'jpg' });
 
 interface Props {
   title?: string;
@@ -20,7 +21,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Melvin Loos: creative software developer en docent. Games, experimenten en eerlijke notities over AI en lesgeven.',
+  description = settings.description,
   noindex = false,
   image,
   type = 'website',
@@ -30,7 +31,7 @@ const fullTitle = title ? `${title} · Melvin Loos` : 'Melvin Loos: games bouwen
 const path = Astro.url.pathname;
 const pageUrl = new URL(path, Astro.site);
 const ogSrc = new URL(image ?? ogImage.src, Astro.site).href;
-const SOURCE_URL = 'https://github.com/MelvinLoos/melvinloos.nl-2026';
+const SOURCE_URL = settings.sourceUrl;
 const nav = [
   { href: '/#game', label: 'Game' },
   { href: '/lab/', label: 'Lab' },
@@ -90,9 +91,9 @@ const nav = [
         <div>
           <h3>Contact &amp; elders</h3>
           <ul>
-            <li><a href="https://github.com/MelvinLoos"><Icon name="simple-icons:github" class="si" aria-hidden="true" />GitHub<ExtIcon /></a></li>
-            <li><a href="https://www.linkedin.com/in/melvinloos/"><Icon name="simple-icons:linkedin" class="si" aria-hidden="true" />LinkedIn: stuur me een bericht<ExtIcon /></a></li>
-            <li><a href="https://merubian.itch.io/"><Icon name="simple-icons:itchdotio" class="si" aria-hidden="true" />itch.io<ExtIcon /></a></li>
+            {settings.socials.map((s) => (
+              <li><a href={s.url}><Icon name={s.icon} class="si" aria-hidden="true" />{s.label}<ExtIcon /></a></li>
+            ))}
           </ul>
         </div>
         <div class="fine">

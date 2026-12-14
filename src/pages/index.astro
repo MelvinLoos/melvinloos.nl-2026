@@ -1,61 +1,58 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LabCart from '../components/LabCart.astro';
 import NoteList from '../components/NoteList.astro';
 import ExtIcon from '../components/ExtIcon.astro';
-import { TRACKS } from '../data/tracks';
-import gameplay from '../assets/gl97-play.png';
-import portrait from '../assets/profile-picture.jpeg';
+import { getSingleton, published, publishedEntry } from '../lib/content';
 
-const lab = (await getCollection('lab')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+const [home, settings] = await Promise.all([getSingleton('home'), getSingleton('settings')]);
+const { hero, now, flagship } = home;
+const TRACKS = settings.tracks;
+const lab = (await published('lab')).slice(0, 3);
+const notes = await published('notes');
 const ai = notes.filter((n) => n.data.track === 'ai').slice(0, 2);
 const klas = notes.filter((n) => n.data.track === 'klas').slice(0, 2);
-const devlog = await getEntry('devlog', 'grand-larceny-97');
-const GAME_URL = 'https://melvinloos.github.io/Grand-Larceny-97/';
+const devlog = flagship.devlog ? await publishedEntry('devlog', flagship.devlog.id) : undefined;
+const updated = new Intl.DateTimeFormat('nl-NL', { month: 'long', year: 'numeric' }).format(now.updated);
 ---
 <Base>
   <section class="mod intro" aria-labelledby="intro-h">
-    <Image class="avatar" src={portrait} alt="Melvin Loos als pixelart-personage op een 'Player 1'-kaart" width={320} widths={[160, 320, 480, 640, 960, 1280]} sizes="(max-width: 560px) 100vw, 160px" loading="eager" />
+    <Image class="avatar" src={hero.portrait} alt={hero.portraitAlt} width={320} widths={[160, 320, 480, 640, 960, 1280]} sizes="(max-width: 560px) 100vw, 160px" loading="eager" />
     <div>
-      <h1 id="intro-h">Ik bouw games <span>en leer anderen bouwen.</span></h1>
-      <p>Developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas. Dit is mijn werkbank: af, half af en mislukt, allemaal zichtbaar.</p>
-      <a class="key reach" href="https://www.linkedin.com/in/melvinloos/">Zeg hoi op LinkedIn<ExtIcon /></a>
+      <h1 id="intro-h">{hero.title} <span>{hero.accent}</span></h1>
+      <p>{hero.intro}</p>
+      <a class="key reach" href={hero.cta.url}>{hero.cta.label}<ExtIcon /></a>
     </div>
   </section>
 
   <aside class="mod now" aria-labelledby="now-h">
     <h2 class="sticker" id="now-h">Nu mee bezig</h2>
     <ul>
-      <li><b>Lesgeven</b><span>Creative Software Development</span></li>
-      <li><b>Godot 4</b><span>Diep erin, tot in de shaders</span></li>
-      <li><b>AI-workflows</b><span>In mijn werk én in de klas</span></li>
+      {now.items.map((i) => <li><b>{i.label}</b><span>{i.value}</span></li>)}
     </ul>
-    <small>Bijgewerkt december 2026</small>
+    <small>Bijgewerkt {updated}</small>
   </aside>
 
   <section class="mod game" id="game" aria-labelledby="game-h">
     <div class="row">
       <div>
-        <h2 id="game-h">Grand Larceny '97</h2>
-        <p>Mijn speelbare top-down misdaadgame, geïnspireerd op de allereerste GTA. Auto's stelen, chaos veroorzaken, de jaren negentig de schuld geven.</p>
-        <ul class="chips" aria-label="Techniek"><li>Godot</li><li>Web-export</li></ul>
+        <h2 id="game-h">{flagship.title}</h2>
+        <p>{flagship.blurb}</p>
+        <ul class="chips" aria-label="Techniek">{flagship.tags.map((t) => <li>{t}</li>)}</ul>
       </div>
       <div class="actions">
-        <a class="btn" href={GAME_URL}>
+        <a class="btn" href={flagship.playUrl}>
           <Icon name="pixelarticons:play" aria-hidden="true" />
           Speel in browser<ExtIcon />
         </a>
-        <p class="req">Opent op GitHub Pages. Speel met toetsenbord of gamepad; aanraken werkt nog niet.</p>
-        <a class="ghost" href="/devlog/grand-larceny-97/">Lees de devlog</a>
-        {devlog?.data.voorbeeld && <span class="ph">nog te schrijven</span>}
+        {flagship.playNote && <p class="req">{flagship.playNote}</p>}
+        {devlog && <a class="ghost" href={`/devlog/${devlog.id}/`}>Lees de devlog</a>}
       </div>
     </div>
-    <a class="shot" href={GAME_URL} tabindex="-1" aria-hidden="true">
-      <Image src={gameplay} alt="" widths={[640, 960, 1280]} sizes="(max-width: 1000px) 100vw, 860px" loading="eager" />
+    <a class="shot" href={flagship.playUrl} tabindex="-1" aria-hidden="true">
+      <Image src={flagship.screenshot} alt="" widths={[640, 960, 1280]} sizes="(max-width: 1000px) 100vw, 860px" loading="eager" />
     </a>
 
   </section>
