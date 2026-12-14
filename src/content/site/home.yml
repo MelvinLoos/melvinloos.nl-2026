@@ -3,8 +3,8 @@ hero:
   accent: en leer anderen bouwen.
   intro: >-
     Developer en docent Creative Software Development. Na jaren in de praktijk
-    sta ik nu voor de klas. Dit is mijn werkbank: af, half af en mislukt,
-    allemaal zichtbaar.
+    sta ik nu voor de klas. Dit is mijn werkbank: volledige games, app
+    prototypes en gefaalde uitprobeersels... alles in de naam van verkenning.
   portrait: ../../assets/uploads/profile-picture.jpeg
   portraitAlt: Melvin Loos als pixelart-personage op een 'Player 1'-kaart
   cta:
@@ -23,7 +23,14 @@ flagship:
   title: Grand Larceny '97
   blurb: >-
     Mijn speelbare top-down misdaadgame, geïnspireerd door de allereerste GTA.
-    Auto's stelen, chaos veroorzaken,de schuld geven.
+    Auto's stelen, chaos veroorzaken en gestoorde missies. Wat begon als een
+    simpele parody en homage werd al snel een opzichzelf staande game. Ik ben
+    het nog volop aan het doorontwikkelen maar het bevat nu al een levende stad
+    die reageert op jouw acties, een dag-nacht cyclus en veranderend weer. Ik
+    heb pas geleden de fundering gebouwd voor een missie systeem waarbij jouw
+    acties effect kunnen hebben op een dynamisch verhaal. Maak allianties en
+    bepaal hoever jij wilt gaan om je doelen te bereiken! (nieuwe missies nog
+    niet beschikbaar maar coming soon)
   tags:
     - WebGL
     - Pixi.js
