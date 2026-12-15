@@ -11,7 +11,7 @@ const { Content } = await render(note);
 const track = (await getSingleton('settings')).tracks[note.data.track].tag;
 const fmt = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={note.data.title} description={note.data.summary} type="article" published={note.data.date} image={ogUrl(`notes/${note.id}`)}>
+<Base title={note.data.title} seoTitle={note.data.seoTitle} description={note.data.summary} type="article" published={note.data.date} image={ogUrl(`notes/${note.id}`)}>
   <article class="mod sheet">
     <a class="key" href="/notes/">Alle Field Notes</a>
     <p class="sticker">{track}</p>

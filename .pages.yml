@@ -26,6 +26,7 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Titel, type: string, required: true, options: { maxlength: 90 } }
+      - { name: seoTitle, label: 'SEO-titel (optioneel, vervangt de hele paginatitel in Google en bij delen)', type: string, options: { maxlength: 70 } }
       - { name: summary, label: Samenvatting (kaartje), type: string, required: true, options: { maxlength: 160 } }
       - name: status
         type: select
@@ -56,6 +57,7 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Titel, type: string, required: true, options: { maxlength: 90 } }
+      - { name: seoTitle, label: 'SEO-titel (optioneel, vervangt de hele paginatitel in Google en bij delen)', type: string, options: { maxlength: 70 } }
       - name: track
         label: Reeks
         type: select
@@ -81,6 +83,7 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Titel, type: string, required: true, options: { maxlength: 90 } }
+      - { name: seoTitle, label: 'SEO-titel (optioneel, vervangt de hele paginatitel in Google en bij delen)', type: string, options: { maxlength: 70 } }
       - { name: project, label: Project, type: string, required: true }
       - { name: summary, label: Samenvatting (zoekmachines en delen), type: string, options: { maxlength: 160 } }
       - { name: date, label: Datum, type: date, required: true, options: { format: yyyy-MM-dd } }
@@ -140,6 +143,8 @@ content:
         type: file
         path: src/content/site/settings.yml
         fields:
+          - { name: title, label: SEO-titel homepage, type: string, required: true, options: { maxlength: 70 } }
+          - { name: siteName, label: 'Sitenaam (achter elke paginatitel, na " · ")', type: string, required: true }
           - { name: description, label: Standaard metabeschrijving, type: string, required: true, options: { maxlength: 160 } }
           - { name: shareImage, label: 'Deelafbeelding (link in chat/social, standaard het portret)', type: image, options: { media: images } }
           - { name: sourceUrl, label: URL van de broncode, type: string, required: true, pattern: { regex: '^https?://\S+$', message: 'Volledige URL die met https:// begint' } }

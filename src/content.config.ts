@@ -7,12 +7,14 @@ const empty = (v: unknown) => (v === '' || v === null ? undefined : v);
 const optStr = z.preprocess(empty, z.string().optional());
 const optUrl = z.preprocess(empty, z.url().optional());
 const optSummary = z.preprocess(empty, z.string().max(160).optional());
+const optSeoTitle = z.preprocess(empty, z.string().max(70).optional());
 
 // Gedeelde velden van elke post. `draft: true` = niet gepubliceerd in productie.
 // `draft` is verplicht (geen default): Pages CMS vult een ontbrekend veld met zijn eigen default (true),
 // dus een andere default hier zou stilzwijgend verschillen van wat de CMS laat zien.
 const base = {
   title: z.string().min(1).max(90),
+  seoTitle: optSeoTitle,
   date: z.coerce.date(),
   draft: z.boolean(),
 };
@@ -50,6 +52,8 @@ const refId = (v: unknown) => (typeof v === 'string' ? v.split('/').pop()!.repla
 const settings = defineCollection({
   loader: one('settings.yml'),
   schema: ({ image }) => z.object({
+    title: z.string().min(1).max(70),
+    siteName: z.string().min(1),
     description: z.string().min(1).max(160),
     shareImage: image().optional(),
     sourceUrl: z.url(),

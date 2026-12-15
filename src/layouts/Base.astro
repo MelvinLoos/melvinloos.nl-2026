@@ -13,6 +13,7 @@ const ogImage = await getImage({ src: settings.shareImage ?? home.hero.portrait,
 
 interface Props {
   title?: string;
+  seoTitle?: string;
   description?: string;
   noindex?: boolean;
   image?: string;
@@ -21,13 +22,14 @@ interface Props {
 }
 const {
   title,
+  seoTitle,
   description = settings.description,
   noindex = false,
   image,
   type = 'website',
   published,
 } = Astro.props;
-const fullTitle = title ? `${title} · Melvin Loos` : 'Melvin Loos: games bouwen en leren bouwen';
+const fullTitle = seoTitle ?? (title ? `${title} · ${settings.siteName}` : settings.title);
 const path = Astro.url.pathname;
 const pageUrl = new URL(path, Astro.site);
 const ogSrc = new URL(image ?? ogImage.src, Astro.site).href;
@@ -51,7 +53,7 @@ const nav = [
       canonical={pageUrl.href}
       openGraph={{
         basic: { title: fullTitle, type, image: ogSrc, url: pageUrl.href },
-        optional: { description, locale: 'nl_NL', siteName: 'Melvin Loos' },
+        optional: { description, locale: 'nl_NL', siteName: settings.siteName },
         image: { alt: fullTitle },
         ...(type === 'article' && published ? { article: { publishedTime: published.toISOString() } } : {}),
       }}

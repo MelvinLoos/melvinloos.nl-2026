@@ -10,7 +10,7 @@ const { item } = Astro.props;
 const { Content } = await render(item);
 const fmt = new Intl.DateTimeFormat('nl-NL', { month: 'long', year: 'numeric' });
 ---
-<Base title={item.data.title} description={item.data.summary} type="article" published={item.data.date} image={ogUrl(`lab/${item.id}`)}>
+<Base title={item.data.title} seoTitle={item.data.seoTitle} description={item.data.summary} type="article" published={item.data.date} image={ogUrl(`lab/${item.id}`)}>
   <article class="mod sheet">
     <a class="key" href="/lab/">Terug naar het Lab</a>
     <h1 class="page-title" style="margin-top:1.5rem">{item.data.title}</h1>
