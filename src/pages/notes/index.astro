@@ -6,30 +6,36 @@ import { getSingleton, published } from '../../lib/content';
 const TRACKS = (await getSingleton('settings')).tracks;
 const notes = await published('notes');
 ---
-<Base title="Field Notes" description="Eerlijke notities over AI in de praktijk en de klas, en over de overstap van de tech-industrie naar het onderwijs." image={ogUrl("notes")}>
-  <section class="mod head">
-    <h1 class="page-title">Field Notes</h1>
-    <p>Twee reeksen notities: wat ik leer van bouwen met AI, en wat ik leer van voor de klas staan.</p>
-  </section>
-  <section class="mod track ai" aria-labelledby="ta">
-    <span class="sticker">{TRACKS.ai.tag}</span>
-    <h2 class="t" id="ta">{TRACKS.ai.title}</h2>
-    <p>{TRACKS.ai.blurb}</p>
-    <NoteList notes={notes.filter((n) => n.data.track === 'ai')} />
-  </section>
-  <section class="mod track" aria-labelledby="tb">
-    <span class="sticker">{TRACKS.klas.tag}</span>
-    <h2 class="t" id="tb">{TRACKS.klas.title}</h2>
-    <p>{TRACKS.klas.blurb}</p>
-    <NoteList notes={notes.filter((n) => n.data.track === 'klas')} />
+<Base title="Field Notes" street="Schoolstraat" description="Eerlijke notities over AI in de praktijk en de klas, en over de overstap van de tech-industrie naar het onderwijs." image={ogUrl('notes')}>
+  <section class="lot park" data-name="School" aria-labelledby="notes-h">
+    <div class="trees" aria-hidden="true">
+      <img class="tree" src="/sprites/tree-green.png" width="64" height="64" alt="" style="right:3%;top:10%;--s:8rem" />
+      <img class="tree" src="/sprites/tree-autumn.png" width="64" height="64" alt="" style="right:8%;top:60%;--s:7rem" />
+    </div>
+    <div class="bld uptown wide">
+      <span class="sign">School · Field Notes</span>
+      <span class="unit" aria-hidden="true"></span>
+      <h1 class="page-title" id="notes-h">Field Notes</h1>
+      <p>Twee reeksen notities: wat ik leer van bouwen met AI, en wat ik leer van voor de klas staan.</p>
+      <div class="wings">
+        {(['ai', 'klas'] as const).map((t) => (
+          <section class="wing hudcard" aria-labelledby={`t-${t}`}>
+            <span class="tag">{TRACKS[t].tag}</span>
+            <h2 id={`t-${t}`}>{TRACKS[t].title}</h2>
+            <p>{TRACKS[t].blurb}</p>
+            <NoteList notes={notes.filter((n) => n.data.track === t)} />
+          </section>
+        ))}
+      </div>
+    </div>
   </section>
 </Base>
 <style>
-  .head { grid-column: 1 / -1; }
-  .head p { max-width: 62ch; font-size: 1.125rem; }
-  .track { grid-column: span 6; }
-  .ai { background: var(--sky); }
-  .ai :global(.ph) { color: #2c2a22; }
-  .t { font: 900 clamp(1.6rem, 2.6vw, 2.2rem)/1.05 var(--sans); letter-spacing: -.02em; }
-  .track > p { margin: .5rem 0 1rem; max-width: 52ch; }
+  .wide { max-width: 64rem; }
+  .wings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
+  .wing { padding: 1.25rem 1.35rem 1.4rem; }
+  .wing h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-top: .8rem; }
+  .wing > p { font-size: .95rem; margin-top: .5rem; }
+  .tag { display: inline-block; font: 800 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--navy-2); padding: .4rem .55rem; border-radius: 5px; }
+  @media (max-width: 980px) { .wings { grid-template-columns: 1fr; } }
 </style>

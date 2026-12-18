@@ -1,4 +1,4 @@
-// Geheimen op de werkbank. Studenten: ja, hier staan ze allemaal. Zelf zoeken is leuker.
+// Geheimen in de stad. Studenten: ja, hier staan ze allemaal. Zelf zoeken is leuker.
 // Alles is extra: zonder JavaScript werkt de site precies hetzelfde.
 
 const OPSLAG = 'ml-geheimen';
@@ -59,7 +59,7 @@ const cheats: Record<string, () => void> = {
     vind('iamthelaw', 'IAMTHELAW: de politie laat je met rust. Net als in 1997');
   },
   'i d k f a': () => {
-    speel(document.querySelector('.top nav'), 'sleutels');
+    speel(document.querySelector('[data-nav]'), 'sleutels');
     vind('idkfa', 'IDKFA: alle sleutels. De beste zit op je toetsenbord: Ctrl+U');
   },
 };
@@ -73,17 +73,17 @@ addEventListener('keydown', (e) => {
   }
 });
 
-// 4: blazen in het lege slot. Hielp nooit, deed iedereen.
+// 4: toeteren bij het lege parkeervak. Er komt nooit iemand, iedereen doet het toch.
 document.querySelectorAll<HTMLElement>('.empty').forEach((slot) => {
   const origineel = slot.textContent;
-  const pogingen = ['Pfff… nog een keer.', 'PFFF! Bijna…'];
+  const pogingen = ['Toet… nog een keer.', 'TOET TOET! Bijna…'];
   let n = 0;
   slot.addEventListener('click', () => {
-    speel(slot, 'blaas');
+    speel(slot, 'toeter');
     if (n < pogingen.length) { slot.textContent = pogingen[n++]; return; }
     slot.textContent = origineel;
     n = 0;
-    vind('blazen', 'Je blies in de cartridge. Dat hielp nooit, maar iedereen deed het');
+    vind('blazen', 'Je toeterde naar een leeg parkeervak. Er kwam niemand, maar het voelde goed');
   });
 });
 
@@ -98,10 +98,10 @@ avatar?.addEventListener('click', () => {
 });
 
 // 6: verdwalen. Ook dat is verkennen.
-if (document.querySelector('[data-verdwaald]')) vind('verdwaald', 'Verdwaald in de kast. Ook dat telt als verkennen');
+if (document.querySelector('[data-verdwaald]')) vind('verdwaald', 'Doodlopende straat ingereden. Ook dat telt als verkennen');
 
 console.log(
   '%c▚ melvinloos.nl ▞%c\nKijk je onder de motorkap? Goed zo.\nEr zitten zes geheimen in deze site. Hint: oude cheatcodes werken hier nog.',
-  'font: 700 14px monospace; background:#1e1b18; color:#f0b23a; padding:4px 8px',
+  'font: 700 14px monospace; background:#1f3a8a; color:#ffd23f; padding:4px 8px',
   'font: 12px monospace',
 );

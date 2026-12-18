@@ -11,12 +11,14 @@ const { Content } = await render(note);
 const track = (await getSingleton('settings')).tracks[note.data.track].tag;
 const fmt = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={note.data.title} seoTitle={note.data.seoTitle} description={note.data.summary} type="article" published={note.data.date} image={ogUrl(`notes/${note.id}`)}>
-  <article class="mod sheet">
-    <a class="key" href="/notes/">Alle Field Notes</a>
-    <p class="sticker">{track}</p>
-    <h1 class="page-title">{note.data.title}</h1>
-    <div class="meta"><span class="ph">{fmt.format(note.data.date)}</span>{import.meta.env.DEV && note.data.draft && <span class="ph">concept</span>}</div>
-    <div class="prose"><Content /></div>
+<Base title={note.data.title} street="Schoolstraat" seoTitle={note.data.seoTitle} description={note.data.summary} type="article" published={note.data.date} image={ogUrl(`notes/${note.id}`)}>
+  <article class="lot park" data-name={note.data.title}>
+    <div class="bld uptown sheet">
+      <span class="sign">School · {track}</span>
+      <a class="btn ghost" href="/notes/">Alle Field Notes</a>
+      <h1 class="page-title">{note.data.title}</h1>
+      <div class="meta"><span class="ph">{fmt.format(note.data.date)}</span>{import.meta.env.DEV && note.data.draft && <span class="ph">concept</span>}</div>
+      <div class="prose"><Content /></div>
+    </div>
   </article>
 </Base>

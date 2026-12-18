@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin Loos · ontwerp 7: De stad</title>
+<meta name="claude:search" content="A concept homepage for a game developer and teacher drawn as a top-down city street, like a 16-bit crime game seen from above. A car drives along as you scroll, buildings hold the sections, a minimap navigates and the city turns to night by the visitor's clock. Retro gaming portfolio, overworld map, game HUD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#4b4d52; --asphalt-2:#3f4146; --paint:#e9e6dc; --kerb:#a8a196;
+  --slab:#d8d1c2; --slab-line:#c6bead; --grass:#6aa33a; --grass-2:#5a9131;
+  --roof:#ece8dd; --roof-edge:#dcb85a; --brick:#b5553e; --tar:#6d7178;
+  --hud:#f7f5ee; --navy:#1f3a8a; --navy-2:#2c4fae; --orange:#f26b1d; --ink:#1b1d24; --ink-2:#4a4d57;
+  --road:clamp(5rem,12vw,10rem);
+  --hudf:"Archivo", system-ui, sans-serif; --street:"Barlow Condensed", "Archivo", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--slab);color:var(--ink);font:400 1.0625rem/1.6 var(--hudf);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--orange);color:#fff}
+a{color:var(--navy);text-underline-offset:.18em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+img{max-width:100%}
+
+/* ---------- the street ---------- */
+.city{position:relative;display:grid;grid-template-columns:var(--road) 1fr}
+.road{grid-column:1;grid-row:1/-1;position:relative;background:var(--asphalt);border-right:6px solid var(--kerb)}
+/* centre line: paint on actual asphalt */
+.road::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:4px;transform:translateX(-50%);
+  background:repeating-linear-gradient(to bottom,var(--paint) 0 34px,transparent 34px 70px);opacity:.85}
+.lot{grid-column:2;position:relative;padding:clamp(1.5rem,4vw,3.5rem) clamp(1rem,4vw,3.5rem) clamp(2rem,5vw,4rem) clamp(1.25rem,3vw,2.5rem);
+  /* paving slabs: a real surface, so the grid is earned */
+  background:linear-gradient(90deg,var(--slab-line) 2px,transparent 2px) 0 0/56px 56px,linear-gradient(var(--slab-line) 2px,transparent 2px) 0 0/56px 56px,var(--slab)}
+.lot.park{background:var(--grass)}
+
+/* side street crossing the main road */
+.cross{grid-column:1/-1;position:relative;height:6.5rem;background:var(--asphalt);border-block:6px solid var(--kerb);display:flex;align-items:center;padding-left:calc(var(--road) + 2rem);overflow:hidden}
+.cross::before{content:"";position:absolute;left:var(--road);right:0;top:50%;height:4px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--paint) 0 34px,transparent 34px 70px);opacity:.8}
+.cross .zebra{position:absolute;top:0;bottom:0;left:calc(var(--road) + 6px);width:2.6rem;background:repeating-linear-gradient(to bottom,var(--paint) 0 10px,transparent 10px 20px);opacity:.75}
+.street-name{position:relative;z-index:1;margin-left:3.5rem;font:800 clamp(1.1rem,2.2vw,1.6rem)/1 var(--street);letter-spacing:.22em;text-transform:uppercase;color:var(--paint);opacity:.82;background:var(--asphalt);padding:0 .8rem}
+/* traffic: eastbound in the lower lane, westbound in the upper lane (drive on the right);
+   one speed per lane and spaced start times, so cars never run into each other */
+.driver{position:absolute;top:50%;left:-6rem;width:2.3rem;height:4.6rem;image-rendering:pixelated;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.35));
+  transform:translateY(-50%) rotate(90deg) translateX(1.1rem);animation:east 14s linear infinite}
+.driver.west{left:110%;transform:translateY(-50%) rotate(-90deg) translateX(1.1rem);animation:west 17s linear infinite}
+@keyframes east{from{left:-6rem}to{left:110%}}
+@keyframes west{from{left:110%}to{left:-6rem}}
+.ped{position:absolute;width:32px;height:32px;background:var(--sheet) 0 0/128px 32px;image-rendering:pixelated;transform:scale(.9) rotate(90deg);animation:walk .6s steps(4) infinite,stroll var(--t,18s) linear infinite;pointer-events:none;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3))}
+@keyframes walk{to{background-position:-128px 0}}
+@keyframes stroll{0%{top:6%;transform:scale(.9) rotate(90deg)}49.9%{top:88%;transform:scale(.9) rotate(90deg)}50%{top:88%;transform:scale(.9) rotate(-90deg)}100%{top:6%;transform:scale(.9) rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.driver,.ped{animation:none}}
+
+/* ---------- buildings: content sits on the flat roofs ---------- */
+.bld{position:relative;max-width:56rem;background:var(--roof);border:8px solid var(--roof-edge);border-radius:4px;padding:clamp(1.25rem,3vw,2.5rem);
+  box-shadow:14px 18px 0 -2px rgba(40,34,20,.22),14px 18px 22px rgba(40,34,20,.18)}
+.bld.brick{border-color:#cf9474}
+.bld.tar{border-color:#aaa69c}
+.bld.uptown{border-color:#9fb6cc}
+.sign{position:absolute;top:-1.15rem;left:1.5rem;display:inline-flex;align-items:center;gap:.5rem;background:var(--navy);color:#fff;font:700 .78rem/1 var(--hudf);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .8rem;border-radius:6px;box-shadow:0 3px 0 #13265e}
+.sign svg{width:1rem;height:1rem}
+/* rooftop units, kept to the corners */
+.unit{position:absolute;width:2.6rem;height:2.6rem;background:#c9c4b8;border:3px solid #a49e90;border-radius:3px}
+.unit::after{content:"";position:absolute;inset:.35rem;border-radius:50%;border:3px solid #8c8679;background:#b3ad9f}
+.skylight{position:absolute;width:3.6rem;height:2.2rem;background:#8fb4c8;border:3px solid #a49e90;box-shadow:inset 0 0 0 4px #b7d1de}
+
+h1,h2,h3{font-family:var(--hudf);font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.6vw,4.6rem)}
+h1 .acc{display:block;color:var(--navy);font-weight:700;font-size:.5em;letter-spacing:-.01em;line-height:1.15;margin-top:.45em}
+h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
+h3{font-size:1.25rem;letter-spacing:-.01em}
+p{margin:.9rem 0 0;max-width:62ch}
+.muted{color:var(--ink-2)}
+
+/* ---------- HUD language, lifted from the game's own screen ---------- */
+.hudcard{background:var(--hud);border:4px solid var(--navy);border-radius:14px;box-shadow:0 5px 0 #13265e}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--orange);color:#fff;text-decoration:none;font:900 1rem/1 var(--hudf);letter-spacing:.02em;padding:.95rem 1.25rem;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 3px var(--orange),0 6px 0 3px #b2470c;transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#ff7a2c}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 3px var(--orange),0 1px 0 3px #b2470c}
+.btn svg{width:1.15rem;height:1.15rem}
+.btn.ghost{background:var(--hud);color:var(--navy);border-color:var(--navy);box-shadow:0 5px 0 #13265e}
+.btn.ghost:active{box-shadow:0 0 0 #13265e}
+.bubble{display:inline-block;position:relative;background:#fff;border:3px solid var(--ink);border-radius:9px;padding:.25rem .6rem;font:900 .78rem/1.2 var(--hudf);letter-spacing:.1em;text-transform:uppercase}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:12px;height:12px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+
+/* hero: Speler 1 */
+.hero{display:grid;grid-template-columns:minmax(12rem,18rem) 1fr;gap:clamp(1.25rem,3vw,2.5rem);align-items:start}
+.hero .por{margin:0;position:relative}
+.hero .por img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:8px;border:4px solid var(--navy);box-shadow:0 5px 0 #13265e}
+.callrow{display:flex;align-items:flex-end;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+.booth{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.booth i{display:grid;place-items:center;width:3rem;height:3.6rem;background:#20232b;border-radius:6px;border:3px solid #0e1015;box-shadow:0 0 0 3px #5fd3e6,0 0 18px 2px rgba(95,211,230,.55)}
+.booth i svg{width:1.6rem;height:1.6rem;color:#ffd23f}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.75rem}
+.slot{padding:.8rem .9rem;background:var(--hud);border:3px solid var(--navy);border-radius:10px}
+.slot b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.slot span{display:block;font-weight:500;font-size:.95rem;line-height:1.3;margin-top:.2rem}
+.slots-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.75rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.slots-h + .slots{margin-top:.5rem}
+
+/* arcade */
+.arcade{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.25rem,3vw,2.5rem);align-items:start}
+.billboard{position:relative;margin:0;border:6px solid #20232b;border-radius:6px;background:#20232b;line-height:0;box-shadow:0 0 0 3px #ffd23f}
+.billboard img{width:100%;height:auto}
+.billboard figcaption{position:absolute;left:.6rem;top:.6rem;line-height:1}
+.tags{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.tags span{font:700 .75rem/1 var(--hudf);letter-spacing:.1em;text-transform:uppercase;padding:.45rem .6rem;border-radius:6px;background:#e1ddd1;color:var(--ink)}
+
+/* garage bays: status painted as the bay's lines */
+.bays{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:1.5rem;border-top:5px solid var(--paint)}
+.bay{position:relative;padding:1.25rem 1.1rem 1.4rem;background:var(--asphalt-2);color:#eeeae0;border-right:5px solid var(--paint);min-height:15rem}
+.bay:first-child{border-left:5px solid var(--paint)}
+.bay a{color:#fff}
+.bay .st{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;font:800 .78rem/1 var(--hudf);letter-spacing:.12em;text-transform:uppercase;padding:.45rem .6rem;border-radius:6px}
+.bay .st svg{width:1rem;height:1rem}
+.st.bezig{background:#ffd23f;color:var(--ink)}
+.st.geleerd{background:#7fd66b;color:var(--ink)}
+.st.vast{background:#e9e6dc;color:var(--ink)}
+.bay.bezig{background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,210,63,.07) 22px 44px)}
+.bay .date{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.bay h3{margin-top:.45rem;color:#fff}
+.bay p{font-size:.95rem;color:#d9d5ca}
+.ph{display:block;margin-top:.5rem;font:700 .72rem/1.3 var(--hudf);letter-spacing:.12em;text-transform:uppercase;color:#a9a497}
+.bld .ph{color:var(--ink-2)}
+
+/* school wings */
+.wings{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem}
+.wing{padding:1.25rem 1.35rem 1.4rem}
+.wing .tag{display:inline-block;font:800 .72rem/1 var(--hudf);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--navy-2);padding:.4rem .55rem;border-radius:5px}
+.wing ul{list-style:none;padding:0;margin:1rem 0 0}
+.wing li{padding:.7rem 0;border-top:3px dotted #c9c3b4}
+.wing li a{font-weight:700;color:var(--ink);text-decoration:none}
+.wing li a:hover{color:var(--navy);text-decoration:underline}
+
+.end{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:1.25rem}
+.end a{font-weight:700}
+
+/* trees in the park lots */
+.trees{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tree{position:absolute;width:var(--s,7rem);height:auto;aspect-ratio:1;image-rendering:pixelated;filter:drop-shadow(10px 12px 0 rgba(20,40,10,.3))}
+
+/* ---------- fixed HUD ---------- */
+.mini{position:fixed;z-index:20;top:1rem;right:1rem;width:11.5rem;padding:.55rem;background:var(--navy);border-radius:12px;border:3px solid #fff;box-shadow:0 5px 0 #13265e}
+.mini .clock{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.25rem .45rem .5rem;color:#fff;font:900 1rem/1 var(--hudf)}
+.mini .clock button{all:unset;cursor:pointer;font:800 .62rem/1 var(--hudf);letter-spacing:.12em;text-transform:uppercase;background:var(--orange);padding:.35rem .45rem;border-radius:5px}
+.mini .clock button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.map{position:relative;display:grid;gap:3px;background:#3f4146;border-radius:7px;padding:3px 3px 3px 22px}
+.map::before{content:"";position:absolute;left:8px;top:3px;bottom:3px;width:6px;background:#6b6e75;border-radius:2px}
+.map a{display:block;padding:.3rem .45rem;border-radius:4px;background:var(--c);color:var(--ink);font:700 .66rem/1.1 var(--hudf);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.map a.on{outline:3px solid #fff;outline-offset:-1px}
+.map .you{position:absolute;left:6px;width:10px;height:10px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 2px var(--ink);top:var(--y,3px);transition:top .2s}
+
+/* the player's car, parked in the lane while the street scrolls under it */
+/* driving down the page = facing down, in the right-hand lane (screen left); scrolling up turns the car around */
+:root{--lane:.27;--face:180deg}
+:root.up{--lane:.73;--face:0deg}
+.car{position:fixed;z-index:15;top:58vh;left:calc(var(--road) * var(--lane));width:2.4rem;height:4.8rem;transform:translateX(-50%) rotate(calc(var(--face) + var(--tilt,0deg)));transition:transform .45s cubic-bezier(.2,.8,.2,1),left .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.car img{display:block;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(5px 7px 0 rgba(0,0,0,.35))}
+.mission{position:fixed;z-index:15;top:calc(58vh - 1.9rem);left:calc(var(--road) * var(--lane));transition:left .45s cubic-bezier(.2,.8,.2,1);transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;gap:.3rem;font:900 .7rem/1 var(--hudf);color:#fff;white-space:nowrap}
+.mission span{background:var(--ink);padding:.25rem .4rem;border-radius:5px}
+.mission svg{width:1rem;height:1rem;color:#5fd3e6;transform:rotate(90deg)}
+
+/* night: the city darkens, roofs with people inside stay lit */
+.night-veil{position:fixed;inset:0;z-index:10;pointer-events:none;background:#16214d;mix-blend-mode:multiply;opacity:0;transition:opacity .8s}
+.night .night-veil{opacity:.62}
+.night .bld{z-index:11}
+.beam{position:fixed;z-index:12;top:calc(58vh + 4rem);left:calc(var(--road) * var(--lane));width:5rem;height:9rem;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .8s,left .45s cubic-bezier(.2,.8,.2,1);
+  background:radial-gradient(60% 100% at 50% 0%,rgba(255,240,180,.55),transparent 70%)}
+.up .beam{top:calc(58vh - 9rem);background:radial-gradient(60% 100% at 50% 100%,rgba(255,240,180,.55),transparent 70%)}
+.up .mission{top:calc(58vh + 4.6rem)}
+.up .mission svg{transform:rotate(-90deg)}
+.night .beam{opacity:1}
+
+@media (max-width:980px){
+  .hero,.arcade{grid-template-columns:1fr}
+  .hero .por{max-width:14rem}
+  .bays,.wings{grid-template-columns:1fr}
+  .bay{border-left:5px solid var(--paint);min-height:0}
+  .trees{display:none}
+}
+@media (max-width:720px){
+  :root{--road:3.2rem}
+  .mini{top:auto;bottom:.75rem;right:.75rem;left:calc(var(--road) + .75rem);width:auto}
+  .map{grid-auto-flow:column;padding:3px;overflow-x:auto;scrollbar-width:none}
+  .map::before,.map .you{display:none}
+  .car,.mission,.beam{display:none}
+  .slots{grid-template-columns:1fr}
+  .cross{padding-left:calc(var(--road) + .5rem);height:5rem}
+  .street-name{margin-left:2.5rem}
+  .driver{display:none}
+  body{padding-bottom:6.5rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h4v2h1v4h-1v2H9v2h1v2h2v1h2v-1h2v-1h4v1h2v4h-1v2h-2v1h-4v-1h-3v-1H9v-2H7v-2H5v-3H4V6h1V4h1z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M2 3l20 9-20 9 4-9z"/></symbol>
+</svg>
+
+<div class="night-veil" aria-hidden="true"></div>
+<div class="beam" aria-hidden="true"></div>
+<div class="car" aria-hidden="true"><img src="assets/gl97/muscle.png" width="64" height="128" alt=""></div>
+<div class="mission" aria-hidden="true"><svg><use href="#arrow"/></svg><span id="mission">Arcadehal · 0 m</span></div>
+
+<nav class="mini" aria-label="Plattegrond">
+  <div class="clock"><span id="clock">12:00</span><button type="button" id="daynight" aria-pressed="false">Nacht</button></div>
+  <div class="map" id="map">
+    <span class="you" id="you" aria-hidden="true"></span>
+    <a href="#speler" style="--c:#f7f5ee">Speler 1</a>
+    <a href="#arcade" style="--c:#ffd23f">Arcadehal</a>
+    <a href="#garage" style="--c:#c9c4b8">Garage</a>
+    <a href="#school" style="--c:#9fc0f0">School</a>
+    <a href="#post" style="--c:#f6a06a">Telefoon</a>
+  </div>
+</nav>
+
+<main class="city">
+  <div class="road" aria-hidden="true"></div>
+
+  <section class="lot" id="speler" data-name="Speler 1">
+    <span class="ped" style="--sheet:url(assets/gl97/npc-a.png);left:.6rem;--t:22s" aria-hidden="true"></span>
+    <div class="bld">
+      <span class="sign"><svg><use href="#arrow"/></svg>Speler 1</span>
+      <div class="unit" style="right:1.2rem;top:1.2rem" aria-hidden="true"></div>
+      <div class="hero">
+        <figure class="por">
+          <img src="assets/profile-picture.jpg" width="703" height="938" alt="Melvin Loos als pixelart-personage op een 'Player 1'-kaart">
+        </figure>
+        <div>
+          <h1>Ik bouw games &amp; apps <span class="acc">en leer anderen die ook te bouwen.</span></h1>
+          <p>Developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas. Dit is mijn werkbank: volledige games, app prototypes en gefaalde uitprobeersels... alles in de naam van ontdekking.</p>
+          <div class="callrow">
+            <a class="btn" href="https://www.linkedin.com/in/melvinloos/">Zeg hoi op LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="slots-h"><span>Inventaris · nu bezig</span><span>Bijgewerkt 1 december</span></div>
+      <div class="slots">
+        <div class="slot"><b>Lesgeven</b><span>Creative Software Development</span></div>
+        <div class="slot"><b>Godot 4</b><span>Mijn nieuwe favoriete engine!</span></div>
+        <div class="slot"><b>AI-workflows</b><span>In mijn werk én in de klas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cross" aria-hidden="true"><span class="zebra"></span><img class="driver" src="assets/gl97/police.png" width="64" height="128" alt=""><img class="driver" src="assets/gl97/sedan.png" width="64" height="128" alt="" style="animation-delay:-7s"><img class="driver west" src="assets/gl97/taxi.png" width="64" height="128" alt="" style="animation-delay:-3s"><img class="driver west" src="assets/gl97/sports.png" width="64" height="128" alt="" style="animation-delay:-11s"><span class="street-name">Arcadelaan</span></div>
+
+  <section class="lot park" id="arcade" data-name="Arcadehal">
+    <div class="trees" aria-hidden="true"><img class="tree" src="assets/gl97/tree-green.png" width="64" height="64" alt="" style="right:3%;top:8%;--s:9rem"><img class="tree" src="assets/gl97/tree-autumn.png" width="64" height="64" alt="" style="right:12%;top:55%;--s:6rem"><img class="tree" src="assets/gl97/tree-green.png" width="64" height="64" alt="" style="right:2%;top:70%;--s:7rem"></div>
+    <div class="bld brick">
+      <span class="sign" style="background:#20232b;box-shadow:0 3px 0 #000;color:#ffd23f">Arcadehal · nu speelbaar</span>
+      <div class="arcade">
+        <figure class="billboard">
+          <img src="assets/gl97-play.png" width="1280" height="720" alt="Grand Larceny '97: top-down stad met taxi's, een telefooncel en een park">
+          <figcaption><span class="bubble">Speel</span></figcaption>
+        </figure>
+        <div>
+          <h2>Grand Larceny ’97</h2>
+          <p>Mijn speelbare top-down misdaadgame, geïnspireerd door de allereerste GTA. Een levende stad die reageert op jouw acties, een dag-nacht cyclus en veranderend weer. Wat begon als parodie en homage werd een opzichzelf staande game.</p>
+          <div class="tags"><span>WebGL</span><span>Pixi.js</span></div>
+          <div class="callrow"><a class="btn" href="https://melvinloos.github.io/Grand-Larceny-97/">Speel in je browser <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H8z"/></svg></a><a class="btn ghost" href="#">Devlog</a></div>
+          <p class="muted" style="font-size:.9rem">Toetsenbord, gamepad, of cast naar je tv en gebruik je telefoon als controller. <span class="ph" style="display:inline">· devlog: voorbeeldtitel</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cross" aria-hidden="true"><span class="zebra"></span><img class="driver" src="assets/gl97/truck.png" width="64" height="128" alt="" style="animation-delay:-4s"><img class="driver west" src="assets/gl97/sedan.png" width="64" height="128" alt=""><img class="driver west" src="assets/gl97/taxi.png" width="64" height="128" alt="" style="animation-delay:-9s"><span class="street-name">Werkplaatsweg</span></div>
+
+  <section class="lot" id="garage" data-name="Garage">
+    <span class="ped" style="--sheet:url(assets/gl97/npc-b.png);left:.6rem;--t:16s;animation-delay:0s,-8s" aria-hidden="true"></span>
+    <div class="trees" aria-hidden="true"><img class="tree" src="assets/gl97/tree-green.png" width="64" height="64" alt="" style="right:2%;top:10%;--s:6rem"><img class="tree" src="assets/gl97/tree-autumn.png" width="64" height="64" alt="" style="right:4%;top:62%;--s:7rem"></div>
+    <div class="bld tar">
+      <span class="sign">Garage · de werkbank</span>
+      <div class="skylight" style="right:1.4rem;top:1.4rem" aria-hidden="true"></div>
+      <h2>Wat er op de brug staat</h2>
+      <p>Drie experimenten. De belijning van elk vak vertelt hoe het ervoor staat: in aanbouw, gelukt, of vast.</p>
+      <div class="bays">
+        <article class="bay bezig">
+          <span class="date">27 aug 2026</span>
+          <h3><a href="https://merubian.itch.io/optimal-compliance">Optimal Compliance</a></h3>
+          <p>Mijn eerste grote Godot experiment. Al wel te spelen op itch.io.</p>
+          <span class="st bezig"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 2"><rect x="1.5" y="1.5" width="13" height="13"/></svg>Bezig</span>
+        </article>
+        <article class="bay">
+          <span class="date">1 sep 2026</span>
+          <h3>Procedurele stadsplattegrond</h3>
+          <p>Wegen klopten, wijken niet. Wat ik ervan leerde staat erbij.</p>
+          <span class="st vast"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1.5" y="1.5" width="13" height="13"/><path d="M1 15L15 1"/></svg><s>Vast</s></span>
+          <span class="ph">voorbeeldtitel</span>
+        </article>
+        <article class="bay">
+          <span class="date">1 okt 2026</span>
+          <h3>CRT-shader in Godot 4</h3>
+          <p>Scanlines en kromming als post-process, en waarom minder meer is.</p>
+          <span class="st geleerd"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14"/></svg>Geleerd</span>
+          <span class="ph">voorbeeldtitel</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="cross" aria-hidden="true"><span class="zebra"></span><img class="driver" src="assets/gl97/taxi.png" width="64" height="128" alt=""><img class="driver" src="assets/gl97/muscle.png" width="64" height="128" alt="" style="animation-delay:-8s"><img class="driver west" src="assets/gl97/police.png" width="64" height="128" alt="" style="animation-delay:-5s"><span class="street-name">Schoolstraat</span></div>
+
+  <section class="lot park" id="school" data-name="School">
+    <div class="trees" aria-hidden="true"><img class="tree" src="assets/gl97/tree-green.png" width="64" height="64" alt="" style="right:4%;top:12%;--s:7rem"><img class="tree" src="assets/gl97/tree-autumn.png" width="64" height="64" alt="" style="right:10%;top:60%;--s:10rem"></div>
+    <div class="bld uptown">
+      <span class="sign">School · Field Notes</span>
+      <div class="unit" style="right:1.2rem;top:1.2rem" aria-hidden="true"></div>
+      <h2>Twee vleugels, twee sporen</h2>
+      <p>Eerlijk schrijven over lesgeven en over bouwen met AI, van binnenuit het klaslokaal.</p>
+      <div class="wings">
+        <div class="wing hudcard">
+          <span class="tag">Spoor: AI</span>
+          <h3 style="margin-top:.8rem">AI in de praktijk &amp; de klas</h3>
+          <p style="font-size:.95rem">Eerlijke reflecties op bouwen met AI, en wat dat betekent voor leren programmeren.</p>
+          <ul>
+            <li><a href="#">Laat de AI de eerste versie schrijven, niet de laatste</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+            <li><a href="#">Wat ik mijn studenten vertel over Copilot</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+          </ul>
+        </div>
+        <div class="wing hudcard">
+          <span class="tag">Spoor: klas</span>
+          <h3 style="margin-top:.8rem">Van praktijk naar klaslokaal</h3>
+          <p style="font-size:.95rem">Verhalen en lessen uit mijn eerste jaren als docent, na de tech-industrie.</p>
+          <ul>
+            <li><a href="#">Mijn eerste code review als docent</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+            <li><a href="#">Wat sprintplanning me niet leerde over lesplanning</a><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cross" aria-hidden="true"><span class="zebra"></span><span class="street-name">Bronweg</span></div>
+
+  <footer class="lot" id="post" data-name="Telefoon">
+    <span class="ped" style="--sheet:url(assets/gl97/npc-c.png);left:.6rem;--t:20s" aria-hidden="true"></span>
+    <span class="ped" style="--sheet:url(assets/gl97/player-walk.png);left:calc(100% - 4rem);--t:26s;animation-delay:0s,-17s" aria-hidden="true"></span>
+    <div class="bld brick" style="max-width:40rem">
+      <span class="sign">Telefooncel</span>
+      <div class="callrow" style="margin-top:.5rem">
+        <div><h2 style="font-size:1.8rem">Zeg hoi.</h2><p style="margin-top:.3rem">Collega, student of speler: mijn lijn staat open.</p></div>
+      </div>
+      <div class="end">
+        <a href="https://www.linkedin.com/in/melvinloos/">LinkedIn</a>
+        <a href="https://github.com/MelvinLoos">GitHub</a>
+        <a href="https://merubian.itch.io/">itch.io</a>
+        <a href="#">Verlanglijstjes</a>
+      </div>
+      <p class="muted" style="font-size:.9rem">Deze stad is open source: <a href="https://github.com/MelvinLoos/melvinloos.nl-2026">bekijk de bron</a>, net als in de les.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+// local time drives day and night, like the game
+const root=document.documentElement,clock=document.getElementById('clock'),dn=document.getElementById('daynight');
+let manual=null;
+function tick(){const d=new Date(),h=d.getHours();clock.textContent=d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  const night=manual??(h>=20||h<7);root.classList.toggle('night',night);dn.textContent=night?'Dag':'Nacht';dn.setAttribute('aria-pressed',night)}
+dn.addEventListener('click',()=>{manual=!root.classList.contains('night');tick()});
+tick();setInterval(tick,30000);
+
+// minimap + mission arrow follow the drive
+const lots=[...document.querySelectorAll('[data-name]')],links=[...document.querySelectorAll('.map a')],you=document.getElementById('you'),map=document.getElementById('map'),mission=document.getElementById('mission'),car=document.querySelector('.car');
+let last=scrollY,tt;
+function drive(){
+  const carY=innerHeight*.58;let i=0;
+  lots.forEach((l,n)=>{if(l.getBoundingClientRect().top<carY)i=n});
+  links.forEach((a,n)=>a.classList.toggle('on',n===i));
+  const max=document.documentElement.scrollHeight-innerHeight,mh=map.clientHeight-16;
+  you.style.setProperty('--y',(3+Math.min(1,scrollY/max)*mh)+'px');
+  const v=scrollY-last;last=scrollY;
+  if(Math.abs(v)>2)root.classList.toggle('up',v<0);
+  const up=root.classList.contains('up'),next=up?(i>0?lots[i-1]:null):lots[i+1];
+  const dist=next?Math.abs(next.getBoundingClientRect().top-carY)/8:0;
+  mission.textContent=next?`${next.dataset.name} · ${Math.round(dist)} m`:(up?'Begin van de straat':'Bestemming bereikt');
+  car.style.setProperty('--tilt',Math.max(-8,Math.min(8,v*.4))+'deg');clearTimeout(tt);tt=setTimeout(()=>car.style.setProperty('--tilt','0deg'),140);
+}
+addEventListener('scroll',()=>requestAnimationFrame(drive),{passive:true});drive();
+</script>
+</body>
+</html>

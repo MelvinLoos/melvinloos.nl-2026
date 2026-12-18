@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin Loos · ontwerp 6: Bonprinter</title>
+<meta name="claude:search" content="A concept homepage for a game developer and teacher, set as one long thermal receipt that feeds out of a purple receipt printer docked at the bottom of the screen. Scrolling prints the next receipt; photos are dithered like thermal print and older entries fade. Retro gaming portfolio, receipt printer, dot-matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Martian+Mono:wdth,wght@87.5,400;87.5,600;87.5,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plastic:#6a50c0; --plastic-hi:#8169d2; --plastic-lo:#4a3592; --plastic-deep:#33246b;
+  --paper:#f6f6f1; --paper-edge:#e4e4dc;
+  --ink:#1f2130; --ink-2:#55586a; --red:#c8202f;
+  --strip:min(36rem, calc(100vw - 2rem));
+  --dock:7.25rem;
+  --mono:"Martian Mono", ui-monospace, monospace;
+  --dots:"Doto", var(--mono);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:2rem;overflow-anchor:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--plastic);color:var(--ink);font:400 .9rem/1.65 var(--mono);font-variation-settings:"wdth" 87.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:var(--paper)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+
+/* ---------- molded plate on the plastic ---------- */
+.plate{position:absolute;top:1.5rem;left:1.5rem;color:var(--plastic-deep);font-size:.68rem;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.plate b{display:block;font-family:var(--dots);font-weight:900;font-size:1.6rem;letter-spacing:.02em;color:var(--plastic-lo);text-shadow:0 1px 0 var(--plastic-hi)}
+@media (max-width:1100px){.plate{display:none}}
+
+/* ---------- the paper roll ---------- */
+.roll{position:relative;width:var(--strip);margin:2.5rem auto 0;padding-bottom:calc(var(--dock) + 4rem)}
+.js .roll{animation:feed 1.1s steps(22) .1s both}
+@keyframes feed{from{transform:translateY(calc(100vh - 6rem))}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.js .roll{animation:none}}
+
+.bon{--fresh:1;position:relative;background:var(--paper);padding:1.6rem 1.6rem 1.9rem;
+  color:color-mix(in srgb,var(--ink) calc(var(--fresh)*100%),var(--paper));
+  box-shadow:0 10px 24px -14px rgba(30,16,70,.55)}
+.bon + .bon{margin-top:.9rem}
+/* torn zigzag edges */
+.bon::before,.bon::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--paper);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50%/14px 100%}
+.bon::before{top:-9px}
+.bon::after{bottom:-9px;transform:scaleY(-1)}
+.bon.first::before{display:none}
+
+.row{display:flex;justify-content:space-between;gap:1rem;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.rule{border:0;border-top:2px dashed currentColor;opacity:.55;margin:1rem 0}
+.rule.solid{border-top-style:solid;opacity:1;border-top-width:3px}
+.center{text-align:center}
+.label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+
+h1,h2{font-family:var(--dots);font-weight:900;letter-spacing:-.01em;line-height:.98;margin:0}
+h1{font-size:clamp(2.6rem,8.4vw,3.9rem)}
+h1 .r{display:block;color:var(--red);font-size:.62em;line-height:1.05;margin-top:.35em}
+h2{font-size:clamp(1.9rem,5.6vw,2.5rem)}
+p{margin:.8rem 0 0}
+
+/* thermal print of images: grayscale + ordered dither + 4 discrete ink levels (filter in <svg> below) */
+.print{display:block;width:100%;height:auto;image-rendering:pixelated;filter:url(#thermal)}
+.portrait{width:44%;margin:1rem auto .2rem}
+.portrait .print{aspect-ratio:703/938}
+.caption{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-top:.5rem}
+
+.redbox{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.3rem;padding:.8rem 1rem;border:3px solid var(--red);color:var(--red);font-weight:800;text-decoration:none;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;transition:background .15s,color .15s}
+.redbox:hover{background:var(--red);color:var(--paper)}
+.redbox:active{transform:translateY(2px)}
+.redbox svg{width:1.1rem;height:1.1rem;flex:none}
+
+.items{list-style:none;padding:0;margin:.6rem 0 0}
+.items li{display:flex;align-items:baseline;gap:.5rem;padding:.25rem 0}
+.items li .k{font-weight:800;white-space:nowrap}
+.items li .dots{flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-.3em);min-width:1.5rem}
+.items li .v{text-align:right}
+
+/* game: colour only develops on the one playable thing */
+.shot{position:relative;margin-top:1rem;border:3px solid currentColor;line-height:0}
+.shot img{width:100%;height:auto;display:block}
+.shot .print{position:absolute;inset:0;height:100%;object-fit:cover;transition:opacity .5s cubic-bezier(.2,.8,.2,1)}
+.shot:hover .print,.shot:focus-within .print{opacity:0}
+.hint{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.45rem;color:var(--ink-2)}
+.tags{display:flex;gap:.5rem;margin-top:.9rem}
+.tags span{border:2px solid currentColor;padding:.1rem .45rem;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+
+/* lab: torn receipts fan out across the plastic */
+.lab-fan{position:relative;width:min(62rem,calc(100vw - 2rem));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:1.6rem 0 .9rem;align-items:start}
+.lab-fan .bon{margin:0;padding:1.2rem 1.2rem 1.5rem}
+.lab-fan .bon:nth-child(1){transform:rotate(-2.2deg) translateY(.8rem)}
+.lab-fan .bon:nth-child(2){transform:rotate(1.1deg)}
+.lab-fan .bon:nth-child(3){transform:rotate(2.6deg) translateY(1.4rem)}
+.lab-fan h3{font-family:var(--dots);font-weight:900;font-size:1.45rem;line-height:1;margin:.7rem 0 0}
+@media (max-width:760px){.lab-fan{grid-template-columns:1fr;width:var(--strip)}.lab-fan .bon:nth-child(n){transform:none}}
+
+.status{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.status svg{width:1rem;height:1rem;flex:none}
+.ph{display:inline-block;margin-top:.5rem;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.ph::before{content:"* "}
+
+.track + .track{margin-top:1.3rem}
+.notes{list-style:none;padding:0;margin:.5rem 0 0}
+.notes li{padding:.55rem 0;border-bottom:2px dotted color-mix(in srgb,currentColor 40%,transparent)}
+.notes a{font-weight:600;text-decoration:none}
+.notes a:hover{text-decoration:underline}
+
+.barcode{display:block;width:78%;height:56px;margin:1.2rem auto .3rem}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;margin-top:.8rem;font-weight:600}
+
+/* ---------- printer dock: scroll = paper feed ---------- */
+.dock{position:fixed;z-index:5;left:50%;bottom:0;transform:translateX(-50%);width:min(46rem,100vw);height:var(--dock);
+  background:var(--plastic-hi);border-radius:22px 22px 0 0;padding:1.35rem 1.4rem 1rem;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.28),inset 0 -6px 0 var(--plastic-lo),0 -14px 30px -18px rgba(25,10,60,.8);
+  display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center}
+.dock::before{content:"";position:absolute;top:.45rem;left:50%;transform:translateX(-50%);width:calc(var(--strip) + 1.2rem);height:.55rem;border-radius:4px;background:var(--plastic-deep);box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.lcd{background:#a9bd8f;color:#24301b;border-radius:6px;padding:.45rem .7rem;min-width:12.5rem;box-shadow:inset 0 2px 0 rgba(0,0,0,.25),0 0 0 3px var(--plastic-lo);font-size:.66rem;line-height:1.45;letter-spacing:.06em;text-transform:uppercase}
+.lcd b{display:block;font-family:var(--dots);font-weight:900;font-size:1.05rem;letter-spacing:.02em;text-transform:none}
+.led{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#2f6b2a;margin-right:.35rem;vertical-align:.05em}
+.printing .led{background:#7dff6a;box-shadow:0 0 6px #7dff6a}
+.keys{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;padding:.2rem .1rem .45rem}
+.keys a{flex:none;display:grid;place-items:center;min-width:3.6rem;height:2.6rem;padding:0 .6rem;border-radius:9px;background:var(--plastic-deep);color:#e9e4ff;text-decoration:none;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 0 #1f1546;transition:transform .08s,box-shadow .08s}
+.keys a:hover{background:#3e2c80}
+.keys a:active,.keys a.on{transform:translateY(4px);box-shadow:0 0 0 #1f1546}
+.keys a.on{background:var(--red);color:#fff}
+.keys a.feed{background:#efe9ff;color:var(--plastic-deep);box-shadow:0 4px 0 #a99bd8}
+@media (max-width:640px){
+  :root{--dock:5.6rem}
+  .dock{grid-template-columns:1fr;padding:1.1rem .8rem .7rem;border-radius:16px 16px 0 0}
+  .lcd{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="thermal" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+    <feColorMatrix type="saturate" values="0" result="g"/>
+    <feImage x="0" y="0" width="12" height="12" preserveAspectRatio="none" result="b"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Crect width='3' height='3' fill='%23080808'/%3E%3Crect x='3' width='3' height='3' fill='%23888888'/%3E%3Crect x='6' width='3' height='3' fill='%23282828'/%3E%3Crect x='9' width='3' height='3' fill='%23a8a8a8'/%3E%3Crect y='3' width='3' height='3' fill='%23c8c8c8'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%23484848'/%3E%3Crect x='6' y='3' width='3' height='3' fill='%23e8e8e8'/%3E%3Crect x='9' y='3' width='3' height='3' fill='%23686868'/%3E%3Crect y='6' width='3' height='3' fill='%23383838'/%3E%3Crect x='3' y='6' width='3' height='3' fill='%23b8b8b8'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23181818'/%3E%3Crect x='9' y='6' width='3' height='3' fill='%23989898'/%3E%3Crect y='9' width='3' height='3' fill='%23f8f8f8'/%3E%3Crect x='3' y='9' width='3' height='3' fill='%23787878'/%3E%3Crect x='6' y='9' width='3' height='3' fill='%23d8d8d8'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%23585858'/%3E%3C/svg%3E"/>
+    <feTile in="b" result="bt"/>
+    <feComposite in="g" in2="bt" operator="arithmetic" k1="0" k2="1" k3="0.34" k4="-0.17" result="d"/>
+    <feComponentTransfer in="d">
+      <feFuncR type="discrete" tableValues="0.12 0.42 0.72 0.965"/>
+      <feFuncG type="discrete" tableValues="0.13 0.43 0.73 0.965"/>
+      <feFuncB type="discrete" tableValues="0.19 0.48 0.76 0.945"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<div class="plate" aria-hidden="true"><b>ML-58</b>Thermische bonprinter<br>203 dpi · 58 mm rol<br>Bouwjaar 2026</div>
+
+<main class="roll" id="roll">
+
+  <article class="bon first" id="over" data-label="Over mij">
+    <div class="row"><span>Bon 0001</span><span data-now>18-12-2026</span></div>
+    <div class="row"><span>Kassa</span><span>Creative Software Dev.</span></div>
+    <hr class="rule">
+    <figure class="portrait" style="margin-bottom:0">
+      <img class="print" src="assets/profile-picture.jpg" width="703" height="938" alt="Melvin Loos als pixelart-personage op een 'Player 1'-kaart">
+      <figcaption class="caption">Speler 1 · Melvin Loos</figcaption>
+    </figure>
+    <hr class="rule">
+    <h1>Ik bouw games &amp; apps <span class="r">en leer anderen die ook te bouwen.</span></h1>
+    <p>Developer en docent Creative Software Development. Na jaren in de praktijk sta ik nu voor de klas. Dit is mijn werkbank: volledige games, app prototypes en gefaalde uitprobeersels... alles in de naam van ontdekking.</p>
+    <a class="redbox" href="https://www.linkedin.com/in/melvinloos/">Zeg hoi op LinkedIn
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11h12v-2h2v2h2v2h-2v2h-2v-2H4zm10-4h2v2h-2zm0 8h2v2h-2zm-2-10h2v2h-2zm0 12h2v2h-2z"/></svg></a>
+  </article>
+
+  <article class="bon" id="nu" data-label="Nu bezig" data-date="2026-12-01">
+    <div class="row"><span>Nu bezig</span><span>Bijgewerkt 01-12-2026</span></div>
+    <hr class="rule solid">
+    <ul class="items">
+      <li><span class="k">Lesgeven</span><span class="dots"></span><span class="v">Creative Software Development</span></li>
+      <li><span class="k">Godot 4</span><span class="dots"></span><span class="v">Mijn nieuwe favoriete engine!</span></li>
+      <li><span class="k">AI-workflows</span><span class="dots"></span><span class="v">In mijn werk én in de klas</span></li>
+    </ul>
+  </article>
+
+  <article class="bon" id="game" data-label="Grand Larceny '97" data-date="2026-12-11">
+    <div class="row"><span>Speelbaar</span><span>Artikel GL-97</span></div>
+    <hr class="rule solid">
+    <h2>Grand Larceny ’97</h2>
+    <div class="shot" tabindex="0" aria-describedby="shot-hint">
+      <img src="assets/gl97-play.png" width="1280" height="720" alt="Grand Larceny '97: top-down stad met taxi's, een telefooncel en een park">
+      <img class="print" src="assets/gl97-play.png" width="1280" height="720" alt="" aria-hidden="true">
+    </div>
+    <div class="hint" id="shot-hint">Thermisch papier drukt geen kleur. Wijs het spel aan om het echt te zien.</div>
+    <p>Mijn speelbare top-down misdaadgame, geïnspireerd door de allereerste GTA. Auto’s stelen, chaos veroorzaken en gestoorde missies. Wat begon als een simpele parody en homage werd al snel een opzichzelf staande game, met een levende stad die reageert op jouw acties, een dag-nacht cyclus en veranderend weer.</p>
+    <div class="tags"><span>WebGL</span><span>Pixi.js</span></div>
+    <a class="redbox" href="https://melvinloos.github.io/Grand-Larceny-97/">Speel in je browser
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H8z"/></svg></a>
+    <p class="hint">Opent op GitHub Pages. Toetsenbord, gamepad, of cast naar je tv en gebruik je telefoon als controller.</p>
+    <p style="margin-top:1rem"><a href="#">Lees de devlog</a> <span class="ph">voorbeeldtitel</span></p>
+  </article>
+
+  <section class="bon" id="lab" data-label="Werkbank">
+    <div class="row"><span>Werkbank</span><span>3 experimenten</span></div>
+    <hr class="rule solid">
+    <h2>Afgescheurd uit het lab</h2>
+    <p>Half af, vastgelopen of net gelukt. Oudere bonnen zijn lichter: thermisch papier vervaagt.</p>
+  </section>
+  <div class="lab-fan">
+    <article class="bon" data-date="2026-08-27">
+      <div class="row"><span>27-08-2026</span><span>LAB-01</span></div>
+      <h3><a href="https://merubian.itch.io/optimal-compliance">Optimal Compliance</a></h3>
+      <p>Mijn eerste grote Godot experiment. Al wel te spelen op itch.io.</p>
+      <div class="status"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"><rect x="1" y="1" width="14" height="14"/></svg>Bezig</div>
+    </article>
+    <article class="bon" data-date="2026-09-01">
+      <div class="row"><span>01-09-2026</span><span>LAB-02</span></div>
+      <h3>Procedurele stadsplattegrond</h3>
+      <p>Wegen klopten, wijken niet. Wat ik ervan leerde staat erbij.</p>
+      <div class="status"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="14" height="14"/><path d="M0 8h16"/></svg><s>Vast</s></div>
+      <span class="ph">voorbeeldtitel</span>
+    </article>
+    <article class="bon" data-date="2026-10-01">
+      <div class="row"><span>01-10-2026</span><span>LAB-03</span></div>
+      <h3>CRT-shader in Godot 4</h3>
+      <p>Scanlines en kromming als post-process, en waarom minder meer is.</p>
+      <div class="status"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14"/></svg>Geleerd</div>
+      <span class="ph">voorbeeldtitel</span>
+    </article>
+  </div>
+
+  <article class="bon" id="notes" data-label="Field Notes">
+    <div class="row"><span>Field Notes</span><span>2 sporen</span></div>
+    <hr class="rule solid">
+    <div class="track">
+      <h2 style="font-size:1.7rem">AI in de praktijk &amp; de klas</h2>
+      <p>Eerlijke reflecties op bouwen met AI, en wat dat betekent voor leren programmeren.</p>
+      <ul class="notes">
+        <li><a href="#">Laat de AI de eerste versie schrijven, niet de laatste</a><br><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+        <li><a href="#">Wat ik mijn studenten vertel over Copilot</a><br><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+      </ul>
+    </div>
+    <div class="track">
+      <h2 style="font-size:1.7rem">Van praktijk naar klaslokaal</h2>
+      <p>Verhalen en lessen uit mijn eerste jaren als docent, na de tech-industrie.</p>
+      <ul class="notes">
+        <li><a href="#">Mijn eerste code review als docent</a><br><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+        <li><a href="#">Wat sprintplanning me niet leerde over lesplanning</a><br><span class="ph">voorbeeldtitel · nog te schrijven</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="bon" id="hoi" data-label="Zeg hoi">
+    <ul class="items">
+      <li><span class="k">Games</span><span class="dots"></span><span class="v">1 speelbaar</span></li>
+      <li><span class="k">Experimenten</span><span class="dots"></span><span class="v">3 op de werkbank</span></li>
+      <li><span class="k">Field Notes</span><span class="dots"></span><span class="v">4 in de maak</span></li>
+    </ul>
+    <hr class="rule solid">
+    <div class="row" style="font-weight:800;font-size:.85rem"><span>Totaal</span><span>Nieuwsgierigheid</span></div>
+    <hr class="rule">
+    <div class="socials">
+      <a href="https://github.com/MelvinLoos">GitHub</a>
+      <a href="https://www.linkedin.com/in/melvinloos/">LinkedIn</a>
+      <a href="https://merubian.itch.io/">itch.io</a>
+      <a href="#">Verlanglijstjes</a>
+    </div>
+    <svg class="barcode" id="barcode" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <p class="center label" style="margin:0">melvinloos.nl</p>
+    <p class="center" style="font-size:.75rem">Bewaar deze bon. Of <a href="https://github.com/MelvinLoos/melvinloos.nl-2026">lees de bron</a>: deze site is open, net als de les.</p>
+  </footer>
+</main>
+
+<nav class="dock" aria-label="Printer">
+  <div class="lcd" aria-live="polite"><span class="led" aria-hidden="true"></span>Klaar · <span id="lcd-n">bon 0001</span><b id="lcd">Over mij</b></div>
+  <div class="keys">
+    <a href="#over" class="on">Over</a><a href="#nu">Nu</a><a href="#game">Game</a><a href="#lab">Lab</a><a href="#notes">Notes</a><a href="#hoi">Hoi</a>
+    <a href="#" class="feed" id="feed" aria-label="Volgende bon">Feed ↑</a>
+  </div>
+</nav>
+
+<script>
+document.documentElement.classList.add('js');
+// date on the first receipt
+const d=new Date(),p=n=>String(n).padStart(2,'0');
+document.querySelector('[data-now]').textContent=`${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+// thermal fade: ink lightens with age
+document.querySelectorAll('.bon[data-date]').forEach(b=>{
+  const days=(d-new Date(b.dataset.date))/864e5;
+  b.style.setProperty('--fresh',Math.max(.5,Math.min(1,1-days/240)).toFixed(2));
+});
+// barcode from the domain name
+const bc=document.getElementById('barcode');let x=0,s='';
+for(const ch of 'melvinloos.nl'){const c=ch.charCodeAt(0);for(let i=0;i<5;i++){const w=((c>>i)&1)+1;if(i%2===0)s+=`<rect x="${x}" width="${w*1.6}" height="56" fill="currentColor"/>`;x+=w*1.6+1.2}}
+bc.setAttribute('viewBox',`0 0 ${x} 56`);bc.innerHTML=s;
+// printer: LCD + keys follow the receipt in view; LED lights while paper feeds
+const secs=[...document.querySelectorAll('[data-label]')],keys=[...document.querySelectorAll('.keys a:not(.feed)')];
+let cur=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=secs.indexOf(e.target);
+  document.getElementById('lcd').textContent=e.target.dataset.label;
+  document.getElementById('lcd-n').textContent='bon '+String(cur+1).padStart(4,'0');
+  keys.forEach(k=>k.classList.toggle('on',k.hash==='#'+e.target.id))}}),{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>io.observe(s));
+let t;addEventListener('scroll',()=>{document.body.classList.add('printing');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('printing'),180)},{passive:true});
+document.getElementById('feed').addEventListener('click',e=>{e.preventDefault();(secs[cur+1]||secs[0]).scrollIntoView()});
+</script>
+</body>
+</html>
