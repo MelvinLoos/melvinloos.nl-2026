@@ -1,7 +1,8 @@
 ---
+// De homepage is één straat: Speler 1, de Arcadehal, de Garage, de School. Onderaan de telefooncel (Base).
 import { Image } from 'astro:assets';
-import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
+import Cross from '../components/Cross.astro';
 import LabCart from '../components/LabCart.astro';
 import NoteList from '../components/NoteList.astro';
 import ExtIcon from '../components/ExtIcon.astro';
@@ -15,152 +16,154 @@ const notes = await published('notes');
 const ai = notes.filter((n) => n.data.track === 'ai').slice(0, 2);
 const klas = notes.filter((n) => n.data.track === 'klas').slice(0, 2);
 const devlog = flagship.devlog ? await publishedEntry('devlog', flagship.devlog.id) : undefined;
-const updated = new Intl.DateTimeFormat('nl-NL', { month: 'long', year: 'numeric' }).format(now.updated);
+const updated = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long' }).format(now.updated);
 ---
 <Base>
-  <section class="mod intro" aria-labelledby="intro-h">
-    <Image class="avatar" src={hero.portrait} alt={hero.portraitAlt} width={320} widths={[160, 320, 480, 640, 960, 1280]} sizes="(max-width: 560px) 100vw, 160px" loading="eager" />
-    <div>
-      <h1 id="intro-h">{hero.title} <span>{hero.accent}</span></h1>
-      <p>{hero.intro}</p>
-      <a class="key reach" href={hero.cta.url}>{hero.cta.label}<ExtIcon /></a>
-    </div>
-  </section>
-
-  <aside class="mod now" aria-labelledby="now-h">
-    <h2 class="sticker" id="now-h">Nu mee bezig</h2>
-    <ul>
-      {now.items.map((i) => <li><b>{i.label}</b><span>{i.value}</span></li>)}
-    </ul>
-    <small>Bijgewerkt {updated}</small>
-  </aside>
-
-  <section class="mod game" id="game" aria-labelledby="game-h">
-    <div class="row">
-      <div>
-        <h2 id="game-h">{flagship.title}</h2>
-        <p>{flagship.blurb}</p>
-        <ul class="chips" aria-label="Techniek">{flagship.tags.map((t) => <li>{t}</li>)}</ul>
+  <section class="lot" id="speler" data-name="Speler 1" aria-labelledby="intro-h">
+    <span class="ped" style="--sheet:url(/sprites/npc-a.png);--t:22s" aria-hidden="true"></span>
+    <div class="bld">
+      <span class="sign">Speler 1</span>
+      <span class="unit" aria-hidden="true"></span>
+      <div class="hero">
+        <Image class="avatar" src={hero.portrait} alt={hero.portraitAlt} width={288} widths={[288, 576, 864]} sizes="(max-width: 980px) 14rem, 18rem" loading="eager" />
+        <div>
+          <h1 id="intro-h">{hero.title} <span>{hero.accent}</span></h1>
+          <p class="lead">{hero.intro}</p>
+          <div class="callrow">
+            <a class="btn" href={hero.cta.url}>{hero.cta.label}<ExtIcon /></a>
+          </div>
+        </div>
       </div>
-      <div class="actions">
-        <a class="btn" href={flagship.playUrl}>
-          <Icon name="pixelarticons:play" aria-hidden="true" />
-          Speel in browser<ExtIcon />
-        </a>
-        {flagship.playNote && <p class="req">{flagship.playNote}</p>}
-        {devlog && <a class="ghost" href={`/devlog/${devlog.id}/`}>Lees de devlog</a>}
+      <div class="slots-h"><h2>Nu mee bezig</h2><span>Bijgewerkt {updated}</span></div>
+      <ul class="slots">
+        {now.items.map((i) => <li><b>{i.label}</b><span>{i.value}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Cross name="Arcadelaan" traffic={0} />
+
+  <section class="lot park game" id="game" data-name="Arcadehal" aria-labelledby="game-h">
+    <div class="trees" aria-hidden="true">
+      <img class="tree" src="/sprites/tree-green.png" width="64" height="64" alt="" loading="lazy" style="right:3%;top:8%;--s:9rem" />
+      <img class="tree" src="/sprites/tree-autumn.png" width="64" height="64" alt="" loading="lazy" style="right:12%;top:52%;--s:6rem" />
+      <img class="tree" src="/sprites/tree-green.png" width="64" height="64" alt="" loading="lazy" style="right:2%;top:72%;--s:7rem" />
+    </div>
+    <div class="bld westside">
+      <span class="sign dark">Arcadehal · nu speelbaar</span>
+      <div class="arcade">
+        <div class="play">
+          <a class="billboard" href={flagship.playUrl} tabindex="-1" aria-hidden="true">
+            <Image src={flagship.screenshot} alt="" widths={[640, 960, 1280]} sizes="(max-width: 980px) 100vw, 30rem" loading="lazy" />
+            <span class="bubble">Speel</span>
+          </a>
+          <div class="callrow">
+            <a class="btn" href={flagship.playUrl}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H8z" /></svg>
+              Speel in je browser<ExtIcon />
+            </a>
+            {devlog && <a class="btn ghost" href={`/devlog/${devlog.id}/`}>Lees de devlog</a>}
+          </div>
+          {flagship.playNote && <p class="muted note">{flagship.playNote}</p>}
+        </div>
+        <div>
+          <h2 id="game-h">{flagship.title}</h2>
+          <p class="lead">{flagship.blurb}</p>
+          <ul class="tags" aria-label="Techniek">{flagship.tags.map((t) => <li>{t}</li>)}</ul>
+        </div>
       </div>
     </div>
-    <a class="shot" href={flagship.playUrl} tabindex="-1" aria-hidden="true">
-      <Image src={flagship.screenshot} alt="" widths={[640, 960, 1280]} sizes="(max-width: 1000px) 100vw, 860px" loading="eager" />
-    </a>
-
   </section>
 
-  <section class="lab" id="lab" aria-labelledby="lab-h">
-    <span class="sticker">Werk in uitvoering</span>
-    <h2 id="lab-h">Het Lab</h2>
-    <p>Prototypes, Godot-mijlpalen en schetsen. Niet af is hier gewoon een status.</p>
-    <p class="legend"><span class="st st-bezig">bezig</span><span class="st st-geleerd">geleerd</span><span class="st st-vast">vast</span><span>Vast: ik zit klem.</span></p>
-    <div class="carts">
-      {lab.map((item) => <LabCart item={item} />)}
-      <div class="empty">Leeg slot: volgend experiment</div>
+  <Cross name="Werkplaatsweg" traffic={1} />
+
+  <section class="lot" id="lab" data-name="Garage" aria-labelledby="lab-h">
+    <span class="ped" style="--sheet:url(/sprites/npc-b.png);--t:16s;animation-delay:0s,-8s" aria-hidden="true"></span>
+    <div class="trees" aria-hidden="true">
+      <img class="tree" src="/sprites/tree-green.png" width="64" height="64" alt="" loading="lazy" style="right:2%;top:10%;--s:6rem" />
+      <img class="tree" src="/sprites/tree-autumn.png" width="64" height="64" alt="" loading="lazy" style="right:4%;top:62%;--s:7rem" />
     </div>
-    <a class="key all" href="/lab/">Alles in het Lab</a>
+    <div class="bld dockyard">
+      <span class="sign">Garage · het Lab</span>
+      <span class="skylight" aria-hidden="true"></span>
+      <h2 id="lab-h">Wat er op de brug staat</h2>
+      <p>Prototypes, Godot-mijlpalen en schetsen. Niet af is hier gewoon een status: de belijning van elk vak vertelt of het in aanbouw is, gelukt, of vast zit.</p>
+      <div class="bays">
+        {lab.map((item) => <LabCart item={item} />)}
+        <div class="empty">Leeg vak: volgend experiment</div>
+      </div>
+      <a class="btn ghost more" href="/lab/">Alles in het Lab</a>
+    </div>
   </section>
 
-  <section class="mod track ai" id="notes" aria-labelledby="ta">
-    <span class="sticker">{TRACKS.ai.tag}</span>
-    <h2 id="ta">{TRACKS.ai.title}</h2>
-    <p>{TRACKS.ai.blurb}</p>
-    <NoteList notes={ai} />
+  <Cross name="Schoolstraat" traffic={2} />
+
+  <section class="lot park" id="notes" data-name="School" aria-labelledby="notes-h">
+    <div class="trees" aria-hidden="true">
+      <img class="tree" src="/sprites/tree-green.png" width="64" height="64" alt="" loading="lazy" style="right:4%;top:12%;--s:7rem" />
+      <img class="tree" src="/sprites/tree-autumn.png" width="64" height="64" alt="" loading="lazy" style="right:10%;top:60%;--s:10rem" />
+    </div>
+    <div class="bld uptown">
+      <span class="sign">School · Field Notes</span>
+      <span class="unit" aria-hidden="true"></span>
+      <h2 id="notes-h">Twee vleugels, twee sporen</h2>
+      <p>Eerlijk schrijven over lesgeven en over bouwen met AI, van binnenuit het klaslokaal.</p>
+      <div class="wings">
+        {(['ai', 'klas'] as const).map((t) => (
+          <section class="wing hudcard" aria-labelledby={`t-${t}`}>
+            <span class="tag">{TRACKS[t].tag}</span>
+            <h3 id={`t-${t}`}>{TRACKS[t].title}</h3>
+            <p>{TRACKS[t].blurb}</p>
+            <NoteList notes={t === 'ai' ? ai : klas} />
+          </section>
+        ))}
+      </div>
+      <a class="btn ghost more" href="/notes/">Alle Field Notes</a>
+    </div>
   </section>
-  <section class="mod track klas" aria-labelledby="tb">
-    <span class="sticker">{TRACKS.klas.tag}</span>
-    <h2 id="tb">{TRACKS.klas.title}</h2>
-    <p>{TRACKS.klas.blurb}</p>
-    <NoteList notes={klas} />
-  </section>
-  <p class="notes-all"><a class="key" href="/notes/">Alle Field Notes</a></p>
 </Base>
 
 <style>
-  /* intro: het grote label */
-  .intro { grid-column: span 8; display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: start; }
-  .avatar { width: 160px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: var(--line); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); }
-  h1 { font: 900 clamp(2.4rem, 4.6vw, 4rem)/.95 var(--sans); letter-spacing: -.035em; }
-  h1 span { color: var(--tomato); }
-  .intro p { font-size: 1.25rem; line-height: 1.5; margin-top: 1rem; max-width: 46ch; }
-  .reach { margin-top: 1.25rem; }
+  .hero { display: grid; grid-template-columns: minmax(12rem, 18rem) 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+  .avatar { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; image-rendering: pixelated; border-radius: 8px; border: 4px solid var(--navy); box-shadow: 0 5px 0 var(--navy-lo); }
+  h1 span { display: block; color: var(--navy); font-weight: 700; font-stretch: 100%; font-size: .5em; letter-spacing: -.01em; line-height: 1.15; margin-top: .45em; }
+  .lead { margin-top: .9rem; }
 
-  /* nu: een cartridge die bij het laden in zijn slot zakt */
-  .now { grid-column: span 4; background: var(--mustard); border-radius: var(--radius) var(--radius) 6px 6px; padding-top: 2.75rem; animation: seat .7s var(--ease-out) .15s both; }
-  .now::before {
-    content: ''; position: absolute; top: 12px; left: 50%; translate: -50% 0;
-    width: 60%; height: 12px; border: var(--line); border-radius: 3px;
-    /* contactpinnen van de cartridge */
-    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 10px);
+  .slots-h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .slots-h h2, .slots-h span { font: 700 .8rem/1.2 var(--sans); font-stretch: 100%; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .slots { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: .5rem; }
+  .slots li { padding: .8rem .9rem; background: var(--hud); border: 3px solid var(--navy); border-radius: 10px; }
+  .slots b { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+  .slots span { display: block; font-weight: 500; font-size: .95rem; line-height: 1.3; margin-top: .2rem; }
+
+  .arcade { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+  .billboard { position: relative; display: block; border: 6px solid #20232b; border-radius: 6px; background: #20232b; box-shadow: 0 0 0 3px var(--yellow); transition: transform .08s; }
+  .billboard img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .billboard .bubble { position: absolute; left: .6rem; top: .6rem; }
+  .billboard:active { transform: translateY(3px); }
+  .note { font-size: .9rem; margin-top: 1rem; max-width: 44ch; }
+  .play { order: 0; }
+
+  .bays { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); margin-top: 1.5rem; border-top: 5px solid var(--paint); border-left: 5px solid var(--paint); }
+  .empty { display: grid; place-items: center; min-height: 10rem; padding: 1.25rem; background: #3f4146; border-right: 5px solid var(--paint); border-bottom: 5px solid var(--paint); color: #c9c4b8; font: 700 .8rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+
+  .wings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .wing { padding: 1.25rem 1.35rem 1.4rem; }
+  .wing h3 { margin-top: .8rem; }
+  .wing > p { font-size: .95rem; margin-top: .5rem; }
+  .tag { display: inline-block; font: 800 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--navy-2); padding: .4rem .55rem; border-radius: 5px; }
+
+  @media (max-width: 980px) {
+    .hero, .arcade, .wings { grid-template-columns: 1fr; }
+    .avatar { max-width: 14rem; }
   }
-  @keyframes seat {
-    from { transform: translateY(-14px); box-shadow: var(--press) calc(var(--press) + 14px) 0 var(--ink); }
-    70% { transform: translateY(2px); box-shadow: var(--press) 2px 0 var(--ink); }
-    to { transform: none; box-shadow: var(--press) var(--press) 0 var(--ink); }
-  }
-  .now .sticker { font: 700 .8125rem/1 var(--pix); letter-spacing: 0; }
-  .now ul { list-style: none; padding: 0; }
-  .now li { display: flex; gap: .75rem; align-items: baseline; padding: .65rem 0; border-top: var(--line); }
-  .now b { font: 700 1rem/1 var(--pix); min-width: 6.5rem; }
-  .now small { display: block; margin-top: .75rem; font: 500 .875rem/1 var(--pix); }
-
-  /* game: de grootste module */
-  .game { grid-column: span 8; grid-row: span 2; background: var(--tomato); color: var(--label); display: flex; flex-direction: column; gap: 1.25rem; }
-  .shot { display: block; border: var(--line); border-radius: 8px; overflow: hidden; background: var(--ink); box-shadow: var(--press) var(--press) 0 var(--ink); }
-  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale .45s var(--ease-out); }
-  /* screenshot is ook een knop: inzoomen bij hover, inklappen bij drukken */
-  .shot { transition: transform .08s, box-shadow .08s; }
-  .shot:hover img { scale: 1.03; }
-  .shot:active { transform: translate(var(--press), var(--press)); box-shadow: 0 0 0 var(--ink); }
-  .game h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
-  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
-  .row > div:first-child { flex: 1 1 26rem; }
-  .row > .actions { flex: 0 1 auto; max-width: min(20rem, 100%); }
-  .game p { max-width: 46ch; color: #fffaf2; margin-top: .4rem; }
-  .chips { list-style: none; padding: 0; display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .9rem; }
-  .chips li { font: 700 .8125rem/1 var(--pix); border: 2px solid var(--label); padding: .35rem .5rem; border-radius: 4px; }
-  .actions { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
-  .ghost { font-weight: 700; color: var(--label); padding: .5rem 0; margin: -.5rem 0; }
-  .ghost:hover { text-decoration-thickness: 4px; }
-  .req { font-size: .9375rem; color: #fffaf2; max-width: 30ch; }
-  .actions .ph { color: #fffaf2; margin-top: -.5rem; }
-  .notes-all { grid-column: 1 / -1; }
-
-  /* lab: een verzonken bak, geen kaart. De cartridges liggen erin. */
-  .lab {
-    grid-column: span 4; grid-row: span 2;
-    background: var(--plastic);
-    border-radius: var(--radius);
-    box-shadow: inset 3px 3px 0 rgba(30, 27, 24, .28), inset -2px -2px 0 rgba(251, 246, 234, .5);
-    padding: clamp(1.25rem, 2.4vw, 2rem);
-    display: flex; flex-direction: column;
-  }
-  .lab h2 { font: 900 clamp(1.5rem, 2.4vw, 2rem)/1.05 var(--sans); letter-spacing: -.02em; }
-  .lab > p { font-size: 1rem; margin: .4rem 0 1rem; }
-  .carts { display: grid; gap: .75rem; }
-  .all { align-self: flex-start; margin-top: 1rem; }
-  .lab .sticker { align-self: flex-start; }
-
-  /* field notes */
-  .track { grid-column: span 6; }
-  .track.ai { background: var(--sky); }
-  .track > p { margin: .5rem 0 1rem; max-width: 52ch; }
-  .track.ai :global(.ph) { color: #2c2a22; }
-
-  @media (max-width: 560px) {
-    .intro { grid-template-columns: 1fr; }
-    .avatar { width: 100%; }
-    /* compacte Nu-cartridge: label boven waarde */
-    .now { padding-top: 2.25rem; }
-    .now li { flex-direction: column; gap: .15rem; padding: .5rem 0; }
-    .now b { min-width: 0; }
+  @media (max-width: 720px) {
+    .slots { grid-template-columns: 1fr; }
+    /* mobiel: kleinere kaart, zodat de LinkedIn-knop in beeld blijft */
+    .hero { gap: 1rem; }
+    .avatar { max-width: 7rem; }
+    .hero .callrow { margin-top: 1.1rem; }
+    h1 { font-size: clamp(2.1rem, 10vw, 2.6rem); }
+    .arcade > div:last-child { order: -1; }
   }
 </style>

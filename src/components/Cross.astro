@@ -1,0 +1,22 @@
+---
+// Een zijstraat die de hoofdweg kruist, met zijn straatnaam en rijdend verkeer uit Grand Larceny '97.
+// Oostwaarts rijdt in de onderste baan, westwaarts in de bovenste. Binnen een baan rijdt alles even snel,
+// met gespreide starttijden, dus auto's rijden nooit door elkaar heen.
+interface Props { name: string; traffic?: number }
+const { name, traffic = 0 } = Astro.props;
+type Car = { sprite: string; west?: boolean; delay?: number };
+const SETS: Car[][] = [
+  [{ sprite: 'police' }, { sprite: 'sedan', delay: -7 }, { sprite: 'taxi', west: true, delay: -3 }, { sprite: 'sports', west: true, delay: -11 }],
+  [{ sprite: 'truck', delay: -4 }, { sprite: 'sedan', west: true }, { sprite: 'taxi', west: true, delay: -9 }],
+  [{ sprite: 'taxi' }, { sprite: 'muscle', delay: -8 }, { sprite: 'police', west: true, delay: -5 }],
+  [{ sprite: 'sports', delay: -2 }, { sprite: 'truck', west: true, delay: -10 }],
+];
+const cars = SETS[traffic % SETS.length];
+---
+<div class="cross" aria-hidden="true">
+  <span class="zebra"></span>
+  {cars.map((c) => (
+    <img class:list={['driver', { west: c.west }]} src={`/sprites/${c.sprite}.png`} width="64" height="128" alt="" loading="lazy" style={c.delay ? `animation-delay:${c.delay}s` : undefined} />
+  ))}
+  <span class="street-name">{name}</span>
+</div>

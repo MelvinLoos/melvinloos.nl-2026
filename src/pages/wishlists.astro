@@ -1,19 +1,21 @@
 ---
-// Overgenomen van het oude domein. Bewust niet in het menu en niet geïndexeerd.
 import Base from '../layouts/Base.astro';
 import ExtIcon from '../components/ExtIcon.astro';
 import { getSingleton } from '../lib/content';
 const { lists } = await getSingleton('wishlists');
 ---
-<Base title="Verlanglijstjes" noindex>
-  <section class="mod sheet">
-    <h1 class="page-title">Verlanglijstjes</h1>
-    <p>Voor wie het vraagt: mijn verlanglijstjes.</p>
-    <ul>
-      {lists.map((l) => <li><a class="key" href={l.url} rel="noopener">{l.label}<ExtIcon /></a></li>)}
-    </ul>
+<Base title="Verlanglijstjes" street="Winkelstraat" noindex>
+  <section class="lot" data-name="Verlanglijstjes">
+    <div class="bld sheet">
+      <span class="sign">Winkelcentrum</span>
+      <h1 class="page-title">Verlanglijstjes</h1>
+      <p>Voor wie het vraagt: mijn verlanglijstjes.</p>
+      <ul>
+        {lists.map((l) => <li><a class="btn ghost" href={l.url} rel="noopener">{l.label}<ExtIcon /></a></li>)}
+      </ul>
+    </div>
   </section>
 </Base>
 <style>
-  ul { list-style: none; padding: 0; display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  ul { list-style: none; padding: 0; display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
 </style>

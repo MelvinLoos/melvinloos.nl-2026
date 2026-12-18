@@ -9,11 +9,13 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} seoTitle={post.data.seoTitle} description={post.data.summary} type="article" published={post.data.date} image={ogUrl(`devlog/${post.id}`)}>
-  <article class="mod sheet">
-    <a class="key" href="/#game">Terug naar {post.data.project}</a>
-    <p class="sticker">Devlog</p>
-    <h1 class="page-title">{post.data.title}</h1>
-    <div class="prose"><Content /></div>
+<Base title={post.data.title} street="Arcadelaan" seoTitle={post.data.seoTitle} description={post.data.summary} type="article" published={post.data.date} image={ogUrl(`devlog/${post.id}`)}>
+  <article class="lot park" data-name={post.data.title}>
+    <div class="bld westside sheet">
+      <span class="sign dark">Arcadehal · devlog</span>
+      <a class="btn ghost" href="/#game">Terug naar {post.data.project}</a>
+      <h1 class="page-title">{post.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </div>
   </article>
 </Base>

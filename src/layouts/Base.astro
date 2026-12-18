@@ -1,10 +1,12 @@
 ---
-// Basislayout: kop, werkbank en colofon. Elke pagina is een rij modules op dezelfde bank.
+// Basislayout: één straat in de stad van Grand Larceny '97. De weg loopt links naar beneden,
+// elke pagina zet er gebouwen langs, en onderaan staat altijd de telefooncel (het colofon).
 import { getImage } from 'astro:assets';
 import '../styles/main.css';
 import { SEO } from 'astro-seo';
 import { Icon } from 'astro-icon/components';
 import ExtIcon from '../components/ExtIcon.astro';
+import Cross from '../components/Cross.astro';
 import { getSingleton } from '../lib/content';
 
 const [home, settings] = await Promise.all([getSingleton('home'), getSingleton('settings')]);
@@ -19,6 +21,8 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   published?: Date;
+  /** Naam van de straat boven aan de pagina (niet op de homepage). */
+  street?: string;
 }
 const {
   title,
@@ -28,17 +32,21 @@ const {
   image,
   type = 'website',
   published,
+  street,
 } = Astro.props;
 const fullTitle = seoTitle ?? (title ? `${title} · ${settings.siteName}` : settings.title);
 const path = Astro.url.pathname;
 const pageUrl = new URL(path, Astro.site);
 const ogSrc = new URL(image ?? ogImage.src, Astro.site).href;
 const SOURCE_URL = settings.sourceUrl;
+const isHome = path === '/';
+// De plattegrond is het hoofdmenu. Op de homepage springen de vakken naar de gebouwen.
 const nav = [
-  { href: '/#game', label: 'Game' },
-  { href: '/lab/', label: 'Lab' },
-  { href: '/notes/', label: 'Field Notes' },
-  { href: '/#contact', label: 'Contact' },
+  { href: isHome ? '#speler' : '/#speler', label: 'Speler 1', c: '#f7f5ee' },
+  { href: isHome ? '#game' : '/#game', label: 'Arcadehal', c: '#ffd23f' },
+  { href: isHome ? '#lab' : '/lab/', label: 'Garage · Lab', c: '#c9c4b8', page: '/lab/' },
+  { href: isHome ? '#notes' : '/notes/', label: 'School · Notes', c: '#9fc0f0', page: '/notes/' },
+  { href: '#contact', label: 'Contact', c: '#f6a06a' },
 ];
 ---
 <!doctype html>
@@ -63,50 +71,71 @@ const nav = [
           { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
           { rel: 'sitemap', href: '/sitemap-index.xml' },
           { rel: 'alternate', type: 'application/rss+xml', title: 'Melvin Loos', href: '/rss.xml' },
+          { rel: 'preload', href: '/sprites/muscle.png', as: 'image' },
         ],
-        meta: [{ name: 'theme-color', content: '#d6d0c2' }],
+        meta: [{ name: 'theme-color', content: '#4b4d52' }],
       }}
     />
   </head>
   <body>
-    <a class="key skip" href="#inhoud">Naar de inhoud</a>
-    <div class="wrap">
-      <header class="top">
-        <a class="logo" href="/"><i aria-hidden="true">ML</i>Melvin Loos</a>
-        <nav aria-label="Hoofdmenu">
-          {nav.map((n) => (
-            <a class="key" href={n.href} aria-current={path.startsWith(n.href) && n.href.length > 2 ? 'page' : undefined}>{n.label}</a>
-          ))}
-        </nav>
-      </header>
+    <a class="btn skip" href="#inhoud">Naar de inhoud</a>
 
-      <main id="inhoud" class="bench">
+    <div class="car" aria-hidden="true"><img src="/sprites/muscle.png" width="64" height="128" alt="" /></div>
+    <div class="mission" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3l20 9-20 9 4-9z" /></svg><span data-mission></span>
+    </div>
+
+    <nav class="mini" aria-label="Plattegrond" data-nav>
+      <div class="head">
+        <a class="logo" href="/">Melvin Loos</a>
+        <span class="clock"><span data-clock></span><button type="button" data-daynight aria-pressed="false">Nacht</button></span>
+      </div>
+      <div class="map">
+        <span class="you" aria-hidden="true" data-you></span>
+        {nav.map((n) => (
+          <a href={n.href} style={`--c:${n.c}`} aria-current={n.page && path.startsWith(n.page) ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </div>
+    </nav>
+
+    <div class="city">
+      <!-- nacht en koplampen leven binnen de stad: de stad is een eigen stapellaag (view transition) -->
+      <div class="veil" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="road" aria-hidden="true"></div>
+      {street && <Cross name={street} traffic={street.length} />}
+      <main id="inhoud">
         <slot />
       </main>
-
-      <footer class="mod colo" id="contact">
-        <div>
-          <h2>Onder de motorkap</h2>
-          <p>Gebouwd met Astro, geschreven in Markdown, gehost op Netlify. Studenten: open de broncode en kijk hoe elk blokje in elkaar zit. Er zit niets in dat je zelf niet zou kunnen maken.</p>
-          <p><a href={SOURCE_URL}>Bekijk de broncode van deze site<ExtIcon /></a></p>
-        </div>
-        <div>
-          <h3>Contact &amp; elders</h3>
-          <ul>
-            {settings.socials.map((s) => (
-              <li><a href={s.url}><Icon name={s.icon} class="si" aria-hidden="true" />{s.label}<ExtIcon /></a></li>
-            ))}
-          </ul>
-        </div>
-        <div class="fine">
-          <span>© {new Date().getFullYear()} Melvin Loos · Geen trackers, wel cartridges.</span>
-          <span class="geheimen" data-geheimen></span>
-          <a href="/rss.xml">rss</a>
-          <a href="/wishlists/">verlanglijstjes</a>
+      <Cross name="Bronweg" traffic={3} />
+      <footer class="lot end" id="contact" data-name="Contact">
+        <span class="ped" style="--sheet:url(/sprites/npc-c.png);--t:20s" aria-hidden="true"></span>
+        <div class="bld westside">
+          <span class="sign">Contact</span>
+          <div>
+            <h2>Onder de motorkap</h2>
+            <p style="margin-top:1rem">Gebouwd met Astro, geschreven in Markdown, gehost op Netlify. Studenten: open de broncode en kijk hoe elk blokje in elkaar zit. Er zit niets in dat je zelf niet zou kunnen maken.</p>
+            <p style="margin-top:.75rem"><a href={SOURCE_URL}>Bekijk de broncode van deze site<ExtIcon /></a></p>
+          </div>
+          <div>
+            <h3>Contact &amp; elders</h3>
+            <ul style="margin-top:.5rem">
+              {settings.socials.map((s) => (
+                <li><a href={s.url}><Icon name={s.icon} class="si" aria-hidden="true" />{s.label}<ExtIcon /></a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="fine">
+            <span>© {new Date().getFullYear()} Melvin Loos · Geen trackers, wel verkeer.</span>
+            <span class="geheimen" data-geheimen></span>
+            <a href="/rss.xml">rss</a>
+            <a href="/wishlists/">verlanglijstjes</a>
+          </div>
         </div>
       </footer>
     </div>
     <!-- Je leest de broncode. Precies de bedoeling. Er zitten zes geheimen in deze site. Begin met een cheatcode uit 1997. -->
+    <script>import '../scripts/stad.ts';</script>
     <script>import '../scripts/geheimen.ts';</script>
   </body>
 </html>

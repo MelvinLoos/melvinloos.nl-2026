@@ -6,20 +6,20 @@
 
 @theme {
   --color-*: initial;
-  --color-putty: #d6d0c2;
-  --color-plastic: #bdb6a6;
-  --color-label: #fbf6ea;
-  --color-ink: #1e1b18;
-  --color-muted: #433d2f;
-  --color-tomato: #c63a1e;
-  --color-mustard: #f0b23a;
-  --color-sky: #8fc6d9;
-  --color-teal: #18766b;
-  --font-sans: 'Chivo', system-ui, sans-serif;
-  --font-pix: 'Pixelify Sans', ui-monospace, monospace;
-  --radius-sticker: 4px;
-  --radius-key: 6px;
-  --radius-cart: 8px;
-  --radius-button: 10px;
-  --radius-module: 14px;
+  --color-asphalt: #4b4d52;
+  --color-slab: #d8d1c2;
+  --color-grass: #6aa33a;
+  --color-roof: #ece8dd;
+  --color-downtown: #dcb85a;
+  --color-westside: #cf9474;
+  --color-uptown: #9fb6cc;
+  --color-dockyard: #aaa69c;
+  --color-hud: #f7f5ee;
+  --color-navy: #1f3a8a;
+  --color-orange: #f26b1d;
+  --color-yellow: #ffd23f;
+  --color-ink: #1b1d24;
+  --color-muted: #4a4d57;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-street: 'Barlow Condensed', 'Archivo Variable', sans-serif;
 }

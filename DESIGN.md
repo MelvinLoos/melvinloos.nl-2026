@@ -1,218 +1,280 @@
 ---
 name: melvinloos.nl
-description: De cartridge-werkbank van Melvin Loos — games bouwen en leren bouwen.
+description: De stad van Melvin Loos — één straat in de wereld van Grand Larceny '97, van bovenaf gezien.
 colors:
-  putty: "#d6d0c2"
-  tray-plastic: "#bdb6a6"
-  label-paper: "#fbf6ea"
-  ink: "#1e1b18"
-  ink-muted: "#433d2f"
-  tomato: "#c63a1e"
-  mustard: "#f0b23a"
-  sky: "#8fc6d9"
-  teal: "#18766b"
+  asphalt: "#4b4d52"
+  road-paint: "#e9e6dc"
+  kerb: "#a8a196"
+  slab: "#d8d1c2"
+  slab-line: "#c6bead"
+  park-grass: "#6aa33a"
+  roof: "#ece8dd"
+  roof-downtown: "#dcb85a"
+  roof-westside: "#cf9474"
+  roof-uptown: "#9fb6cc"
+  roof-dockyard: "#aaa69c"
+  hud-paper: "#f7f5ee"
+  hud-navy: "#1f3a8a"
+  hud-navy-bright: "#2c4fae"
+  hud-navy-deep: "#13265e"
+  signal-orange: "#f26b1d"
+  signal-orange-deep: "#b2470c"
+  mission-yellow: "#ffd23f"
+  learned-green: "#7fd66b"
+  bay-asphalt: "#3f4146"
+  mission-cyan: "#5fd3e6"
+  night-blue: "#16214d"
+  ink: "#1b1d24"
+  ink-muted: "#4a4d57"
 typography:
   display:
-    fontFamily: "Chivo, system-ui, sans-serif"
-    fontSize: "clamp(2.4rem, 4.6vw, 4rem)"
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 5.6vw, 4.6rem)"
     fontWeight: 900
-    lineHeight: 0.95
-    letterSpacing: "-0.035em"
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 112"
+  page-title:
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)"
+    fontWeight: 900
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 112"
   headline:
-    fontFamily: "Chivo, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 2.4vw, 2rem)"
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontSize: "clamp(1.8rem, 3.4vw, 2.7rem)"
     fontWeight: 900
-    lineHeight: 1.05
+    lineHeight: 1.02
     letterSpacing: "-0.02em"
-  feature:
-    fontFamily: "Chivo, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 4vw, 3.5rem)"
-    fontWeight: 900
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-  lead:
-    fontFamily: "Chivo, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 400
-    lineHeight: 1.5
-  reading:
-    fontFamily: "Chivo, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  caption:
-    fontFamily: "Chivo, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.5
+    fontVariation: "'wdth' 112"
   title:
-    fontFamily: "Chivo, system-ui, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 700
-    lineHeight: 1.3
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 900
+    lineHeight: 1.02
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 112"
   body:
-    fontFamily: "Chivo, system-ui, sans-serif"
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.55
-  label:
-    fontFamily: "Pixelify Sans, ui-monospace, monospace"
-    fontSize: "0.8125rem"
-    fontWeight: 700
+    lineHeight: 1.6
+  reading:
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.7
+  sign:
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 800
     lineHeight: 1
+    letterSpacing: "0.12em"
+    fontVariation: "'wdth' 115"
+  label:
+    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontSize: "0.72rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "0.12em"
+  street:
+    fontFamily: "Barlow Condensed, Archivo Variable, sans-serif"
+    fontSize: "clamp(1.1rem, 2.2vw, 1.6rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.22em"
 rounded:
-  cart-foot: "3px"
-  sticker: "4px"
-  key: "6px"
-  cart: "8px"
-  button: "10px"
-  module: "14px"
+  roof: "4px"
+  tag: "5px"
+  sign: "6px"
+  slot: "10px"
+  button: "12px"
+  hud: "14px"
 spacing:
-  gap: "16px"
-  module-pad: "clamp(20px, 2.4vw, 32px)"
+  road: "clamp(5rem, 12vw, 10rem)"
+  road-mobile: "3.2rem"
+  cross-street: "6.5rem"
+  lot-pad: "clamp(1.75rem, 4vw, 3.5rem)"
+  roof-pad: "clamp(1.25rem, 3vw, 2.5rem)"
+  slot-gap: "0.75rem"
+  wing-gap: "1.25rem"
 components:
   button-primary:
-    backgroundColor: "{colors.mustard}"
-    textColor: "{colors.ink}"
-    typography: "{typography.headline}"
+    backgroundColor: "{colors.signal-orange}"
+    textColor: "#ffffff"
+    typography: "{typography.title}"
     rounded: "{rounded.button}"
-    padding: "16px 22px"
+    padding: "0.95rem 1.25rem"
   button-primary-hover:
-    backgroundColor: "{colors.label-paper}"
-  key:
-    backgroundColor: "{colors.label-paper}"
+    backgroundColor: "#ff7a2c"
+  button-ghost:
+    backgroundColor: "{colors.hud-paper}"
+    textColor: "{colors.hud-navy}"
+    rounded: "{rounded.button}"
+    padding: "0.95rem 1.25rem"
+  roof:
+    backgroundColor: "{colors.roof}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.roof}"
+    padding: "{spacing.roof-pad}"
+  facade-sign:
+    backgroundColor: "{colors.hud-navy}"
+    textColor: "#ffffff"
+    typography: "{typography.sign}"
+    rounded: "{rounded.sign}"
+    padding: "0.8rem 0.55rem"
+  facade-sign-arcade:
+    backgroundColor: "#20232b"
+    textColor: "{colors.mission-yellow}"
+  hud-slot:
+    backgroundColor: "{colors.hud-paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.slot}"
+    padding: "0.8rem 0.9rem"
+  hud-card:
+    backgroundColor: "{colors.hud-paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.hud}"
+    padding: "1.25rem 1.35rem"
+  parking-bay:
+    backgroundColor: "{colors.bay-asphalt}"
+    textColor: "#eeeae0"
+    padding: "1.25rem 1.1rem 1.4rem"
+  status-bezig:
+    backgroundColor: "{colors.mission-yellow}"
     textColor: "{colors.ink}"
     typography: "{typography.label}"
-    rounded: "{rounded.key}"
-    padding: "12px 14px"
-  key-hover:
-    backgroundColor: "{colors.mustard}"
-  key-current:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.label-paper}"
-  module:
-    backgroundColor: "{colors.label-paper}"
+    rounded: "{rounded.sign}"
+  status-geleerd:
+    backgroundColor: "{colors.learned-green}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.module}"
-    padding: "{spacing.module-pad}"
-  sticker:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.label-paper}"
-    typography: "{typography.label}"
-    rounded: "{rounded.sticker}"
-    padding: "6px 9px"
+    rounded: "{rounded.sign}"
+  status-vast:
+    backgroundColor: "{colors.road-paint}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sign}"
+  minimap:
+    backgroundColor: "{colors.hud-navy}"
+    textColor: "#ffffff"
+    rounded: "{rounded.slot}"
+    width: "12rem"
 ---
 
 # Design System: melvinloos.nl
 
 ## Overview
-**Creative North Star: "De cartridge-werkbank"**
+**Creative North Star: "De stad"**
 
-The site is a workbench covered in cartridges. Every piece of work is a physical module you can pick up, press or slot in: a paper label on injection-moulded plastic, outlined in ink. The retro-game feeling comes from objects (cartridges, stickers, contact pins, keys that sink when pressed), not from pixel-art wallpaper or CRT effects. Reading stays effortless. Body text is always a clean grotesque, and the pixel face only labels things.
+The site is one street in Melvin's own game world, Grand Larceny '97, seen from above. The road runs down the left edge, side streets cross it between sections, and every section is a building you drive past: the content lives on its flat roof. The visitor's car sits in its lane while the street scrolls underneath, turns to face the way they scroll, and the city goes dark when the visitor's own clock says it's night. Nothing here is a generic pixel skin: cars, trees and people are the game's real sprites, the type is the game's Archivo and Barlow Condensed, and the roof edges are the game's district colours.
 
-The site refuses two defaults: the generic developer portfolio (a hero over a row of identical cards on a neutral background) and the dark-terminal retro costume (neon on black, scanlines, monospace everywhere). It also has a teaching job. Unfinished work gets a legitimate place, with a status sticker instead of an apology.
+The world earns its keep by staying readable. The ground (asphalt, paving slabs, grass) carries no copy except painted street names; roofs are light, calm and set in plain Archivo, and the HUD vocabulary from the game (navy-edged panels, orange press buttons, the minimap) does the navigation. It refuses two ruts: the hero-and-card-row developer portfolio, and the dark-terminal retro costume with scanlines and neon.
 
 **Key Characteristics:**
-- Putty-coloured bench with cream paper modules, each outlined at 2px in ink.
-- Hard ink shadows that collapse completely when something is pressed.
-- Whole modules filled with one label colour (tomato, mustard, sky), never sprinkled accents.
-- Pixelify Sans only on stickers, keys and small labels; Chivo for everything people read.
-- Status shown by shape and by word, never by colour alone.
+- A continuous asphalt road band on the left (5–10rem; 3.2rem on phones) with a painted dashed centre line.
+- Sections are buildings: light roofs with a district-coloured parapet and a soft drop shadow toward the bottom right.
+- A facade sign on each building's road side, reading bottom to top.
+- Real Grand Larceny '97 sprites, pixelated, at the game's proportions.
+- A fixed minimap and clock as the main navigation; on phones, a thumb bar along the bottom.
+- Day by default; night from 20:00 to 7:00 on the visitor's clock, with lit roofs and headlights.
 
 ## Colors
-Four label colours on neutral plastic and paper: a full palette where each colour owns a whole module.
+A street palette of asphalt, paving and park green, lifted by the game's HUD navy and signal orange; roofs stay light so content reads in any light.
 
 ### Primary
-- **Tomato** (#c63a1e): the flagship module (Grand Larceny '97), the second line of the main headline, the logo block and the focus ring.
-- **Mustard** (#f0b23a): the primary press key ("Speel in browser"), the Now cartridge and the "bezig" status sticker.
+- **HUD Navy** (#1f3a8a): sign plates, panel borders, minimap, links, secondary button text. Deep navy (#13265e) is its pressed-shadow; bright navy (#2c4fae) marks track tags.
+- **Signal Orange** (#f26b1d): the primary action only (Speel in je browser, Zeg hoi op LinkedIn, Terug naar Speler 1), the day/night toggle and the secrets counter. Its deep tone (#b2470c) is the button's base.
 
 ### Secondary
-- **Sky** (#8fc6d9): Field Notes track A (AI in de praktijk & de klas).
-- **Teal** (#18766b): the "geleerd" status sticker and links inside long-form text.
+- **District roofs**: Downtown (#dcb85a) for Speler 1, wishlists and 404; Westside (#cf9474) for the Arcadehal, devlogs and the Contact building; Dockyard (#aaa69c) for the Garage and Lab pages; Uptown (#9fb6cc) for the School and Field Notes.
+- **Mission Yellow** (#ffd23f): status "bezig", the Arcadehal billboard frame, the minimap position dot, the arcade sign's text.
+- **Learned Green** (#7fd66b): status "geleerd" only.
+- **Mission Cyan** (#5fd3e6): the mission arrow next to the player car.
 
 ### Neutral
-- **Putty** (#d6d0c2): the bench, meaning the page background.
-- **Tray Plastic** (#bdb6a6): recessed trays that hold cartridges (the Lab).
-- **Label Paper** (#fbf6ea): the default module surface and the text on dark or tomato fields.
-- **Ink** (#1e1b18): text, outlines, shadows, stickers and the colofon.
-- **Ink Muted** (#433d2f): secondary text and placeholder notes on paper.
+- **Asphalt** (#4b4d52), **Road Paint** (#e9e6dc), **Kerb** (#a8a196): the road, its markings and the kerb stones between road and lots.
+- **Slab** (#d8d1c2) with **Slab Line** (#c6bead): paved lots, drawn as 56px paving slabs.
+- **Park Grass** (#6aa33a): park lots.
+- **Roof** (#ece8dd) and **HUD Paper** (#f7f5ee): the surfaces that carry text.
+- **Bay Asphalt** (#3f4146): parking bays and the empty bay in the Garage.
+- **Ink** (#1b1d24) and **Ink Muted** (#4a4d57): all text on light surfaces.
+- **Night Blue** (#16214d): the multiply veil at night (opacity .62).
 
 ### Named Rules
-**The Whole-Label Rule.** A label colour fills a whole module or a whole sticker. If a colour shows up only as a thin accent on paper, it is in the wrong place.
+**The District Roof Rule.** A building's parapet colour names its district, and the district names its kind of content. Never pick a roof colour for decoration.
 
-**The Shape-First Status Rule.** Status uses a shape and a word: "bezig" is dashed, "geleerd" is filled, "vast" is struck through. Colour only reinforces it.
+**The Lit Roof Rule.** At night only the ground darkens. Roofs, and everything on them, stay at full brightness above the veil, which must sit inside the `.city` stacking context.
 
 ## Typography
-**Body and display font:** Chivo (self-hosted through @fontsource; falls back to system-ui). A sturdy grotesque that reads as a headline at weight 900 and as body copy at 400.
-**Label font:** Pixelify Sans (500/700). A pixel face for stickers, keys, chips and meta lines. Never use it for running text.
+**Display and body: Archivo Variable** (self-hosted via @fontsource-variable/archivo), the game's own face. Headings run widened (wdth 112) and black (900); body runs at normal width.
+**Street names: Barlow Condensed** 800, letterspaced and painted on the asphalt.
 
 ### Hierarchy
-- **Display** (900, clamp 2.4–4rem, line-height 0.95, tracking -0.035em): the homepage headline only. Its second line is tomato.
-- **Page title** (900, clamp 2.2–3.6rem, line-height 1, tracking -0.03em): the h1 on subpages.
-- **Feature** (900, clamp 2.25–3.5rem, line-height 1.05): the flagship game title only.
-- **Lead** (400, 1.25rem, line-height 1.5): the intro paragraph.
-- **Reading** (400, 1.125rem, line-height 1.65): long-form text and short page intros.
-- **Caption** (400, 0.9375rem): module descriptions and cartridge summaries.
-- **Headline** (900, clamp 1.5–2rem, line-height 1.05, tracking -0.02em): module headings. The flagship module goes up to 3.5rem.
-- **Title** (700–800, 1.0625–1.1875rem): cartridge titles and Field Notes titles.
-- **Body** (400, 1.0625rem, line-height 1.55; 1.125rem with a 66ch measure on reading pages): all running text.
-- **Label** (Pixelify 500–700, 0.875–0.9375rem; status stickers 0.75rem): stickers, keys, chips, dates and "voorbeeldtitel" (example title) notes. Never below 0.875rem for meta lines.
+- **Display** (900, clamp(2.6rem, 5.6vw, 4.6rem), 1.02, -0.02em, wdth 112): the homepage h1 only. Its accent line drops to 700 at half size in HUD Navy.
+- **Page title** (900, clamp(2.2rem, 4.5vw, 3.6rem)): h1 on subpages.
+- **Headline** (900, clamp(1.8rem, 3.4vw, 2.7rem)): one per building.
+- **Title** (900, 1.25rem): bays, wings, footer.
+- **Body** (400, 1.0625rem/1.6, max 62ch) and **Reading** (400, 1.125rem/1.7, max 66ch) for articles.
+- **Sign** (800, 0.78rem, 0.12em, uppercase, wdth 115): facade signs only.
+- **Label** (700, 0.72rem, 0.12em, uppercase): dates, "Nu mee bezig", placeholders, status words.
+- **Street** (Barlow Condensed 800, clamp(1.1rem, 2.2vw, 1.6rem), 0.22em, uppercase): street names on cross streets.
+
+### Named Rules
+**The One Voice Rule.** Everything a person reads is Archivo. Barlow Condensed is paint on the road and nothing else.
 
 ## Layout
-- The page sits in a 12-column bench, max-width 1320px, with a 16px gap. Side padding is clamp(1rem, 3vw, 2rem).
-- **Homepage, row 1:** intro (8 columns) next to Now (4 columns).
-- **Homepage, row 2:** the flagship (8 columns, two rows tall) next to the Lab tray (4 columns, two rows tall).
-- **Homepage, row 3:** two Field Notes modules of 6 columns each. The colofon spans the full width.
-- Reading pages use a sheet that spans columns 2–11.
-- Below 1000px every module spans the full width. Below 560px the intro stacks the avatar above the text.
-- Text measure: the intro stays under 46ch, reading pages are capped at 66ch, and paragraphs use `text-wrap: pretty`.
+- **The street:** `.city` reserves a left padding equal to the road width; the road is an absolute band down that edge. Cross streets (6.5rem; 5rem on phones) span the full width, road included, and sit between every pair of sections.
+- **Lots:** each section is a `.lot` (paved or park) with padding clamp(1.75rem, 4vw, 3.5rem) and one building. Roofs are capped at 56rem; reading pages at 52rem, the Lab garage at 72rem, Field Notes at 64rem. The space to the right holds trees, never content.
+- **Inside roofs:** the hero is a two-column grid (portrait 12–18rem, then copy); the arcade is 1.2fr (billboard, play button, note) to 1fr (title, blurb, tags); bays auto-fit at 10.5rem minimum on the homepage, 15rem on the Lab page; wings are two columns.
+- **Breakpoints:** 980px (single column inside roofs, trees hidden), 720px (narrow road, minimap becomes the bottom bar, car and traffic hidden, portrait 7rem so the LinkedIn button stays in the first screen).
 
 ## Elevation & Depth
-Depth is physical. Objects sit on the bench and cast a hard ink shadow. Containers that hold objects are recessed into the bench instead.
+Light comes from the top left, as in the game: everything that stands on the ground casts a shadow to the bottom right.
 
 **Shadow Vocabulary**
-- `4px 4px 0 #1e1b18`: modules, the primary button and the game screenshot frame.
-- `3px 3px 0 #1e1b18`: Lab cartridges.
-- `2px 2px 0 #1e1b18`: keys and the logo block.
-- `4px 4px 0 #c63a1e`: only the dark colofon module.
-- `inset 3px 3px 0 rgba(30,27,24,.28), inset -2px -2px 0 rgba(251,246,234,.5)`: recessed trays (the Lab).
+- Building: `14px 18px 0 -2px rgba(40,34,20,.22), 14px 18px 22px rgba(40,34,20,.18)`.
+- Sprites (cars, people): `drop-shadow(5px 6px 0 rgba(0,0,0,.35))`; trees: `drop-shadow(10px 12px 0 rgba(20,40,10,.3))`.
+- HUD panels: `0 5px 0 #13265e` (a solid base, like the game HUD).
+- Primary button: `0 0 0 3px #f26b1d, 0 6px 0 3px #b2470c`.
 
-**The Press Rule.** Anything pressable sinks fully into its own shadow on `:active`: it translates by exactly the shadow offset, and the shadow goes to 0. Hover can lift or change colour, but pressing always sinks.
+### Named Rules
+**The Press Rule.** Buttons sink into their base when pressed (primary: translateY 5px with the base shrinking to 1px; ghost: base to 0).
 
 ## Shapes
-- Every object has a 2px solid ink outline.
-- Radii run from small to large: stickers 4px, keys 6px, cartridges 8px on top and 3px at the bottom (the cartridge silhouette), buttons 10px, modules 14px.
-- The Now module is a cartridge, with 14px corners on top and 6px at the bottom, plus a contact-pin slot drawn at its top edge.
-- An empty slot is drawn as a dashed 2px outline with no fill: room for the next experiment.
+Roofs are nearly square (4px) with an 8px parapet border. HUD pieces round more as they get bigger: tags 5px, signs 6px, slots 10px, buttons 12px, HUD cards 14px. Parking bays have no radius: their right and bottom edges are 5px road-paint lines, and the grid's top and left close the bays.
 
 ## Components
-- **Key (nav, secondary actions).** A small paper key in Pixelify 700 with a 2px ink shadow, at least 40px tall. Below 480px the four nav keys share one full-width row. Hover turns it mustard. Active sinks 2px. The current page shows as an ink key with paper text.
-- **Primary button.** A mustard key in Chivo 900 at 1.25rem with a 4px shadow; hover turns it paper. Use it once per module for the one action that matters ("Speel in browser").
-- **Module.** A paper panel with an outline, a 14px radius and a 4px shadow. It can be filled entirely with one label colour.
-- **Sticker.** A small ink label with paper text in Pixelify. It names a module or a track.
-- **Status sticker.** Pixelify 0.75rem with an outline:
-  - "bezig" is mustard with a dashed outline.
-  - "geleerd" is teal with paper text.
-  - "vast" is paper with strike-through text.
-- **Lab cartridge (signature).** A paper cartridge with a 3px shadow, holding a title link, a status sticker, a summary and an optional "voorbeeldtitel" note.
-  - The whole cartridge is clickable through its title link.
-  - Hover lifts it by -1px/-2px. Active sinks it 3px.
-  - Focus draws a tomato outline around the whole cartridge.
-- **Lab tray.** A recessed putty-plastic container for cartridges. It never gets an outline or a drop shadow.
-- **Now cartridge (signature).** A mustard cartridge with a contact-pin slot. On load it seats into its slot once: it drops 14px and settles over 0.7s with an ease-out. The animation is disabled when the visitor prefers reduced motion.
-- **Chip.** A Pixelify label with a paper outline, used on the tomato module for tech tags.
+- **Roof (`.bld`):** the only surface that carries content. Roof colour, 8px district parapet, building shadow, optional rooftop unit or skylight in the top right, hidden on phones.
+- **Facade sign (`.sign`):** HUD Navy plate hung over the road-side edge, vertical, reading bottom to top, with a navy base shadow to the left. The arcade variant is black with yellow text.
+- **Primary button (`.btn`):** Signal Orange, white text, 3px white inner rim, orange ring, deep orange base. Hover lightens to #ff7a2c; press sinks. One per building at most.
+- **Ghost button (`.btn.ghost`):** HUD Paper, navy text and border, navy base. For "Alles in het Lab", "Alle Field Notes" and back links.
+- **HUD slots and cards:** HUD Paper with a 3–4px navy border, for "Nu mee bezig" items and the two Field Notes wings.
+- **Parking bay (`LabCart.astro`):** one Lab experiment per bay. Date label, title (hyphenated in Dutch), summary, then the status plate. "Bezig" bays get a faint yellow hatch, like a cordoned-off space. The empty bay reads "Leeg vak: volgend experiment".
+- **Status plate (`.st`):** shape, word and colour together. Bezig: dashed square on yellow. Geleerd: filled square on green. Vast: crossed square on road paint, with the word struck through.
+- **Minimap (`.mini`):** fixed top right (bottom bar on phones). It holds the name, clock, day/night toggle and one coloured link per building. Active link: white outline. A yellow dot tracks scroll progress.
+- **Cross street (`Cross.astro`):** a zebra crossing, a painted street name and one-way traffic per lane.
+- **Player car, mission arrow, headlights:** fixed at 58vh in the road. The car is the GL'97 muscle car. It faces down and keeps to the right-hand (screen-left) lane when scrolling down, and turns around into the other lane when scrolling up.
+
+### Named Rules
+**The Real Sprite Rule.** Vehicles, trees and people come from `public/sprites/`: Grand Larceny '97 art, `image-rendering: pixelated`, origin embedded in each file. Never redraw them in CSS or SVG. A person is about the length of a car door (scale .9: a ~23px figure beside a 74px car).
+
+**The Right-Hand Traffic Rule.** Eastbound traffic drives in the lower lane, westbound in the upper. Each lane has one speed with staggered starts, so cars never overlap. There are no parked cars.
+
+**The Facade Sign Rule.** A building's name hangs on the side facing the road, never as a label above its heading.
 
 ## Do's and Don'ts
 ### Do:
-- **Do** fill whole modules with tomato (#c63a1e), mustard (#f0b23a) or sky (#8fc6d9). One colour per module.
-- **Do** make every pressable thing sink by exactly its shadow offset on `:active`.
-- **Do** mark placeholder content as "voorbeeldtitel" in Pixelify, in ink-muted (#433d2f).
-- **Do** give every status a shape and a word as well as a colour.
-- **Do** keep Chivo for all text people read, and use Pixelify only for labels.
+- **Do** put every readable sentence on a roof (#ece8dd) or a HUD panel (#f7f5ee). Street names are the only text on the ground.
+- **Do** pick the parapet by district: downtown #dcb85a, westside #cf9474, dockyard #aaa69c, uptown #9fb6cc.
+- **Do** keep Signal Orange (#f26b1d) for one primary action per building.
+- **Do** give every status a shape, a word and a colour.
+- **Do** add a cross street (`<Cross name=… />`) between sections, and a street at the top of every subpage via `Base`'s `street` prop.
+- **Do** keep pedestrians turning around at the ends of their path, never walking backwards.
 
 ### Don't:
-- **Don't** set paragraphs, list text or long titles in Pixelify Sans.
-- **Don't** add soft blurred shadows, glass, gradients or glows. Depth here is a hard ink offset or a recess.
-- **Don't** nest an outlined module inside another outlined module. Cartridges lie in a recessed tray.
-- **Don't** put white text on mustard or sky. Use ink there. Paper text belongs on tomato, teal and ink.
-- **Don't** add CRT scanlines, pixel noise or dark-terminal styling. The retro feel comes from objects, not effects.
+- **Don't** put small labels or kickers above headings. Name the building with its facade sign.
+- **Don't** draw cars, trees or people in CSS, or show parked cars.
+- **Don't** add CRT scanlines, neon glows on black, or terminal styling.
+- **Don't** set body or list text in Barlow Condensed or in a pixel font.
+- **Don't** place the night veil outside `.city`, or it dims the roofs.
+- **Don't** put content in the space to the right of a roof; that's for trees.

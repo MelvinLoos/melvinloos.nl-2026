@@ -1,229 +1,470 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T02:08:25.953660+00:00",
+  "generatedAt": "2026-12-18T23:06:39.303354+00:00",
   "title": "Design System: melvinloos.nl",
   "extensions": {
     "colorMeta": {
-      "putty": {
+      "asphalt": {
         "role": "neutral",
-        "displayName": "Putty",
-        "canonical": "#d6d0c2",
+        "displayName": "Asphalt",
+        "canonical": "#4b4d52",
         "tonalRamp": [
-          "#363430",
-          "#605e57",
-          "#8b877e",
-          "#b6b1a5",
-          "#dcd7cb",
-          "#e6e3da",
-          "#f1efea",
-          "#f9f8f6"
+          "#252627",
+          "#3d3f43",
+          "#55585d",
+          "#6e7178",
+          "#94979e",
+          "#b4b6bb",
+          "#d4d5d8",
+          "#f2f2f3"
         ]
       },
-      "tray-plastic": {
+      "road-paint": {
         "role": "neutral",
-        "displayName": "Tray Plastic",
-        "canonical": "#bdb6a6",
+        "displayName": "Road Paint",
+        "canonical": "#e9e6dc",
         "tonalRamp": [
-          "#2f2e2a",
-          "#55524b",
-          "#7b766c",
-          "#a19b8d",
-          "#c7c1b3",
-          "#d7d3ca",
-          "#e8e5e0",
-          "#f5f4f2"
+          "#2b2921",
+          "#4e4831",
+          "#6e6445",
+          "#8d8159",
+          "#b0a682",
+          "#c8c0a7",
+          "#e0dbcd",
+          "#f4f3f1"
         ]
       },
-      "label-paper": {
+      "kerb": {
         "role": "neutral",
-        "displayName": "Label Paper",
-        "canonical": "#fbf6ea",
+        "displayName": "Kerb",
+        "canonical": "#a8a196",
         "tonalRamp": [
-          "#3f3e3a",
-          "#716f69",
-          "#a3a098",
-          "#d5d1c7",
-          "#fcf7ed",
-          "#fdfaf2",
-          "#fefcf8",
-          "#fefefc"
+          "#282724",
+          "#46413a",
+          "#625b51",
+          "#7e7568",
+          "#a39b8f",
+          "#beb9b1",
+          "#dad7d2",
+          "#f3f2f2"
+        ]
+      },
+      "slab": {
+        "role": "neutral",
+        "displayName": "Slab",
+        "canonical": "#d8d1c2",
+        "tonalRamp": [
+          "#2b2821",
+          "#4e4532",
+          "#6d6046",
+          "#8c7c5a",
+          "#afa183",
+          "#c7bda8",
+          "#dfd9cd",
+          "#f4f3f1"
+        ]
+      },
+      "slab-line": {
+        "role": "neutral",
+        "displayName": "Slab Line",
+        "canonical": "#c6bead",
+        "tonalRamp": [
+          "#2a2822",
+          "#4b4434",
+          "#695f49",
+          "#877a5e",
+          "#aba087",
+          "#c4bcab",
+          "#ded9cf",
+          "#f4f3f1"
+        ]
+      },
+      "park-grass": {
+        "role": "neutral",
+        "displayName": "Park Grass",
+        "canonical": "#6aa33a",
+        "tonalRamp": [
+          "#25311b",
+          "#3d5e21",
+          "#56842f",
+          "#6ea93c",
+          "#95c969",
+          "#b5da96",
+          "#d5eac3",
+          "#f2f6ef"
+        ]
+      },
+      "roof": {
+        "role": "neutral",
+        "displayName": "Roof",
+        "canonical": "#ece8dd",
+        "tonalRamp": [
+          "#2d2920",
+          "#52482e",
+          "#736540",
+          "#938252",
+          "#b6a67c",
+          "#ccc1a3",
+          "#e2dccb",
+          "#f4f3f0"
+        ]
+      },
+      "roof-downtown": {
+        "role": "secondary",
+        "displayName": "Roof Downtown",
+        "canonical": "#dcb85a",
+        "tonalRamp": [
+          "#352d17",
+          "#695216",
+          "#93731f",
+          "#bd9428",
+          "#dbb757",
+          "#e6cc89",
+          "#f1e2bc",
+          "#f7f4ed"
+        ]
+      },
+      "roof-westside": {
+        "role": "secondary",
+        "displayName": "Roof Westside",
+        "canonical": "#cf9474",
+        "tonalRamp": [
+          "#31231b",
+          "#5f3721",
+          "#854c2e",
+          "#ab623b",
+          "#cb8a67",
+          "#daad95",
+          "#ead0c2",
+          "#f6f1ef"
+        ]
+      },
+      "roof-uptown": {
+        "role": "secondary",
+        "displayName": "Roof Uptown",
+        "canonical": "#9fb6cc",
+        "tonalRamp": [
+          "#1f262d",
+          "#2c4053",
+          "#3e5a75",
+          "#507496",
+          "#7a9ab8",
+          "#a2b8cd",
+          "#cad6e3",
+          "#f0f2f5"
+        ]
+      },
+      "roof-dockyard": {
+        "role": "secondary",
+        "displayName": "Roof Dockyard",
+        "canonical": "#aaa69c",
+        "tonalRamp": [
+          "#282725",
+          "#45423b",
+          "#605c52",
+          "#7b766a",
+          "#a19c91",
+          "#bdbab2",
+          "#d9d8d3",
+          "#f3f2f2"
+        ]
+      },
+      "hud-paper": {
+        "role": "neutral",
+        "displayName": "Hud Paper",
+        "canonical": "#f7f5ee",
+        "tonalRamp": [
+          "#2f2b1e",
+          "#574d29",
+          "#796b39",
+          "#9c8a49",
+          "#bead74",
+          "#d1c69e",
+          "#e5dec8",
+          "#f5f4ef"
+        ]
+      },
+      "hud-navy": {
+        "role": "primary",
+        "displayName": "Hud Navy",
+        "canonical": "#1f3a8a",
+        "tonalRamp": [
+          "#181f35",
+          "#172c68",
+          "#213d92",
+          "#2a4fbb",
+          "#5879da",
+          "#8aa1e5",
+          "#bcc9f0",
+          "#edf0f7"
+        ]
+      },
+      "hud-navy-bright": {
+        "role": "neutral",
+        "displayName": "Hud Navy Bright",
+        "canonical": "#2c4fae",
+        "tonalRamp": [
+          "#192034",
+          "#1a2e66",
+          "#24418e",
+          "#2e53b7",
+          "#5c7dd6",
+          "#8da4e2",
+          "#becbef",
+          "#eef0f7"
+        ]
+      },
+      "hud-navy-deep": {
+        "role": "neutral",
+        "displayName": "Hud Navy Deep",
+        "canonical": "#13265e",
+        "tonalRamp": [
+          "#171f35",
+          "#152b6a",
+          "#1e3c94",
+          "#274dbf",
+          "#5578dd",
+          "#88a0e7",
+          "#bbc9f1",
+          "#edf0f7"
+        ]
+      },
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#f26b1d",
+        "tonalRamp": [
+          "#3b2112",
+          "#793107",
+          "#a9440a",
+          "#d9570c",
+          "#f4813e",
+          "#f7a778",
+          "#fbccb2",
+          "#f9f0eb"
+        ]
+      },
+      "signal-orange-deep": {
+        "role": "neutral",
+        "displayName": "Signal Orange Deep",
+        "canonical": "#b2470c",
+        "tonalRamp": [
+          "#3a2012",
+          "#773008",
+          "#a7430b",
+          "#d7560e",
+          "#f27f40",
+          "#f6a679",
+          "#faccb3",
+          "#f9f0ec"
+        ]
+      },
+      "mission-yellow": {
+        "role": "secondary",
+        "displayName": "Mission Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#3d320f",
+          "#806200",
+          "#b28900",
+          "#e6b000",
+          "#ffcf33",
+          "#ffde70",
+          "#ffecad",
+          "#faf6eb"
+        ]
+      },
+      "learned-green": {
+        "role": "secondary",
+        "displayName": "Learned Green",
+        "canonical": "#7fd66b",
+        "tonalRamp": [
+          "#1e3319",
+          "#29641c",
+          "#3a8c27",
+          "#4ab432",
+          "#75d35f",
+          "#9ee08f",
+          "#c8edbf",
+          "#f0f7ee"
+        ]
+      },
+      "bay-asphalt": {
+        "role": "neutral",
+        "displayName": "Bay Asphalt",
+        "canonical": "#3f4146",
+        "tonalRamp": [
+          "#252627",
+          "#3c3e43",
+          "#55575e",
+          "#6d7079",
+          "#94979e",
+          "#b4b6bb",
+          "#d4d5d8",
+          "#f2f2f3"
+        ]
+      },
+      "night-blue": {
+        "role": "neutral",
+        "displayName": "Night Blue",
+        "canonical": "#16214d",
+        "tonalRamp": [
+          "#1a1f33",
+          "#1c2a63",
+          "#283b8b",
+          "#334cb3",
+          "#6077d2",
+          "#90a0df",
+          "#c0c9ed",
+          "#eef0f6"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#1e1b18",
+        "canonical": "#1b1d24",
         "tonalRamp": [
-          "#080706",
-          "#0e0c0b",
-          "#141210",
-          "#1a1714",
-          "#403d3b",
-          "#787674",
-          "#b0afae",
-          "#dddddc"
+          "#23242a",
+          "#373b49",
+          "#4c5266",
+          "#626a83",
+          "#8a91a8",
+          "#adb2c2",
+          "#d0d3dc",
+          "#f1f2f3"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#433d2f",
+        "canonical": "#4a4d57",
         "tonalRamp": [
-          "#110f0c",
-          "#1e1b15",
-          "#2c281f",
-          "#393428",
-          "#5f5a4e",
-          "#8e8b82",
-          "#bdbbb6",
-          "#e3e2e0"
+          "#242528",
+          "#3b3d45",
+          "#525560",
+          "#696e7c",
+          "#9195a1",
+          "#b2b4bd",
+          "#d3d4d9",
+          "#f2f2f3"
         ]
       },
-      "tomato": {
-        "role": "primary",
-        "displayName": "Tomato",
-        "canonical": "#c63a1e",
-        "tonalRamp": [
-          "#320e08",
-          "#591a0e",
-          "#812614",
-          "#a8311a",
-          "#cf5840",
-          "#dd8978",
-          "#ebbab0",
-          "#f6e1dd"
-        ]
-      },
-      "mustard": {
-        "role": "primary",
-        "displayName": "Mustard",
-        "canonical": "#f0b23a",
-        "tonalRamp": [
-          "#3c2c0e",
-          "#6c501a",
-          "#9c7426",
-          "#cc9731",
-          "#f2be58",
-          "#f6d189",
-          "#fae4ba",
-          "#fdf3e1"
-        ]
-      },
-      "sky": {
+      "mission-cyan": {
         "role": "secondary",
-        "displayName": "Sky",
-        "canonical": "#8fc6d9",
+        "displayName": "Mission Cyan",
+        "canonical": "#5fd3e6",
         "tonalRamp": [
-          "#243236",
-          "#405962",
-          "#5d818d",
-          "#7aa8b8",
-          "#a0cfdf",
-          "#bcdde8",
-          "#d8ebf2",
-          "#eef6f9"
-        ]
-      },
-      "teal": {
-        "role": "secondary",
-        "displayName": "Teal",
-        "canonical": "#18766b",
-        "tonalRamp": [
-          "#061e1b",
-          "#0b3530",
-          "#104d46",
-          "#14645b",
-          "#3b8b81",
-          "#74ada6",
-          "#aecfcb",
-          "#dceae9"
+          "#163237",
+          "#11616e",
+          "#18889a",
+          "#1fafc6",
+          "#4fcee3",
+          "#83ddec",
+          "#b8ecf4",
+          "#edf6f8"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Homepage headline only."
+        "purpose": "Homepage h1 only."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "h1 on subpages."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Module headings."
+        "purpose": "One heading per building."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Cartridge and note titles."
+        "purpose": "Bays, wings, footer headings."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All running text."
+        "purpose": "Running text."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Article prose."
+      },
+      "sign": {
+        "displayName": "Sign",
+        "purpose": "Facade signs only."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Stickers, keys, chips, meta; never running text."
+        "purpose": "Dates, status words, placeholders."
+      },
+      "street": {
+        "displayName": "Street",
+        "purpose": "Painted street names on cross streets only."
       }
     },
     "shadows": [
       {
-        "name": "module",
-        "value": "4px 4px 0 #1e1b18",
-        "purpose": "Modules, primary button, screenshot frame."
+        "name": "building",
+        "value": "14px 18px 0 -2px rgba(40,34,20,.22), 14px 18px 22px rgba(40,34,20,.18)",
+        "purpose": "Roofs cast toward the bottom right, sun from the top left."
       },
       {
-        "name": "cart",
-        "value": "3px 3px 0 #1e1b18",
-        "purpose": "Lab cartridges."
+        "name": "sprite",
+        "value": "drop-shadow(5px 6px 0 rgba(0,0,0,.35))",
+        "purpose": "Cars and people."
       },
       {
-        "name": "key",
-        "value": "2px 2px 0 #1e1b18",
-        "purpose": "Keys and logo block."
+        "name": "tree",
+        "value": "drop-shadow(10px 12px 0 rgba(20,40,10,.3))",
+        "purpose": "Canopy sprites."
       },
       {
-        "name": "colofon",
-        "value": "4px 4px 0 #c63a1e",
-        "purpose": "Dark colofon module only."
+        "name": "hud-base",
+        "value": "0 5px 0 #13265e",
+        "purpose": "HUD panels and ghost buttons."
       },
       {
-        "name": "tray-recess",
-        "value": "inset 3px 3px 0 rgba(30,27,24,.28), inset -2px -2px 0 rgba(251,246,234,.5)",
-        "purpose": "Recessed trays."
+        "name": "button-primary",
+        "value": "0 0 0 3px #f26b1d, 0 6px 0 3px #b2470c",
+        "purpose": "Primary button ring and base."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
-        "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Lifts and the Now cartridge seat."
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Car lane change and turn (.45s), toasts, page transition."
       },
       {
-        "name": "press",
-        "value": "transform .08s, box-shadow .08s",
-        "purpose": "Keys and buttons sinking into their shadow."
+        "name": "traffic-east",
+        "value": "14s linear infinite",
+        "purpose": "Eastbound lane."
       },
       {
-        "name": "seat",
-        "value": "0.7s ease-out, 0.15s delay, once on load",
-        "purpose": "Now cartridge drops into its slot."
+        "name": "traffic-west",
+        "value": "17s linear infinite",
+        "purpose": "Westbound lane."
+      },
+      {
+        "name": "walk-cycle",
+        "value": ".6s steps(4) infinite",
+        "purpose": "Pedestrian frames."
+      },
+      {
+        "name": "night-veil",
+        "value": "opacity .8s",
+        "purpose": "Day/night switch."
       }
     ],
     "breakpoints": [
       {
-        "name": "stack",
-        "value": "1000px"
+        "name": "single-column",
+        "value": "980px"
       },
       {
-        "name": "narrow",
-        "value": "560px"
-      }
-    ],
-    "provenance": [
-      {
-        "file": "src/assets/gl97-play.png",
-        "origin": "Browser screenshot of the live game https://melvinloos.github.io/Grand-Larceny-97/ captured 2026-12-14"
-      },
-      {
-        "file": "src/assets/gl97-title.png",
-        "origin": "Browser screenshot of the live game title screen, captured 2026-12-14 (currently unused)"
+        "name": "phone",
+        "value": "720px"
       }
     ]
   },
@@ -232,83 +473,122 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one action per module, e.g. Speel in browser.",
-      "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\"><path d=\"M5 3v14l12-7z\" fill=\"currentColor\"/></svg>Speel in browser</a>",
-      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-btn{display:inline-flex;align-items:center;gap:.65rem;font:900 1.25rem/1 Chivo,sans-serif;text-decoration:none;color:var(--ink);background:var(--mustard);border:2px solid var(--ink);border-radius:10px;padding:1rem 1.4rem;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s,background-color .15s}.ds-btn:hover{background:var(--label)}.ds-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}.ds-btn:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}"
+      "description": "Signal-orange press button: one primary action per building.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Speel in je browser</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.6rem;background:#f26b1d;color:#fff;text-decoration:none;font:900 1rem/1 'Archivo Variable',system-ui,sans-serif;letter-spacing:.02em;padding:.95rem 1.25rem;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 3px #f26b1d,0 6px 0 3px #b2470c;transition:transform .08s,box-shadow .08s,background-color .15s}.ds-btn:hover{background:#ff7a2c}.ds-btn:focus-visible{outline:3px solid #f26b1d;outline-offset:6px}.ds-btn:active{transform:translateY(5px);box-shadow:0 0 0 3px #f26b1d,0 1px 0 3px #b2470c}"
     },
     {
-      "name": "Key",
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "HUD-paper secondary action and back links.",
+      "html": "<a class=\"ds-ghost\" href=\"#\">Alles in het Lab</a>",
+      "css": ".ds-ghost{display:inline-flex;background:#f7f5ee;color:#1f3a8a;text-decoration:none;font:900 1rem/1 'Archivo Variable',system-ui,sans-serif;padding:.95rem 1.25rem;border-radius:12px;border:3px solid #1f3a8a;box-shadow:0 5px 0 #13265e;transition:transform .08s,box-shadow .08s}.ds-ghost:hover{background:#fff}.ds-ghost:focus-visible{outline:3px solid #f26b1d;outline-offset:3px}.ds-ghost:active{transform:translateY(5px);box-shadow:0 0 0 #13265e}"
+    },
+    {
+      "name": "Roof with facade sign",
+      "kind": "card",
+      "refersTo": "roof",
+      "description": "A building: the only surface that carries content, named by a vertical sign on its road side.",
+      "html": "<div class=\"ds-lot\"><div class=\"ds-roof\"><span class=\"ds-sign\">Garage · het Lab</span><h2 class=\"ds-h\">Wat er op de brug staat</h2><p class=\"ds-p\">Niet af is hier gewoon een status.</p></div></div>",
+      "css": ".ds-lot{padding:2rem 1.5rem 2.5rem 2rem;background:linear-gradient(90deg,#c6bead 2px,transparent 2px) 0 0/56px 56px,linear-gradient(#c6bead 2px,transparent 2px) 0 0/56px 56px,#d8d1c2}.ds-roof{position:relative;background:#ece8dd;border:8px solid #aaa69c;border-radius:4px;padding:1.5rem 1.5rem 1.5rem 2rem;box-shadow:14px 18px 0 -2px rgba(40,34,20,.22),14px 18px 22px rgba(40,34,20,.18)}.ds-sign{position:absolute;top:1.5rem;left:-1.35rem;writing-mode:vertical-rl;rotate:180deg;background:#1f3a8a;color:#fff;box-shadow:-3px 0 0 #13265e;font:800 .78rem/1 'Archivo Variable',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.8rem .55rem;border-radius:6px;white-space:nowrap}.ds-h{margin:0;font:900 2rem/1.02 'Archivo Variable',system-ui,sans-serif;font-stretch:112%;letter-spacing:-.02em;color:#1b1d24}.ds-p{margin:.9rem 0 0;font:400 1.0625rem/1.6 'Archivo Variable',system-ui,sans-serif;color:#1b1d24}"
+    },
+    {
+      "name": "Parking bay",
+      "kind": "custom",
+      "refersTo": "parking-bay",
+      "description": "One Lab experiment as a parking bay; status as shape + word + colour.",
+      "html": "<div class=\"ds-bays\"><article class=\"ds-bay\"><span class=\"ds-date\">27 aug 2026</span><h3 class=\"ds-bt\"><a href=\"#\">Optimal Compliance</a></h3><p class=\"ds-bp\">Mijn eerste grote Godot experiment.</p><span class=\"ds-st\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-dasharray=\"3 2\"><rect x=\"1.5\" y=\"1.5\" width=\"13\" height=\"13\"/></svg>bezig</span></article></div>",
+      "css": ".ds-bays{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));border-top:5px solid #e9e6dc;border-left:5px solid #e9e6dc;max-width:18rem}.ds-bay{display:flex;flex-direction:column;gap:.45rem;padding:1.25rem 1.1rem 1.4rem;background:#3f4146 repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,210,63,.08) 22px 44px);color:#eeeae0;border-right:5px solid #e9e6dc;border-bottom:5px solid #e9e6dc;font-family:'Archivo Variable',system-ui,sans-serif}.ds-date{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}.ds-bt{margin:0;font:900 1.25rem/1.02 'Archivo Variable',system-ui,sans-serif;font-stretch:112%}.ds-bt a{color:#fff;text-decoration:none}.ds-bt a:hover{text-decoration:underline}.ds-bt a:focus-visible{outline:3px solid #f26b1d;outline-offset:3px}.ds-bp{margin:0;font-size:.95rem;color:#d9d5ca}.ds-st{align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;background:#ffd23f;color:#1b1d24;font:800 .78rem/1 'Archivo Variable',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .6rem;border-radius:6px}"
+    },
+    {
+      "name": "Minimap navigation",
       "kind": "nav",
-      "refersTo": "key",
-      "description": "Navigation and secondary actions.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-key\" href=\"#\">Game</a><a class=\"ds-key\" aria-current=\"page\" href=\"#\">Lab</a><a class=\"ds-key\" href=\"#\">Field Notes</a></nav>",
-      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-nav{display:flex;gap:.5rem}.ds-key{font:700 .9375rem/1 'Pixelify Sans',monospace;text-decoration:none;color:var(--ink);background:var(--label);border:2px solid var(--ink);border-radius:6px;box-shadow:2px 2px 0 var(--ink);padding:.75rem .9rem;transition:transform .08s,box-shadow .08s}.ds-key:hover{background:var(--mustard)}.ds-key:active{transform:translate(2px,2px);box-shadow:none}.ds-key[aria-current=page]{background:var(--ink);color:var(--label)}.ds-key:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}"
+      "refersTo": "minimap",
+      "description": "Fixed HUD: name, clock, day/night toggle and one coloured link per building.",
+      "html": "<nav class=\"ds-mini\"><div class=\"ds-head\"><a class=\"ds-logo\" href=\"#\">Melvin Loos</a><button class=\"ds-dn\" type=\"button\">Nacht</button></div><div class=\"ds-map\"><a href=\"#\" class=\"ds-on\" style=\"background:#f7f5ee\">Speler 1</a><a href=\"#\" style=\"background:#ffd23f\">Arcadehal</a><a href=\"#\" style=\"background:#c9c4b8\">Garage · Lab</a><a href=\"#\" style=\"background:#9fc0f0\">School · Notes</a><a href=\"#\" style=\"background:#f6a06a\">Contact</a></div></nav>",
+      "css": ".ds-mini{width:12rem;padding:.55rem;background:#1f3a8a;border-radius:12px;border:3px solid #fff;box-shadow:0 5px 0 #13265e;font-family:'Archivo Variable',system-ui,sans-serif}.ds-head{display:flex;justify-content:space-between;align-items:center;padding:.2rem .4rem .5rem}.ds-logo{color:#fff;text-decoration:none;font-weight:900;font-size:.95rem}.ds-logo:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-dn{border:0;cursor:pointer;font:800 .62rem/1 inherit;letter-spacing:.12em;text-transform:uppercase;background:#f26b1d;color:#fff;padding:.35rem .45rem;border-radius:5px}.ds-map{display:grid;gap:3px;background:#3f4146;border-radius:7px;padding:3px}.ds-map a{display:block;padding:.4rem .5rem;border-radius:4px;color:#1b1d24;font:700 .68rem/1.1 inherit;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}.ds-map a:hover{filter:brightness(1.08)}.ds-map a:focus-visible{outline:3px solid #f26b1d;outline-offset:-1px}.ds-map a.ds-on{outline:3px solid #fff;outline-offset:-1px}"
     },
     {
-      "name": "Status Stickers",
+      "name": "Status plates",
       "kind": "chip",
-      "refersTo": "sticker",
-      "description": "Shape-first status for Lab items.",
-      "html": "<span class=\"ds-st ds-bezig\">bezig</span> <span class=\"ds-st ds-geleerd\">geleerd</span> <span class=\"ds-st ds-vast\">vast</span>",
-      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-st{font:700 .75rem/1 'Pixelify Sans',monospace;padding:.3rem .45rem;border:2px solid var(--ink);border-radius:4px}.ds-bezig{background:var(--mustard);border-style:dashed}.ds-geleerd{background:var(--teal);color:var(--label)}.ds-vast{background:var(--label);text-decoration:line-through}"
+      "refersTo": "status-bezig",
+      "description": "Shape + word + colour for bezig, geleerd and vast.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-s ds-y\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-dasharray=\"3 2\"><rect x=\"1.5\" y=\"1.5\" width=\"13\" height=\"13\"/></svg>bezig</span><span class=\"ds-s ds-g\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"currentColor\"><rect x=\"1\" y=\"1\" width=\"14\" height=\"14\"/></svg>geleerd</span><span class=\"ds-s ds-v\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><rect x=\"1.5\" y=\"1.5\" width=\"13\" height=\"13\"/><path d=\"M1 15L15 1\"/></svg><s>vast</s></span></div>",
+      "css": ".ds-row{display:flex;gap:.5rem;flex-wrap:wrap}.ds-s{display:inline-flex;align-items:center;gap:.45rem;font:800 .78rem/1 'Archivo Variable',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .6rem;border-radius:6px;color:#1b1d24}.ds-y{background:#ffd23f}.ds-g{background:#7fd66b}.ds-v{background:#e9e6dc}"
     },
     {
-      "name": "Lab Cartridge",
-      "kind": "card",
-      "refersTo": "module",
-      "description": "Signature: one experiment as a pressable cartridge in a recessed tray.",
-      "html": "<div class=\"ds-tray\"><article class=\"ds-cart\"><h3><a href=\"#\">Optimal Compliance</a></h3><span class=\"ds-st\">bezig</span><p>Mijn tweede game, heel vroeg in ontwikkeling.</p></article></div>",
-      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-tray{background:var(--plastic);border-radius:14px;padding:1.25rem;box-shadow:inset 3px 3px 0 rgba(30,27,24,.28),inset -2px -2px 0 rgba(251,246,234,.5)}.ds-cart{position:relative;background:var(--label);border:2px solid var(--ink);border-radius:8px 8px 3px 3px;padding:.9rem 1rem;box-shadow:3px 3px 0 var(--ink);display:grid;grid-template-columns:1fr auto;gap:.25rem .75rem;transition:transform .12s,box-shadow .12s}.ds-cart:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}.ds-cart:active{transform:translate(3px,3px);box-shadow:none}.ds-cart h3{margin:0;font:800 1.0625rem/1.2 Chivo,sans-serif}.ds-cart a{color:inherit;text-decoration:none}.ds-cart a::after{content:'';position:absolute;inset:0}.ds-cart p{grid-column:1/-1;margin:0;font-size:.9375rem;color:#433d2f}.ds-st{font:700 .75rem/1 'Pixelify Sans',monospace;padding:.3rem .45rem;border:2px dashed var(--ink);border-radius:4px;background:var(--mustard);align-self:start}"
-    },
-    {
-      "name": "Module with Sticker",
-      "kind": "card",
-      "refersTo": "module",
-      "description": "A bench module, optionally drenched in one label colour.",
-      "html": "<section class=\"ds-mod\"><span class=\"ds-sticker\">Field Notes · A</span><h2>AI in de praktijk &amp; de klas</h2><p>Eerlijke reflecties op bouwen met AI.</p></section>",
-      "css": ":host{--ink:#1e1b18;--label:#fbf6ea;--mustard:#f0b23a;--teal:#18766b;--tomato:#c63a1e;--plastic:#bdb6a6;font-family:Chivo,system-ui,sans-serif}.ds-mod{background:#8fc6d9;color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:1.5rem}.ds-sticker{display:inline-block;margin-bottom:1rem;font:700 .8125rem/1 'Pixelify Sans',monospace;background:var(--ink);color:var(--label);padding:.35rem .55rem;border-radius:4px}.ds-mod h2{margin:0;font:900 1.75rem/1.05 Chivo,sans-serif;letter-spacing:-.02em}.ds-mod p{margin:.5rem 0 0}"
+      "name": "Cross street",
+      "kind": "custom",
+      "refersTo": "cross-street",
+      "description": "Side street between sections: zebra, painted street name, one-way traffic per lane.",
+      "html": "<div class=\"ds-cross\"><span class=\"ds-zebra\"></span><span class=\"ds-street\">Arcadelaan</span></div>",
+      "css": ".ds-cross{position:relative;height:6.5rem;display:flex;align-items:center;padding-left:4rem;background:#4b4d52;border-block:6px solid #a8a196;overflow:hidden}.ds-cross::before{content:'';position:absolute;left:0;right:0;top:50%;height:4px;background:repeating-linear-gradient(90deg,#e9e6dc 0 34px,transparent 34px 70px);opacity:.8}.ds-zebra{position:absolute;inset:0 auto 0 .5rem;width:2.6rem;background:repeating-linear-gradient(to bottom,#e9e6dc 0 10px,transparent 10px 20px);opacity:.75}.ds-street{position:relative;font:800 1.4rem/1 'Barlow Condensed','Archivo Variable',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e9e6dc;background:#4b4d52;padding:0 .8rem;opacity:.85}"
     }
   ],
   "narrative": {
-    "northStar": "De cartridge-werkbank",
-    "overview": "The site is a workbench covered in cartridges. Every piece of work is a physical module you can pick up, press or slot in: a paper label on injection-moulded plastic, outlined in ink. The retro-game feeling comes from objects (cartridges, stickers, contact pins, keys that sink when pressed), not from pixel-art wallpaper or CRT effects. Reading stays effortless. Body text is always a clean grotesque, and the pixel face only labels things.\n\nThe site refuses two defaults: the generic developer portfolio (a hero over a row of identical cards on a neutral background) and the dark-terminal retro costume (neon on black, scanlines, monospace everywhere). It also has a teaching job. Unfinished work gets a legitimate place, with a status sticker instead of an apology.",
+    "northStar": "De stad",
+    "overview": "The site is one street in Melvin's own game world, Grand Larceny '97, seen from above. The road runs down the left edge, side streets cross it between sections, and every section is a building you drive past: the content lives on its flat roof. The visitor's car sits in its lane while the street scrolls underneath, turns to face the way they scroll, and the city goes dark when the visitor's own clock says it's night. Nothing here is a generic pixel skin: cars, trees and people are the game's real sprites, the type is the game's Archivo and Barlow Condensed, and the roof edges are the game's district colours.\n\nThe world earns its keep by staying readable. The ground (asphalt, paving slabs, grass) carries no copy except painted street names; roofs are light, calm and set in plain Archivo, and the HUD vocabulary from the game (navy-edged panels, orange press buttons, the minimap) does the navigation. It refuses two ruts: the hero-and-card-row developer portfolio, and the dark-terminal retro costume with scanlines and neon.",
     "keyCharacteristics": [
-      "Putty-coloured bench with cream paper modules, each outlined at 2px in ink.",
-      "Hard ink shadows that collapse completely when something is pressed.",
-      "Whole modules filled with one label colour (tomato, mustard, sky), never sprinkled accents.",
-      "Pixelify Sans only on stickers, keys and small labels; Chivo for everything people read.",
-      "Status shown by shape and by word, never by colour alone."
+      "A continuous asphalt road band on the left (5–10rem; 3.2rem on phones) with a painted dashed centre line.",
+      "Sections are buildings: light roofs with a district-coloured parapet and a soft drop shadow toward the bottom right.",
+      "A facade sign on each building's road side, reading bottom to top.",
+      "Real Grand Larceny '97 sprites, pixelated, at the game's proportions.",
+      "A fixed minimap and clock as the main navigation; on phones, a thumb bar along the bottom.",
+      "Day by default; night from 20:00 to 7:00 on the visitor's clock, with lit roofs and headlights."
     ],
     "rules": [
       {
-        "name": "The Whole-Label Rule",
-        "body": "A label colour fills a whole module or a whole sticker. If a colour shows up only as a thin accent on paper, it is in the wrong place.",
+        "name": "The District Roof Rule",
+        "body": "A building's parapet colour names its district, and the district names its kind of content. Never pick a roof colour for decoration.",
         "section": "colors"
       },
       {
-        "name": "The Shape-First Status Rule",
-        "body": "Status uses a shape and a word: \"bezig\" is dashed, \"geleerd\" is filled, \"vast\" is struck through. Colour only reinforces it.",
+        "name": "The Lit Roof Rule",
+        "body": "At night only the ground darkens. Roofs, and everything on them, stay at full brightness above the veil, which must sit inside the `.city` stacking context.",
         "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Everything a person reads is Archivo. Barlow Condensed is paint on the road and nothing else.",
+        "section": "typography"
       },
       {
         "name": "The Press Rule",
-        "body": "Anything pressable sinks fully into its own shadow on `:active`: it translates by exactly the shadow offset, and the shadow goes to 0. Hover can lift or change colour, but pressing always sinks.",
+        "body": "Buttons sink into their base when pressed (primary: translateY 5px with the base shrinking to 1px; ghost: base to 0).",
         "section": "elevation"
+      },
+      {
+        "name": "The Real Sprite Rule",
+        "body": "Vehicles, trees and people come from `public/sprites/`: Grand Larceny '97 art, `image-rendering: pixelated`, origin embedded in each file. Never redraw them in CSS or SVG. A person is about the length of a car door (scale .9: a ~23px figure beside a 74px car).",
+        "section": "components"
+      },
+      {
+        "name": "The Right-Hand Traffic Rule",
+        "body": "Eastbound traffic drives in the lower lane, westbound in the upper. Each lane has one speed with staggered starts, so cars never overlap. There are no parked cars.",
+        "section": "components"
+      },
+      {
+        "name": "The Facade Sign Rule",
+        "body": "A building's name hangs on the side facing the road, never as a label above its heading.",
+        "section": "components"
       }
     ],
     "dos": [
-      "**Do** fill whole modules with tomato (#c63a1e), mustard (#f0b23a) or sky (#8fc6d9). One colour per module.",
-      "**Do** make every pressable thing sink by exactly its shadow offset on `:active`.",
-      "**Do** mark placeholder content as \"voorbeeldtitel\" in Pixelify, in ink-muted (#433d2f).",
-      "**Do** give every status a shape and a word as well as a colour.",
-      "**Do** keep Chivo for all text people read, and use Pixelify only for labels."
+      "**Do** put every readable sentence on a roof (#ece8dd) or a HUD panel (#f7f5ee). Street names are the only text on the ground.",
+      "**Do** pick the parapet by district: downtown #dcb85a, westside #cf9474, dockyard #aaa69c, uptown #9fb6cc.",
+      "**Do** keep Signal Orange (#f26b1d) for one primary action per building.",
+      "**Do** give every status a shape, a word and a colour.",
+      "**Do** add a cross street (`<Cross name=… />`) between sections, and a street at the top of every subpage via `Base`'s `street` prop.",
+      "**Do** keep pedestrians turning around at the ends of their path, never walking backwards."
     ],
     "donts": [
-      "**Don't** set paragraphs, list text or long titles in Pixelify Sans.",
-      "**Don't** add soft blurred shadows, glass, gradients or glows. Depth here is a hard ink offset or a recess.",
-      "**Don't** nest an outlined module inside another outlined module. Cartridges lie in a recessed tray.",
-      "**Don't** put white text on mustard or sky. Use ink there. Paper text belongs on tomato, teal and ink.",
-      "**Don't** add CRT scanlines, pixel noise or dark-terminal styling. The retro feel comes from objects, not effects."
+      "**Don't** put small labels or kickers above headings. Name the building with its facade sign.",
+      "**Don't** draw cars, trees or people in CSS, or show parked cars.",
+      "**Don't** add CRT scanlines, neon glows on black, or terminal styling.",
+      "**Don't** set body or list text in Barlow Condensed or in a pixel font.",
+      "**Don't** place the night veil outside `.city`, or it dims the roofs.",
+      "**Don't** put content in the space to the right of a roof; that's for trees."
     ]
   }
 }
